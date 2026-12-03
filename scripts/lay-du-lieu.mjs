@@ -186,6 +186,28 @@ function rowFromInfobox(title, params, schema, rename = {}) {
   return raw;
 }
 
+/**
+ * Kiểm tên file ảnh trên wiki. Trả về { tên: tên mới } cho file chuyển hướng, { tên: null } cho file không có.
+ * File bình thường không nằm trong kết quả.
+ */
+async function resolveFiles(names) {
+  const out = {};
+  for (let i = 0; i < names.length; i += 50) {
+    const batch = names.slice(i, i + 50);
+    const d = await api({ action: 'query', prop: 'imageinfo', iiprop: 'url', redirects: 1, titles: batch.map((n) => 'File:' + n).join('|') });
+    const norm = Object.fromEntries((d.query.normalized ?? []).map((x) => [x.to, x.from]));
+    const redir = Object.fromEntries((d.query.redirects ?? []).map((x) => [x.to, norm[x.from] ?? x.from]));
+    for (const p of d.query.pages) {
+      const asked = redir[p.title] ?? norm[p.title] ?? p.title;
+      const name = asked.replace(/^File:/, '');
+      const ok = Array.isArray(p.imageinfo) && p.imageinfo.length > 0;
+      if (!ok) out[name] = null;
+      else if (redir[p.title]) out[name] = p.title.replace(/^File:/, '');
+    }
+  }
+  return out;
+}
+
 /** Ảnh đại diện của trang (dùng cho món ăn, hàng xóm… không có trường image). */
 async function fetchPageImages(titles) {
   const map = {};
@@ -361,6 +383,19 @@ async function main() {
     } catch (e) {
       warnings.push(`ảnh trang: lỗi ${e.message}`);
     }
+  }
+
+  // 3b. Tên ảnh đã đổi (file chuyển hướng → link ảnh cũ 404) và ảnh wiki chưa đăng (bỏ, web hiện ô chữ cái luôn)
+  try {
+    const files = await resolveFiles([...new Set(Object.values(data).flatMap((rows) => rows.map((r) => r.image).filter(Boolean)))]);
+    let renamed = 0, missing = 0;
+    for (const rows of Object.values(data)) for (const r of rows) {
+      if (!r.image || !(r.image in files)) continue;
+      if (files[r.image]) { r.image = files[r.image]; renamed++; } else { delete r.image; missing++; }
+    }
+    console.log(`ảnh: ${renamed} đổi tên theo wiki, ${missing} wiki chưa có file`);
+  } catch (e) {
+    warnings.push(`kiểm tên ảnh: lỗi ${e.message}`);
   }
 
   for (const [k, rows] of Object.entries(data)) {

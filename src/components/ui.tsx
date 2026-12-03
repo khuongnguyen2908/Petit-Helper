@@ -1,25 +1,26 @@
 import { useState, type ReactNode } from 'react';
-import { imageUrl, qualityTone, wikiUrl } from '../lib/data';
+import { imageCandidates, qualityTone, wikiUrl } from '../lib/data';
 import { toggleCollected, useCollected, keyOf } from '../lib/collected';
 import type { Resolver } from '../lib/links';
 
 /** Ảnh từ máy chủ ảnh của wiki; lỗi thì hiện ô trống có chữ cái đầu. */
 export function Img({ file, size, alt, className }: { file?: string; size: number; alt: string; className?: string }) {
-  const [failed, setFailed] = useState(false);
-  const w = size <= 64 ? 64 : size <= 128 ? 128 : size <= 256 ? 256 : 512;
-  const src = imageUrl(file, w);
-  if (!src || failed) {
+  // Thử lần lượt các cỡ ảnh (xem imageCandidates); hết cách thì hiện ô chữ cái
+  const [tried, setTried] = useState({ file, step: 0 });
+  const step = tried.file === file ? tried.step : 0;
+  const src = imageCandidates(file, size)[step];
+  if (!src) {
     return <span className={`img-fallback ${className ?? ''}`} aria-hidden="true">{alt.slice(0, 1)}</span>;
   }
   return (
     <img
+      key={src}
       className={className}
       src={src}
-      srcSet={w < 512 ? `${src} 1x, ${imageUrl(file, w * 2)} 2x` : undefined}
       alt={alt}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setTried({ file, step: step + 1 })}
     />
   );
 }

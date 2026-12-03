@@ -5,14 +5,14 @@ với việc sắp làm. Bài dùng được cho dự án khác thì ghi thêm v
 Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`.
 
 ## Luôn nhớ
-- Trình duyệt của app không tải được ảnh / trang của petitplanet.wiki (chặn chữ "Claude") — không lách, nhờ người dùng xem ảnh.
+- Trình duyệt của app không tải được ảnh / trang của petitplanet.wiki (chặn chữ "Claude") — không lách; thử link ảnh web sinh ra bằng `fetch` UA Chrome, rồi nhờ người dùng xem.
 - Sau khi sửa script lấy dữ liệu: xem số dòng từng bảng in ra, so với lần trước; tụt mạnh là lỗi script, không phải wiki.
 
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới | Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
-| 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng | Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
+| 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh | Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -50,6 +50,15 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Lần sau tránh bằng cách: kiểm phần ảnh bằng `curl` UA Chrome hoặc nhờ người dùng xem trên trình duyệt của họ; ghi rõ "chưa thấy ảnh" khi báo.
 
 ## 2. Giao diện web
+
+### Ảnh không hiện trên web thật: xin cỡ ảnh mà máy chủ không có
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: người dùng mở web thật, hầu hết ảnh hiện ô chữ cái.
+- Nguyên nhân: `cdn.petitplanet.wiki` không tự thu nhỏ theo yêu cầu — chỉ có sẵn cỡ mà trang wiki đang dùng (hay gặp 60/120/180/250/300),
+  mỗi ảnh một khác; web xin 64/128/256 (+2x) → 404. Lúc làm chỉ kiểm "file có trên wiki" qua API, không thử tải đúng link web dùng.
+- Đã sửa thế nào: `imageCandidates` (`src/lib/data.ts`) + `Img` (`src/components/ui.tsx`) thử lần lượt từng cỡ, cuối cùng ảnh gốc (luôn có).
+- Lần sau tránh bằng cách: trình duyệt của app bị chặn thì vẫn phải thử tải đúng link ảnh web sinh ra bằng `curl` / `fetch` UA Chrome
+  (vài chục ảnh mẫu, đi chậm) trước khi báo xong.
 
 ### Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa
 - Ngày: 03/12/2026

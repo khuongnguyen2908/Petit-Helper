@@ -16,7 +16,9 @@
   bỏ trang tổng Furniture, Dish (nặng, trùng mục web — liên kết tới chúng chuyển sang mục Nội thất / Món ăn).
   Web: bộ lọc nằm trên đường dẫn (Back giữ lọc, gửi link được); giá trị trong chi tiết (bộ, màu, nguồn…) bấm ra danh sách lọc sẵn;
   × đóng như Back; bảng hướng dẫn không chặt chữ; đếm ngược ẩn sau 7 ngày.
-- Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên web (người dùng xem bằng trình duyệt của họ).
+- Sửa ảnh không hiện (03/12/2026): máy chủ ảnh wiki chỉ có sẵn vài cỡ thu nhỏ → web thử lần lượt nhiều cỡ rồi ảnh gốc
+  (`imageCandidates`); script đổi tên ảnh đã chuyển hướng, bỏ ảnh wiki chưa có. Thử 150 ảnh mẫu bằng fetch UA Chrome: 150/150 tải được.
+- Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
   có phải một không); 4 hàng xóm thiếu thiên hà, Trixie thiếu sinh nhật — web hiện đúng như wiki.

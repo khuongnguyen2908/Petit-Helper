@@ -61,6 +61,17 @@ export function imageUrl(file: string | undefined, width?: number): string | nul
   return width ? `${CDN}/thumb/${name}/${width}px-${name}` : `${CDN}/${name}`;
 }
 
+/**
+ * Các link thử lần lượt cho một ảnh hiển thị cỡ `size` px.
+ * Máy chủ ảnh của wiki KHÔNG tự thu nhỏ theo yêu cầu: chỉ có sẵn các cỡ mà trang wiki đang dùng (hay gặp 60, 120, 180, 250, 300),
+ * mỗi ảnh một khác; cỡ không có → 404. Nên thử cỡ hay có trước, hỏng thì cỡ kế, cuối cùng ảnh gốc (luôn có, nhưng nặng 65–165KB).
+ */
+export function imageCandidates(file: string | undefined, size: number): string[] {
+  if (!file) return [];
+  const widths = size <= 64 ? [60, 120] : size <= 128 ? [120, 180, 250] : size <= 256 ? [250, 300] : [];
+  return [...widths.map((w) => imageUrl(file, w)!), imageUrl(file)!];
+}
+
 export function wikiUrl(title: string): string {
   return `${WIKI}/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/%3A/g, ':')}`;
 }

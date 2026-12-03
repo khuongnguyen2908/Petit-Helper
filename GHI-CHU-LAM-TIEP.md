@@ -1,0 +1,37 @@
+# Ghi chú làm tiếp (cập nhật 03/12/2026)
+
+## Mở dự án ở máy mới
+- Cài Node.js 22+ và git. Clone repo (khi đã có repo GitHub), rồi `npm install`, `npm run dev`.
+- Kho quy trình phải có ở `D:\Game\Claude Project\_Kho quy trinh` (clone https://github.com/khuongnguyen2908/Quy-Tr-nh-Claude).
+
+## Đang ở đâu
+- Xong (03/12/2026): cài quy trình; script lấy dữ liệu `scripts/lay-du-lieu.mjs`; web Vite + React + TS đủ các mục
+  (Trang chủ có đếm ngược + sinh nhật hàng xóm, Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập, Hàng xóm, Hướng dẫn, Tìm kiếm);
+  nút "Đã có" lưu localStorage; workflow `.github/workflows/cap-nhat.yml` (6:00 sáng VN mỗi ngày). `git init` nhánh `main`, **chưa commit**.
+- Đang chờ người dùng: xem web bằng trình duyệt của họ (kiểm ảnh); tạo repo GitHub **public**; bật Pages (Source: GitHub Actions); gửi link repo → AI push khi được bảo.
+- Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~58 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
+- Dữ liệu wiki có chỗ không đồng nhất (độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue"; bảng Quần áo mới 337 dòng trong khi wiki đếm 683 trang) — web hiện đúng như wiki, chưa gộp.
+
+## Công cụ
+- Kho quy trình: `D:\Game\Claude Project\_Kho quy trinh`; loại: Khác — chỉ dùng chung (`chung\`). Không có file khung riêng.
+- Node 22+ (máy hiện có Node 24), Vite 7, React 19, TypeScript 5.9. Không có công cụ ngoài giữ file — AI sửa thẳng mọi file.
+- `public/data/` do script sinh ra — không sửa tay, chạy `npm run data`.
+- Lệnh kiểm tra: `npm run check` (tsc). Build: `npm run build` (ra `dist/`, đã có trong `.gitignore`).
+- Cách AI tự chạy thử: `preview_start` tên `petit-helper-ai-test` (`.claude/launch.json`, cổng 5291); thử xong `preview_stop`.
+  **Trình duyệt của app không tải được ảnh** (`cdn.petitplanet.wiki` chặn trình duyệt có chữ "Claude" — 403); ảnh hiện ô chữ cái thay thế.
+  Không lách; nhờ người dùng xem ảnh bằng trình duyệt của họ. Kiểm ảnh có trên wiki bằng API `action=query&titles=File:...`.
+- API wiki: `https://petitplanet.wiki/api.php`. Truy vấn Bucket: `action=bucket&query=bucket('<tên>').select(...).limit(..).run()`.
+  Dùng `formatversion=2` (trường BOOLEAN ra true/false). Bộ chặn của wiki từng chặn URL có ký tự `|` chưa mã hoá — luôn mã hoá tham số.
+- `gh` (GitHub CLI) chưa cài trên máy này.
+- Lệnh quen của người dùng: chưa có.
+
+## Build và phát hành
+- GitHub Pages qua GitHub Actions (`cap-nhat.yml`): lịch hằng ngày + chạy tay (lấy dữ liệu, commit `public/data` nếu đổi, build, deploy);
+  push lên `main` thì chỉ build + deploy. `vite.config.ts` dùng `base: './'` và định tuyến `#/` nên chạy được ở `/<tên-repo>/`.
+- Commit / push dự án: chỉ khi người dùng bảo.
+
+## Quy tắc riêng khi sửa
+- Giấy phép CC BY-NC-SA 4.0 của wiki: luôn giữ dòng ghi nguồn ở chân trang (nguyên văn trong `src/components/Layout.tsx`),
+  không thêm quảng cáo / thu phí / tính năng thương mại.
+- Lịch sự với wiki: giữ độ trễ giữa các yêu cầu (~0,8 giây), không tải ảnh hàng loạt, không lách bộ chặn của wiki.
+- Giao diện tiếng Việt; tên đồ, độ hiếm, tên nơi chốn giữ tiếng Anh như trong game.

@@ -1,0 +1,80 @@
+import { useState, type ReactNode } from 'react';
+import { imageUrl, qualityTone, wikiUrl } from '../lib/data';
+import { toggleCollected, useCollected, keyOf } from '../lib/collected';
+import type { Resolver } from '../lib/links';
+
+/** Ảnh từ máy chủ ảnh của wiki; lỗi thì hiện ô trống có chữ cái đầu. */
+export function Img({ file, size, alt, className }: { file?: string; size: number; alt: string; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  const w = size <= 64 ? 64 : size <= 128 ? 128 : size <= 256 ? 256 : 512;
+  const src = imageUrl(file, w);
+  if (!src || failed) {
+    return <span className={`img-fallback ${className ?? ''}`} aria-hidden="true">{alt.slice(0, 1)}</span>;
+  }
+  return (
+    <img
+      className={className}
+      src={src}
+      srcSet={w < 512 ? `${src} 1x, ${imageUrl(file, w * 2)} 2x` : undefined}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export function QualityPill({ q }: { q: unknown }) {
+  if (!q) return null;
+  return <span className={`pill q-${qualityTone(q)}`}>{String(q)}</span>;
+}
+
+export function CollectButton({ section, name, compact }: { section: string; name: string; compact?: boolean }) {
+  const has = useCollected().has(keyOf(section, name));
+  return (
+    <button
+      type="button"
+      className={`collect ${has ? 'on' : ''} ${compact ? 'compact' : ''}`}
+      aria-pressed={has}
+      title={has ? 'Bỏ đánh dấu đã có' : 'Đánh dấu đã có'}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleCollected(section, name); }}
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>
+      {!compact && <span>{has ? 'Đã có' : 'Chưa có'}</span>}
+    </button>
+  );
+}
+
+/** Một danh sách tên, tên nào web có trang thì thành liên kết. */
+export function LinkedList({ values, resolver }: { values: string[]; resolver: Resolver }) {
+  return (
+    <>
+      {values.map((v, i) => {
+        const to = resolver.resolve(v);
+        return (
+          <span key={v + i}>
+            {i > 0 && ', '}
+            {to ? <a href={to}>{v}</a> : v}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+export function WikiLink({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <a className="wiki-link" href={wikiUrl(title)} target="_blank" rel="noopener noreferrer">
+      {children ?? 'Xem trên wiki'}
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4h8v8M16 4l-9 9M4 8v8h8" /></svg>
+    </a>
+  );
+}
+
+export function Loading({ text = 'Đang tải dữ liệu…' }: { text?: string }) {
+  return <div className="state"><span className="spinner" aria-hidden="true" />{text}</div>;
+}
+
+export function ErrorBox({ error }: { error: string }) {
+  return <div className="state error">Không tải được dữ liệu: {error}. Thử tải lại trang.</div>;
+}

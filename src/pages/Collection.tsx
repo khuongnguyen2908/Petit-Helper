@@ -1,0 +1,217 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useJson, vals, fold, qualityRank, qualityTone, type Row } from '../lib/data';
+import { href, go } from '../lib/router';
+import { useCollected, keyOf } from '../lib/collected';
+import { useResolver } from '../lib/links';
+import type { Section, Filter } from '../sections';
+import { Img, QualityPill, CollectButton, Loading, ErrorBox } from '../components/ui';
+import { Detail } from './Detail';
+
+type Owned = 'all' | 'need' | 'have';
+const PAGE = 60;
+
+export function Collection({ section, selected }: { section: Section; selected?: string }) {
+  const { data, error } = useJson<Row[]>(`${section.file}.json`);
+  const collected = useCollected();
+  const resolver = useResolver();
+  const [q, setQ] = useState('');
+  const [sel, setSel] = useState<Record<string, string[]>>({});
+  const [sort, setSort] = useState(section.sorts[0].id);
+  const [owned, setOwned] = useState<Owned>('all');
+  const [panel, setPanel] = useState(false);
+  const [limit, setLimit] = useState(PAGE);
+
+  const getVals = (f: Filter, r: Row) => (f.get ? f.get(r) : vals(r, f.key));
+
+  // Lọc theo mọi điều kiện trừ một bộ lọc (để đếm số món cho từng lựa chọn của bộ lọc đó)
+  const matches = (r: Row, skip?: string) => {
+    if (q) {
+      const needle = fold(q);
+      if (!fold(r.page_name).includes(needle) && !fold(String(r.description ?? '')).includes(needle)) return false;
+    }
+    if (owned !== 'all') {
+      const has = collected.has(keyOf(section.id, r.page_name));
+      if ((owned === 'have') !== has) return false;
+    }
+    for (const f of section.filters) {
+      if (f.key === skip) continue;
+      const want = sel[f.key];
+      if (want?.length && !getVals(f, r).some((v) => want.includes(v))) return false;
+    }
+    return true;
+  };
+
+  const rows = useMemo(() => {
+    if (!data) return [];
+    const cmp = section.sorts.find((s) => s.id === sort)?.cmp ?? section.sorts[0].cmp;
+    return data.filter((r) => matches(r)).sort(cmp);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, q, sel, sort, owned, collected, section]);
+
+  const facets = useMemo(() => {
+    if (!data) return [];
+    return section.filters.map((f) => {
+      const counts = new Map<string, number>();
+      for (const r of data) {
+        if (!matches(r, f.key)) continue;
+        for (const v of new Set(getVals(f, r))) counts.set(v, (counts.get(v) ?? 0) + 1);
+      }
+      for (const v of sel[f.key] ?? []) if (!counts.has(v)) counts.set(v, 0);
+      const entries = [...counts.entries()].sort((a, b) =>
+        f.key === 'quality' ? qualityRank(a[0]) - qualityRank(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0]));
+      return { filter: f, entries };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, q, sel, owned, collected, section]);
+
+  useEffect(() => setLimit(PAGE), [q, sel, sort, owned]);
+
+  // Cuộn tới cuối thì hiện thêm
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => es[0].isIntersecting && setLimit((l) => l + PAGE), { rootMargin: '600px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [rows.length, limit]);
+
+  if (error) return <ErrorBox error={error} />;
+  if (!data) return <Loading />;
+
+  const total = data.length;
+  const have = data.filter((r) => collected.has(keyOf(section.id, r.page_name))).length;
+  const activeCount = Object.values(sel).reduce((n, v) => n + v.length, 0);
+  const toggle = (key: string, v: string) =>
+    setSel((s) => {
+      const cur = s[key] ?? [];
+      return { ...s, [key]: cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v] };
+    });
+  const clearAll = () => { setSel({}); setQ(''); setOwned('all'); };
+  const current = selected ? data.find((r) => r.page_name === selected) : undefined;
+
+  return (
+    <div className="collection">
+      <div className="page-head">
+        <Img file={section.icon} size={64} alt="" className="page-icon" />
+        <div>
+          <h1>{section.label}</h1>
+          <p className="muted">{section.blurb}</p>
+        </div>
+        <div className="progress" title="Số món bạn đã đánh dấu Đã có">
+          <div className="progress-text"><b>{have}</b> / {total} đã có</div>
+          <div className="progress-bar"><span style={{ width: `${total ? (have / total) * 100 : 0}%` }} /></div>
+        </div>
+      </div>
+
+      <div className="toolbar">
+        <div className="field grow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          <input type="search" placeholder={`Tìm trong ${section.label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Tìm theo tên" />
+        </div>
+        <div className="seg" role="group" aria-label="Lọc theo đã có">
+          {([['all', 'Tất cả'], ['need', 'Chưa có'], ['have', 'Đã có']] as const).map(([id, label]) => (
+            <button key={id} type="button" className={owned === id ? 'on' : ''} onClick={() => setOwned(id)}>{label}</button>
+          ))}
+        </div>
+        <label className="field select">
+          <span className="sr-only">Sắp xếp</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            {section.sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+          </select>
+        </label>
+        <button type="button" className="btn filter-btn" onClick={() => setPanel(true)}>
+          Bộ lọc{activeCount ? ` (${activeCount})` : ''}
+        </button>
+      </div>
+
+      <div className="collection-body">
+        <aside className={`filters ${panel ? 'open' : ''}`} aria-label="Bộ lọc">
+          <div className="filters-head">
+            <b>Bộ lọc</b>
+            {activeCount > 0 && <button type="button" className="link-btn" onClick={() => setSel({})}>Bỏ chọn hết</button>}
+            <button type="button" className="close-btn" onClick={() => setPanel(false)} aria-label="Đóng bộ lọc">×</button>
+          </div>
+          {facets.map(({ filter, entries }) => (
+            <FacetGroup key={filter.key} label={filter.label} entries={entries} picked={sel[filter.key] ?? []}
+              onToggle={(v) => toggle(filter.key, v)} />
+          ))}
+          <button type="button" className="btn primary filters-done" onClick={() => setPanel(false)}>Xem {rows.length} kết quả</button>
+        </aside>
+        {panel && <div className="scrim" onClick={() => setPanel(false)} />}
+
+        <section className="results" aria-live="polite">
+          <div className="results-head">
+            <span><b>{rows.length}</b> kết quả</span>
+            {(activeCount > 0 || q || owned !== 'all') && <button type="button" className="link-btn" onClick={clearAll}>Xoá bộ lọc</button>}
+            <div className="chips">
+              {Object.entries(sel).flatMap(([k, vs]) => vs.map((v) => (
+                <button key={k + v} type="button" className="chip on" onClick={() => toggle(k, v)}>{v} ×</button>
+              )))}
+            </div>
+          </div>
+          {rows.length === 0 ? (
+            <div className="state">Không có món nào khớp. <button type="button" className="link-btn" onClick={clearAll}>Xoá bộ lọc</button></div>
+          ) : (
+            <ul className="grid">
+              {rows.slice(0, limit).map((r) => (
+                <li key={r.page_name} className="card-wrap">
+                  <a className={`card tone-${qualityTone(r.quality)}`} href={href(section.id, r.page_name)}>
+                    <div className="card-img"><Img file={r.image} size={128} alt={r.page_name} /></div>
+                    <div className="card-body">
+                      <div className="card-title">{r.page_name}</div>
+                      <div className="card-sub">{section.subtitle(r)}</div>
+                      <QualityPill q={r.quality} />
+                    </div>
+                  </a>
+                  <CollectButton section={section.id} name={r.page_name} compact />
+                </li>
+              ))}
+            </ul>
+          )}
+          {limit < rows.length && <div ref={sentinel} className="sentinel"><button type="button" className="btn" onClick={() => setLimit((l) => l + PAGE)}>Xem thêm</button></div>}
+        </section>
+      </div>
+
+      {selected && (
+        <Detail
+          section={section}
+          row={current}
+          name={selected}
+          resolver={resolver}
+          onClose={() => go(href(section.id))}
+        />
+      )}
+    </div>
+  );
+}
+
+function FacetGroup({ label, entries, picked, onToggle }: {
+  label: string; entries: [string, number][]; picked: string[]; onToggle: (v: string) => void;
+}) {
+  const [more, setMore] = useState(false);
+  const [open, setOpen] = useState(true);
+  if (!entries.length) return null;
+  const shown = more ? entries : entries.slice(0, 10);
+  return (
+    <div className="facet">
+      <button type="button" className="facet-title" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {label}{picked.length > 0 && <span className="badge">{picked.length}</span>}
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+      </button>
+      {open && (
+        <div className="facet-chips">
+          {shown.map(([v, n]) => (
+            <button key={v} type="button" className={`chip ${picked.includes(v) ? 'on' : ''}`} disabled={n === 0 && !picked.includes(v)}
+              onClick={() => onToggle(v)}>
+              {v} <span className="n">{n}</span>
+            </button>
+          ))}
+          {entries.length > 10 && (
+            <button type="button" className="link-btn" onClick={() => setMore(!more)}>{more ? 'Thu gọn' : `Xem thêm ${entries.length - 10}`}</button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

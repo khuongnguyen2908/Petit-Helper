@@ -1,0 +1,328 @@
+// Lấy dữ liệu từ The Petit Planet Wiki (https://petitplanet.wiki) qua API chính thức của wiki.
+// Nội dung wiki: CC BY-NC-SA 4.0 — web dùng dữ liệu này phải ghi nguồn, phi thương mại, cùng giấy phép.
+// Chạy: node scripts/lay-du-lieu.mjs   (ghi vào public/data/)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'public', 'data');
+const API = 'https://petitplanet.wiki/api.php';
+const UA = 'PetitHelper/1.0 (non-commercial fan site; daily sync of public wiki data)';
+const DELAY_MS = 800; // lịch sự với wiki: ~1 yêu cầu / giây
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let requestCount = 0;
+
+async function api(params, tries = 3) {
+  const u = new URL(API);
+  for (const [k, v] of Object.entries({ ...params, format: 'json', formatversion: '2' })) u.searchParams.set(k, String(v));
+  for (let i = 1; i <= tries; i++) {
+    await sleep(DELAY_MS);
+    requestCount++;
+    try {
+      const r = await fetch(u, { headers: { 'User-Agent': UA, 'Accept': 'application/json' } });
+      const text = await r.text();
+      if (!r.ok || text.trimStart().startsWith('<')) throw new Error(`HTTP ${r.status}: ${text.slice(0, 120)}`);
+      const d = JSON.parse(text);
+      if (d.error) throw new Error(`API: ${JSON.stringify(d.error).slice(0, 200)}`);
+      return d;
+    } catch (e) {
+      if (i === tries) throw e;
+      console.warn(`  thử lại (${i}/${tries}): ${e.message}`);
+      await sleep(3000 * i);
+    }
+  }
+}
+
+// ---------- Làm sạch chữ wikitext ----------
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", times: '×' };
+export function cleanWiki(s) {
+  if (s == null) return s;
+  if (typeof s !== 'string') return s;
+  let t = s;
+  t = t.replace(/\x7f'"`UNIQ--[\s\S]*?-QINU`"'\x7f/g, '');
+  t = t.replace(/\[\[Category:[^\]]*\]\]/gi, '');
+  t = t.replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<ref[\s\S]*?(<\/ref>|\/>)/gi, '');
+  t = t.replace(/\{\{[^{}]*\}\}/g, '');
+  t = t.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');
+  t = t.replace(/\[https?:\/\/\S+\s+([^\]]+)\]/g, '$1');
+  t = t.replace(/'''?/g, '');
+  t = t.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+  t = t.replace(/&(#?\w+);/g, (m, e) => ENTITIES[e] ?? (e.startsWith('#') ? String.fromCodePoint(parseInt(e.slice(1).replace(/^x/, '0x'))) : m));
+  return t.replace(/[ \t]+/g, ' ').trim();
+}
+
+/** Lấy tên trang trong [[Liên kết]] đầu tiên (để web dẫn sang trang chi tiết). */
+function firstLink(s) {
+  const m = typeof s === 'string' && s.match(/\[\[([^\]|#]+)/);
+  return m ? m[1].trim() : null;
+}
+
+function cleanRow(row, schema) {
+  const out = {};
+  for (const [k, v] of Object.entries(row)) {
+    const type = schema[k]?.type;
+    if (type === 'BOOLEAN') { // formatversion=2 trả true / false
+      if (v === true) out[k] = true;
+      continue;
+    }
+    if (v === '' || v == null) continue;
+    if (Array.isArray(v)) {
+      const arr = v.map(cleanWiki).filter((x) => x !== '' && x != null);
+      if (arr.length) out[k] = type === 'INTEGER' ? arr.map(Number) : arr;
+    } else if (type === 'INTEGER') {
+      const n = Number(v);
+      if (!Number.isNaN(n)) out[k] = n;
+    } else {
+      out[k] = cleanWiki(v);
+    }
+  }
+  return out;
+}
+
+// ---------- Bảng dữ liệu (Bucket) ----------
+const BUCKETS = [
+  { file: 'creatures', bucket: 'creatures', title: 'Creatures' },
+  { file: 'furniture', bucket: 'furniture', title: 'Furniture' },
+  { file: 'clothing', bucket: 'clothing', title: 'Clothing' },
+  { file: 'dishes', bucket: 'dishes', title: 'Dishes' },
+  { file: 'recipes', bucket: 'recipes', title: 'Recipes' },
+  { file: 'items', bucket: 'items', title: 'Items' },
+  { file: 'sets', bucket: 'sets', title: 'Sets' },
+  { file: 'neighbors', bucket: 'neighbors', title: 'Neighbors' },
+];
+
+async function fetchSchema(title) {
+  const d = await api({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', titles: 'Bucket:' + title });
+  return JSON.parse(d.query.pages[0].revisions[0].slots.main.content);
+}
+
+async function fetchBucket(name, fields) {
+  const rows = [];
+  const PAGE = 2000;
+  for (let offset = 0; ; offset += PAGE) {
+    const sel = ['page_name', ...fields].map((f) => `'${f}'`).join(',');
+    const d = await api({ action: 'bucket', query: `bucket('${name}').select(${sel}).limit(${PAGE}).offset(${offset}).run()` });
+    if (d.error || !Array.isArray(d.bucket)) throw new Error(`Bucket ${name}: ${JSON.stringify(d.error ?? d).slice(0, 200)}`);
+    rows.push(...d.bucket);
+    if (d.bucket.length < PAGE) break;
+  }
+  return rows;
+}
+
+/** Ảnh đại diện của trang (dùng cho món ăn, hàng xóm… không có trường image). */
+async function fetchPageImages(titles) {
+  const map = {};
+  for (let i = 0; i < titles.length; i += 50) {
+    const d = await api({ action: 'query', prop: 'pageimages', piprop: 'name', titles: titles.slice(i, i + 50).join('|') });
+    for (const p of d.query.pages) if (p.pageimage) map[p.title] = p.pageimage.replace(/_/g, ' ');
+  }
+  return map;
+}
+
+// ---------- Trang hướng dẫn (nội dung HTML) ----------
+const GUIDE_PAGES = [
+  'Petit Planet', 'Version/1.0', 'Dress Up', 'Furniture', 'Creatures', 'Dish', 'Crafting', 'Shop',
+  'Luca Arbor', 'Starsea Voyage', 'Loomix Footprints', 'Omni-Gallery', 'Neighbors',
+];
+
+function slugify(title) {
+  return title.replace(/[\/\\?%*:|"<>]/g, '-').replace(/\s+/g, '_');
+}
+
+async function fetchPageInfo(titles) {
+  const info = {};
+  for (let i = 0; i < titles.length; i += 50) {
+    const d = await api({ action: 'query', prop: 'info', titles: titles.slice(i, i + 50).join('|'), redirects: 1 });
+    const redirects = Object.fromEntries((d.query.redirects ?? []).map((r) => [r.to, r.from]));
+    const normalized = Object.fromEntries((d.query.normalized ?? []).map((r) => [r.to, r.from]));
+    for (const p of d.query.pages) {
+      if (p.missing) continue;
+      const asked = redirects[p.title] ?? normalized[p.title] ?? p.title;
+      info[asked] = { title: p.title, lastrevid: p.lastrevid, touched: p.touched };
+    }
+  }
+  return info;
+}
+
+async function fetchParsed(title) {
+  const d = await api({ action: 'parse', page: title, prop: 'text|displaytitle|revid', disableeditsection: 1, disabletoc: 1, redirects: 1 });
+  return { title: d.parse.title, revid: d.parse.revid, html: d.parse.text };
+}
+
+// ---------- Đếm ngược (từ Template:Main Page) ----------
+async function fetchCountdowns() {
+  const d = await api({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', titles: 'Template:Main Page' });
+  const src = d.query.pages[0].revisions[0].slots.main.content;
+  const out = [];
+  const re = /main-title">([\s\S]*?)<\/div>[\s\S]*?\{\{Countdown([\s\S]*?)\}\}/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const params = Object.fromEntries([...m[2].matchAll(/\|\s*(\w+)\s*=\s*([^|\n]*)/g)].map((x) => [x[1], x[2].trim()]));
+    if (!params.TimeStart) continue;
+    const off = (params.TimeStartOffset || 'GMT+0').replace('GMT', '') || '+0';
+    const sign = off.startsWith('-') ? '-' : '+';
+    const hh = String(Math.abs(parseInt(off, 10)) || 0).padStart(2, '0');
+    const iso = params.TimeStart.replace(/\//g, '-').replace(' ', 'T') + `${sign}${hh}:00`;
+    out.push({
+      title: cleanWiki(m[1]),
+      link: firstLink(m[1]),
+      event: params.EventName ?? null,
+      start: new Date(iso).toISOString(),
+      end: params.TimeEnd ? new Date(params.TimeEnd.replace(/\//g, '-').replace(' ', 'T') + `${sign}${hh}:00`).toISOString() : null,
+    });
+  }
+  return out;
+}
+
+// ---------- Ghi file ----------
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
+}
+/** Ghi file nếu nội dung đổi. Trả về true nếu có đổi. */
+function writeJson(file, data) {
+  const text = JSON.stringify(data) + '\n';
+  const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+  if (old === text) return false;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+  return true;
+}
+
+async function main() {
+  const started = Date.now();
+  fs.mkdirSync(path.join(OUT, 'pages'), { recursive: true });
+  const oldMeta = readJson(path.join(OUT, 'meta.json'), {});
+  const changed = [];
+  const warnings = [];
+  const counts = {};
+  const data = {};
+
+  // 1. Bảng dữ liệu
+  for (const b of BUCKETS) {
+    const file = path.join(OUT, b.file + '.json');
+    const old = readJson(file, []);
+    try {
+      const schema = await fetchSchema(b.title);
+      const fields = Object.keys(schema);
+      const raw = await fetchBucket(b.bucket, fields);
+      let rows = raw.map((r) => {
+        const row = cleanRow(r, { ...schema, page_name: { type: 'TEXT' } });
+        // Giữ tên trang nguồn có liên kết (vd "[[Glenn's Goods]]") để web dẫn tới trang tương ứng
+        if (Array.isArray(r.source)) {
+          const links = r.source.map(firstLink).filter(Boolean);
+          if (links.length) row.source_links = links;
+        }
+        return row;
+      });
+      // Bỏ đồ đã gỡ khỏi game và trang nháp ngoài không gian chính (vd "Petit Planet Wiki:…/Sandbox")
+      rows = rows.filter((r) => !r.removed && !String(r.page_name).includes('Sandbox') && !/^(User|Petit Planet Wiki|Template):/.test(r.page_name));
+      rows.sort((a, c) => String(a.page_name).localeCompare(String(c.page_name)));
+      // An toàn: wiki lỗi / trả thiếu nhiều thì giữ bản cũ
+      if (old.length && rows.length < old.length * 0.5) {
+        warnings.push(`${b.file}: chỉ lấy được ${rows.length}/${old.length} dòng — giữ bản cũ`);
+        data[b.file] = old;
+      } else {
+        data[b.file] = rows;
+      }
+    } catch (e) {
+      warnings.push(`${b.file}: lỗi ${e.message} — giữ bản cũ`);
+      data[b.file] = old;
+    }
+    console.log(`${b.file}: ${data[b.file].length} dòng`);
+  }
+
+  // 2. Gộp công thức vào món ăn
+  const recipeBy = Object.fromEntries(data.recipes.map((r) => [r.page_name, r]));
+  for (const dish of data.dishes) {
+    const r = recipeBy[dish.page_name];
+    if (r) {
+      dish.ingredients = [1, 2, 3, 4]
+        .map((i) => r[`item_${i}`] && { options: r[`item_${i}`], quality: r[`item_${i}_quality`] ?? null })
+        .filter(Boolean);
+      if (!dish.kitchenware && r.kitchenware) dish.kitchenware = r.kitchenware;
+    }
+  }
+  delete data.recipes;
+
+  // 3. Ảnh cho dòng không có trường image (món ăn, hàng xóm, …)
+  const needImg = [];
+  for (const [k, rows] of Object.entries(data)) for (const r of rows) if (!r.image) needImg.push(r.page_name);
+  if (needImg.length) {
+    try {
+      const imgs = await fetchPageImages([...new Set(needImg)]);
+      for (const rows of Object.values(data)) for (const r of rows) if (!r.image && imgs[r.page_name]) r.image = imgs[r.page_name];
+    } catch (e) {
+      warnings.push(`ảnh trang: lỗi ${e.message}`);
+    }
+  }
+
+  for (const [k, rows] of Object.entries(data)) {
+    counts[k] = rows.length;
+    if (writeJson(path.join(OUT, k + '.json'), rows)) changed.push(k);
+  }
+  // Chỉ mục tìm kiếm gọn cho cả web: [tên, bảng, ảnh, độ hiếm]
+  const search = Object.entries(data).flatMap(([k, rows]) => rows.map((r) => [r.page_name, k, r.image ?? '', r.quality ?? '']));
+  if (writeJson(path.join(OUT, 'search.json'), search)) changed.push('search');
+
+  // 4. Trang hướng dẫn + trang từng hàng xóm + nhóm sinh vật (chỉ tải lại trang có sửa)
+  const neighborPages = data.neighbors.map((n) => n.page_name);
+  const groupPages = [...new Set(data.creatures.map((c) => c.group).filter(Boolean))];
+  const allPages = [...new Set([...GUIDE_PAGES, ...neighborPages, ...groupPages])];
+  const index = readJson(path.join(OUT, 'pages', 'index.json'), {});
+  const newIndex = {};
+  try {
+    const info = await fetchPageInfo(allPages);
+    for (const title of allPages) {
+      const i = info[title];
+      if (!i) { warnings.push(`trang "${title}" không có trên wiki`); continue; }
+      const slug = slugify(title);
+      const file = path.join(OUT, 'pages', slug + '.json');
+      const kind = GUIDE_PAGES.includes(title) ? 'guide' : neighborPages.includes(title) ? 'neighbor' : 'group';
+      if (index[title]?.revid === i.lastrevid && fs.existsSync(file)) {
+        newIndex[title] = { ...index[title], kind };
+        continue;
+      }
+      try {
+        const p = await fetchParsed(title);
+        writeJson(file, { title, wikiTitle: p.title, revid: p.revid, html: p.html });
+        newIndex[title] = { slug, revid: p.revid, kind };
+        changed.push('page:' + title);
+        console.log(`  trang: ${title}`);
+      } catch (e) {
+        warnings.push(`trang "${title}": lỗi ${e.message}`);
+        if (index[title]) newIndex[title] = index[title];
+      }
+    }
+  } catch (e) {
+    warnings.push(`danh sách trang: lỗi ${e.message} — giữ bản cũ`);
+    Object.assign(newIndex, index);
+  }
+  if (writeJson(path.join(OUT, 'pages', 'index.json'), newIndex)) changed.push('pages/index');
+
+  // 5. Đếm ngược
+  let countdowns = oldMeta.countdowns ?? [];
+  try { countdowns = await fetchCountdowns(); } catch (e) { warnings.push(`đếm ngược: lỗi ${e.message}`); }
+  if (JSON.stringify(countdowns) !== JSON.stringify(oldMeta.countdowns)) changed.push('countdowns');
+
+  const now = new Date().toISOString();
+  const meta = {
+    source: 'https://petitplanet.wiki',
+    sourceName: 'The Petit Planet Wiki',
+    license: 'CC BY-NC-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    dataUpdatedAt: changed.length ? now : (oldMeta.dataUpdatedAt ?? now),
+    counts,
+    countdowns,
+  };
+  writeJson(path.join(OUT, 'meta.json'), meta);
+
+  console.log(`\nXong sau ${((Date.now() - started) / 1000).toFixed(0)} giây, ${requestCount} yêu cầu tới wiki.`);
+  console.log(changed.length ? `Có thay đổi: ${changed.join(', ')}` : 'Không có gì thay đổi.');
+  if (warnings.length) console.log('Cảnh báo:\n- ' + warnings.join('\n- '));
+  // Lỗi toàn bộ (không lấy được bảng nào) thì báo lỗi để GitHub Actions dừng, không đăng bản hỏng
+  if (Object.values(counts).every((c) => c === 0)) process.exit(1);
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

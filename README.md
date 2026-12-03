@@ -1,0 +1,77 @@
+# Petit Helper
+
+Web tra cứu cho người chơi **Petit Planet**: sinh vật, nội thất, quần áo, món ăn, vật phẩm, bộ sưu tập, hàng xóm và các trang hướng dẫn.
+Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
+
+**Mở web:** https://khuongnguyen2908.github.io/Petit-Helper/
+
+## Dùng web thế nào
+
+- **Trang chủ**: đếm ngược sự kiện / phiên bản mới, sinh nhật hàng xóm sắp tới, lối tắt vào từng mục.
+- **Tìm kiếm** (ô trên cùng): gõ tên tiếng Anh (vd `Kabuto`, `Rug`, `Tea`), tìm trong mọi mục cùng lúc.
+- **Mỗi mục** (Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập): lọc theo độ hiếm, nơi sống, giờ, thời tiết, bộ, màu, chất liệu,
+  cách có…; con số cạnh mỗi lựa chọn là số món còn lại nếu chọn nó. Sắp xếp theo tên, số thứ tự, giá bán, độ hiếm.
+- **Bấm vào một món** để xem chi tiết; tên bộ, tên hàng xóm, nguyên liệu bấm được để chuyển sang trang tương ứng.
+- **Nút ✓ / Đã có**: đánh dấu đồ đã sưu tầm; thanh tiến độ ở đầu mỗi mục đếm số đã có. Dữ liệu này chỉ lưu trong trình duyệt của bạn
+  (đổi máy / xoá dữ liệu trình duyệt thì mất).
+- **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
+- **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
+
+Dữ liệu lấy từ [The Petit Planet Wiki](https://petitplanet.wiki) qua API chính thức của wiki, tự cập nhật mỗi ngày.
+Nội dung wiki theo giấy phép [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): web này **phi thương mại**,
+luôn ghi nguồn ở chân trang, và phần dữ liệu / nội dung lấy từ wiki dùng lại theo cùng giấy phép.
+Petit Helper do người hâm mộ làm, không liên quan tới HoYoverse.
+
+## Chạy ở máy
+
+Cần Node.js 22 trở lên.
+
+```powershell
+npm install
+```
+
+```powershell
+npm run dev
+```
+
+Mở địa chỉ Vite in ra (mặc định http://localhost:5173).
+
+## Lấy dữ liệu mới từ wiki
+
+```powershell
+npm run data
+```
+
+Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
+
+| File | Nội dung |
+|---|---|
+| `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch |
+| `search.json` | Chỉ mục tìm kiếm gọn: tên, bảng, ảnh, độ hiếm |
+| `pages/*.json`, `pages/index.json` | Nội dung các trang hướng dẫn, trang hàng xóm, trang nhóm sinh vật (HTML của wiki, web lọc lại khi hiển thị) |
+| `meta.json` | Ngày cập nhật, số lượng, đếm ngược sự kiện, nguồn và giấy phép |
+
+Script đi chậm (~1 yêu cầu/giây), chỉ tải lại trang có sửa đổi. Wiki lỗi hoặc trả thiếu quá nửa so với lần trước thì giữ bản cũ.
+Ảnh hiển thị thẳng từ máy chủ ảnh của wiki (`cdn.petitplanet.wiki`), không lưu trong repo.
+
+## Build và đăng web
+
+```powershell
+npm run build
+```
+
+Ra thư mục `dist/`. Trên GitHub, file `.github/workflows/cap-nhat.yml` tự làm:
+- Mỗi ngày 6:00 sáng giờ Việt Nam (và khi bấm chạy tay trong tab **Actions**): lấy dữ liệu mới → commit nếu có đổi → build → đăng lên GitHub Pages.
+- Mỗi lần push lên nhánh `main`: build và đăng bằng dữ liệu đang có.
+
+Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Build and deployment → Source: GitHub Actions**;
+**Settings → Environments → github-pages** cho phép nhánh `main` deploy.
+
+## Cấu trúc code
+
+| Đường dẫn | Việc |
+|---|---|
+| `src/sections.ts` | Cấu hình từng mục: bộ lọc, cách sắp xếp, các ô thông tin chi tiết |
+| `src/pages/` | Màn hình: trang chủ, danh sách + chi tiết, hàng xóm, hướng dẫn, tìm kiếm |
+| `src/components/WikiHtml.tsx` | Lọc HTML của wiki (chỉ giữ thẻ an toàn, đổi liên kết sang trang trong web) |
+| `src/lib/` | Tải dữ liệu, định tuyến bằng `#`, lưu "Đã có" |

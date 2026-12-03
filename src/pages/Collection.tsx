@@ -4,7 +4,8 @@ import { href, go, withQuery } from '../lib/router';
 import { useCollected, keyOf } from '../lib/collected';
 import { useResolver } from '../lib/links';
 import { useT } from '../lib/lang';
-import type { Section, Filter } from '../sections';
+import { SYNC_SECTION, type Section, type Filter } from '../sections';
+import { useSync, syncReady } from '../lib/dong-bo';
 import { Img, QualityPill, CollectButton, Loading, ErrorBox } from '../components/ui';
 import { Detail } from './Detail';
 
@@ -152,6 +153,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
         <div className="progress" title="Số món bạn đã đánh dấu Đã có">
           <div className="progress-text"><b>{have}</b> / {total} đã có</div>
           <div className="progress-bar"><span style={{ width: `${total ? (have / total) * 100 : 0}%` }} /></div>
+          <SyncHint />
         </div>
       </div>
 
@@ -266,5 +268,16 @@ function FacetGroup({ label, entries, picked, onToggle }: {
         </div>
       )}
     </div>
+  );
+}
+
+/** Dòng nhỏ dưới thanh tiến độ: đang đồng bộ hay chỉ lưu trên máy này. */
+function SyncHint() {
+  const st = useSync();
+  if (!syncReady) return null;
+  return (
+    <a className="sync-hint" href={href(SYNC_SECTION.id)}>
+      {st.code ? (st.status === 'error' ? 'Đồng bộ đang lỗi — xem' : 'Đã bật đồng bộ') : 'Chỉ lưu trên máy này · Đồng bộ sang máy khác'}
+    </a>
   );
 }

@@ -3,3 +3,6 @@ dist/
 *.tsbuildinfo
 .claude/settings.local.json
 dich-tam/
+.env*.local
+may-chu-dong-bo/node_modules/
+may-chu-dong-bo/.wrangler/

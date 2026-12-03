@@ -1,9 +1,14 @@
 import { useSyncExternalStore } from 'react';
 
-/** Đồ "Đã có" — lưu trong trình duyệt (localStorage), không gửi đi đâu. */
+/**
+ * Đồ "Đã có" — lưu trong trình duyệt (localStorage).
+ * Nếu người dùng bật mã đồng bộ (src/lib/dong-bo.ts) thì danh sách được gửi lên máy chủ đồng bộ, không gửi đi đâu khác.
+ */
 const KEY = 'petit-helper:collected:v1';
 let set: Set<string> = load();
 const listeners = new Set<() => void>();
+/** Gọi khi người dùng tự bấm Đã có / bỏ (không gọi khi dữ liệu đến từ máy chủ đồng bộ). */
+const localChange = new Set<() => void>();
 
 function load(): Set<string> {
   try {
@@ -14,7 +19,7 @@ function load(): Set<string> {
   }
 }
 
-function emit() {
+function save() {
   try { localStorage.setItem(KEY, JSON.stringify([...set])); } catch { /* bộ nhớ đầy / chế độ ẩn danh */ }
   listeners.forEach((l) => l());
 }
@@ -29,7 +34,23 @@ export function toggleCollected(section: string, name: string) {
   const k = keyOf(section, name);
   set = new Set(set);
   if (set.has(k)) set.delete(k); else set.add(k);
-  emit();
+  save();
+  localChange.forEach((l) => l());
+}
+
+export function getCollected(): string[] {
+  return [...set];
+}
+
+/** Thay cả danh sách (dữ liệu tải từ máy chủ đồng bộ). */
+export function replaceCollected(items: string[]) {
+  set = new Set(items);
+  save();
+}
+
+export function onLocalChange(l: () => void): () => void {
+  localChange.add(l);
+  return () => localChange.delete(l);
 }
 
 export function useCollected(): Set<string> {

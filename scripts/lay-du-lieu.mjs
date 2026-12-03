@@ -231,8 +231,11 @@ async function bannerFromPage(title, text, categoryItems) {
     return { name: cleanWiki(name), price: Number(price) || null, limit: Number(limit) || null };
   });
   const alongside = ['alongside', 'alongside2', 'alongside3'].map((k) => box[k]).filter(Boolean);
+  // {{Beta|Final Beta Test}} — banner của bản thử nghiệm, không phải bản chính thức
+  const beta = /\{\{\s*Beta\s*\|\s*([^}|]+)/i.exec(text)?.[1].trim() ?? (/\{\{\s*Beta\s*\}\}/i.test(text) ? 'Beta' : null);
   return {
     page_name: title,
+    beta,
     name: cleanWiki(box.name ?? title).replace(/\s+\d{4}-\d{2}-\d{2}$/, ''),
     image: box.image ? box.image.replace(/_/g, ' ') : null,
     type: box.type ?? null, // New Curios (banner giới hạn) | Seasonal Goods (banner thường)

@@ -14,10 +14,11 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   Bộ lọc nằm trên đường dẫn: bấm Back quay lại vẫn còn, gửi link cho bạn bè là họ thấy đúng danh sách đã lọc.
 - **Bấm vào một món** để xem chi tiết; tên bộ, tên hàng xóm, nguyên liệu bấm được để chuyển sang trang tương ứng.
   Màu, chất liệu, bộ, cách có… bấm được để xem mọi món cùng giá trị đó.
-- **Nút ✓ / Đã có**: đánh dấu đồ đã sưu tầm; thanh tiến độ ở đầu mỗi mục đếm số đã có. Dữ liệu này chỉ lưu trong trình duyệt của bạn
-  (đổi máy / xoá dữ liệu trình duyệt thì mất).
+- **Nút ✓ / Đã có**: đánh dấu đồ đã sưu tầm; thanh tiến độ ở đầu mỗi mục đếm số đã có. Mặc định chỉ lưu trong trình duyệt của bạn.
+- **Đồng bộ** (menu Thêm): tạo một mã bí mật 12 ký tự rồi nhập mã đó ở máy khác để dùng chung danh sách "Đã có". Không cần tài khoản;
+  giữ kín mã, mất mã thì không lấy lại được.
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
-- **Banner**: các đợt quay Starsea Call đang chạy, sắp tới và đã kết thúc; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
+- **Banner**: các đợt quay Starsea Call đang chạy, sắp tới, đã kết thúc và của bản thử nghiệm; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
   Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
 - **Mẹo**: mẹo khởi đầu, mẹo nên biết, 24 sai lầm người mới nên tránh; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
@@ -103,4 +104,5 @@ Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Bui
 | `src/noi-dung/` | Nội dung viết tay của mục Mẹo và Hỏi đáp |
 | `public/dich/` | Từ điển dịch dữ liệu wiki sang tiếng Việt (`vi-ngan.json` chữ ngắn, `vi-dai.json` câu dài); quy tắc dịch ở `scripts/huong-dan-dich.md`, tìm chữ chưa dịch bằng `npm run chua-dich` |
 | `src/components/WikiHtml.tsx` | Lọc HTML của wiki (chỉ giữ thẻ an toàn, đổi liên kết sang trang trong web) |
-| `src/lib/` | Tải dữ liệu, định tuyến bằng `#`, lưu "Đã có" |
+| `src/lib/` | Tải dữ liệu, định tuyến bằng `#`, lưu "Đã có", đồng bộ bằng mã (`dong-bo.ts`) |
+| `may-chu-dong-bo/` | Máy chủ đồng bộ (Cloudflare Worker + D1) — cách chạy / đăng ở `may-chu-dong-bo/README.md` |

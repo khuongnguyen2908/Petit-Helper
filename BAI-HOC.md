@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng | Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
@@ -27,6 +27,13 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Trang wiki của bản thử nghiệm bị coi như bản chính thức
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: người dùng thấy banner trang phục "chưa bắt đầu mà đã kết thúc" (20/9 – 19/10/2026, trước ngày ra game 4/12).
+- Nguyên nhân: wiki giữ trang banner của Final Beta Test, có `{{Beta|Final Beta Test}}` ở đầu trang; script không đọc nhãn này.
+- Đã sửa thế nào: `bannerFromPage` ghi `beta`; web xếp vào nhóm "Bản thử nghiệm". Banner chính thức chưa có trang → ô chờ, không đoán giờ.
+- Lần sau tránh bằng cách: lấy loại trang mới từ wiki → xem trang có `{{Beta…}}` / ngày trước ngày ra game không, tách riêng ngay từ đầu.
 
 ### Số liệu viết tay theo trí nhớ / bản tóm tắt bị hiểu sai
 - Ngày: 03/12/2026

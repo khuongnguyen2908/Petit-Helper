@@ -44,6 +44,16 @@
   wiki sửa thì sửa theo. Quote / luật banner dịch qua từ điển `vi-dai.json` (`banners` trong `FIELDS`).
   Ảnh banner lớn: máy chủ ảnh chỉ có bản 800px (Floradise ~600KB) → `imageCandidates` thử 800px khi cỡ ≥ 600.
   Lúc ghi: Floradise (bắt đầu 08:00 04/12/2026 giờ VN) sắp tới; Galactic / Astral Dreamseeker 04/12 chưa có trang wiki riêng.
+  Sửa 03/12/2026: banner trang wiki có `{{Beta|Final Beta Test}}` → script ghi `beta`, web xếp vào nhóm "Bản thử nghiệm" (3 banner tháng 9–10/2026).
+  Banner wiki chỉ nhắc ở ô `alongside` mà chưa có trang → web hiện ô chờ "Chạy cùng Floradise · giờ chưa rõ" (`withPlaceholders`, không đoán giờ).
+  Nguồn giờ chính xác khác: bài X của @PetitPlanetGame (đọc được qua api.fxtwitter.com, không tự động được).
+- Menu (03/12/2026): icon cùng ô 22px; Hướng dẫn / Mẹo / Hỏi đáp / Đồng bộ / Thông tin gom vào nút "Thêm ▾" (`NAV_MORE` trong `Layout.tsx`),
+  điện thoại hiện thẳng trong ☰. Icon Hỏi đáp đổi sang `Trixie Icon.png` (Loomi Icon không có trên wiki).
+- Đồng bộ "Đã có" bằng mã (03/12/2026): trang `#/dong-bo` (`src/pages/Sync.tsx`, `src/lib/dong-bo.ts`), không tài khoản — mã 12 ký tự.
+  Máy chủ `may-chu-dong-bo/` (Cloudflare Worker + D1, tài khoản Cloudflare của người dùng, đăng nhập wrangler trên máy này),
+  địa chỉ https://petit-helper-dong-bo.khuongnguyen2908.workers.dev. Gộp: máy chủ giữ bản mới nhất; hai bên cùng sửa thì gộp hợp.
+  Đã thử: 17 phép kiểm API (trên máy + bản thật), luồng tạo mã / bấm Đã có / tải lại / ngừng / máy thứ hai nhập mã / mất mạng rồi có lại.
+  Dữ liệu thử trên D1 đã xoá (bảng rỗng lúc ghi).
 - Gardevoir góc phải dưới (03/12/2026): GIF người dùng gửi, đã tách nền trắng bên ngoài (giữ váy trắng) →
   WebP động lặp mãi `public/anh/gardevoir.webp` (78KB). Người dùng biết là nhân vật Pokémon (bản quyền Nintendo / Game Freak / TPC), vẫn chọn đăng.
   `Layout.tsx` (`useMascot`): cao 140px, điện thoại 90px, không chặn bấm (pointer-events none), nút × ẩn → lưu localStorage
@@ -57,6 +67,8 @@
 - Kho quy trình: `D:\Game\Claude Project\_Kho quy trinh`; loại: Khác — chỉ dùng chung (`chung\`). Không có file khung riêng.
 - Node 22+ (máy hiện có Node 24), Vite 7, React 19, TypeScript 5.9. Không có công cụ ngoài giữ file — AI sửa thẳng mọi file.
 - `public/data/` do script sinh ra — không sửa tay, chạy `npm run data`. `public/dich/` (từ điển dịch) viết tay — script không ghi đè.
+- Máy chủ đồng bộ: thư mục `may-chu-dong-bo/` có package riêng (wrangler 231MB trong `node_modules`, không commit);
+  đăng bản mới `npm run deploy` trong thư mục đó — đây là việc ra bên ngoài, hỏi người dùng trước. Chi tiết: `may-chu-dong-bo/README.md`.
 - Lệnh tìm chữ chưa dịch: `npm run chua-dich` → `dich-tam/chua-dich.json` (thư mục `dich-tam/` không commit).
 - Lệnh kiểm tra: `npm run check` (tsc). Build: `npm run build` (ra `dist/`, đã có trong `.gitignore`).
 - Cách AI tự chạy thử: `preview_start` tên `petit-helper-ai-test` (`.claude/launch.json`, cổng 5291); thử xong `preview_stop`.

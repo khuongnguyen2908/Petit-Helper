@@ -1,0 +1,14 @@
+# Cloudflare Worker: máy chủ đồng bộ "Đã có" của Petit Helper.
+# Cài đặt / cập nhật: xem may-chu-dong-bo/README.md
+name = "petit-helper-dong-bo"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Web được phép gọi máy chủ (localhost luôn được phép để chạy thử)
+ALLOWED_ORIGINS = "https://khuongnguyen2908.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "petit-helper-dong-bo"
+database_id = "726f6283-fb3b-48d7-b45b-7e42a016ca32"

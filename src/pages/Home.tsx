@@ -5,7 +5,7 @@ import { useCollected } from '../lib/collected';
 import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
 import { Img } from '../components/ui';
 import { Planet } from '../components/Layout';
-import { BannerCard, bannerStatus, useNow, type Banner } from './Banners';
+import { BannerCard, bannerStatus, useNow, withPlaceholders, type Banner } from './Banners';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -27,9 +27,10 @@ export function Home() {
   const { data: neighbors } = useJson<Row[]>('neighbors.json');
   const { data: banners } = useJson<Banner[]>('banners.json');
   const now = useNow();
-  const liveBanners = (banners ?? [])
-    .filter((b) => bannerStatus(b, now) !== 'ket-thuc')
-    .sort((a, b) => Date.parse(a.start ?? '') - Date.parse(b.start ?? ''));
+  // Banner đang chạy / sắp tới (bỏ banner đã hết và banner bản thử nghiệm); ô chờ đứng ngay sau banner chạy cùng
+  const liveBanners = withPlaceholders(banners ?? [])
+    .filter((b) => { const s = bannerStatus(b, now); return s === 'dang-chay' || s === 'sap-toi'; })
+    .sort((a, b) => (Date.parse((a.with ?? a).start ?? '') || 0) - (Date.parse((b.with ?? b).start ?? '') || 0) || (a.with ? 1 : 0) - (b.with ? 1 : 0));
   const collected = useCollected();
   const haveBy = (id: string) => [...collected].filter((k) => k.startsWith(id + ':')).length;
 

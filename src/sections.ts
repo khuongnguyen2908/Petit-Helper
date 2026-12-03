@@ -133,7 +133,8 @@ export const NEIGHBOR_SECTION = { id: 'hang-xom', file: 'neighbors', label: 'Hà
 export const BANNER_SECTION = { id: 'banner', label: 'Banner', icon: 'Curio Sea Whistle Icon.png' };
 export const GUIDE_SECTION = { id: 'huong-dan', label: 'Hướng dẫn', icon: 'DIY Bench Icon.png' };
 export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' };
-export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Loomi Icon.png' };
+export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Trixie Icon.png' };
+export const SYNC_SECTION = { id: 'dong-bo', label: 'Đồng bộ', icon: 'Cherrywood Planet Box Icon.png' };
 export const INFO_SECTION = { id: 'thong-tin', label: 'Thông tin', icon: 'Floradise Letter Box Icon.png' };
 
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id);

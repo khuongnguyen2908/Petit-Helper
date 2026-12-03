@@ -10,6 +10,10 @@ import { Img, QualityPill, WikiLink, Loading, ErrorBox } from '../components/ui'
 /** Một banner (Starsea Call) — sinh ra bởi scripts/lay-du-lieu.mjs → public/data/banners.json */
 export interface Banner {
   page_name: string;
+  /** Tên bản thử nghiệm (vd "Final Beta Test") nếu là banner của bản thử nghiệm */
+  beta?: string | null;
+  /** Ô chờ: banner wiki chỉ nhắc tên ở trang banner khác (chưa có trang riêng) — đây là banner chạy cùng */
+  with?: Banner;
   name: string;
   image: string | null;
   type: string;
@@ -25,11 +29,31 @@ export interface Banner {
   shop: { name: string; price: number | null; limit: number | null }[];
 }
 
-type Status = 'dang-chay' | 'sap-toi' | 'ket-thuc';
-const STATUS_LABEL: Record<Status, string> = { 'dang-chay': 'Đang chạy', 'sap-toi': 'Sắp tới', 'ket-thuc': 'Đã kết thúc' };
+type Status = 'dang-chay' | 'sap-toi' | 'ket-thuc' | 'thu-nghiem';
+const STATUS_LABEL: Record<Status, string> = { 'dang-chay': 'Đang chạy', 'sap-toi': 'Sắp tới', 'ket-thuc': 'Đã kết thúc', 'thu-nghiem': 'Bản thử nghiệm' };
+const dateSuffix = /\/\d{4}-\d{2}-\d{2}$/;
+
+/** Banner trong dữ liệu + ô chờ cho banner "chạy cùng" mà wiki chưa có trang riêng. */
+export function withPlaceholders(data: Banner[]): Banner[] {
+  const have = new Set(data.map((b) => b.page_name));
+  const extra: Banner[] = [];
+  for (const b of data) {
+    for (const a of b.alongside) {
+      if (have.has(a)) continue;
+      have.add(a);
+      extra.push({
+        page_name: a, name: a.replace(dateSuffix, ''), with: b, beta: b.beta, image: null, type: '', start: null, end: null,
+        alongside: [], announcement: null, quote: null, rules: [], drops: [], currency: null, shop: [],
+      });
+    }
+  }
+  return [...data, ...extra];
+}
 const THEME_LABEL = { outfit: 'Đồ mặc', furniture: 'Nội thất' } as const;
 
 export function bannerStatus(b: Banner, now: number): Status {
+  if (b.beta) return 'thu-nghiem';
+  if (b.with) return bannerStatus(b.with, now);
   const start = b.start ? Date.parse(b.start) : NaN;
   const end = b.end ? Date.parse(b.end) : NaN;
   if (start > now) return 'sap-toi';
@@ -66,7 +90,9 @@ export function useNow(stepMs = 30000): number {
 }
 
 function statusLine(b: Banner, now: number): string {
+  if (b.with) return `Chạy cùng ${b.with.name} · wiki chưa có trang, giờ chưa rõ`;
   const s = bannerStatus(b, now);
+  if (s === 'thu-nghiem') return `${b.beta} · ${vnTime(b.start, false)} → ${vnTime(b.end, false)}`;
   if (s === 'sap-toi') return `Bắt đầu sau ${leftText(Date.parse(b.start!) - now)}`;
   if (s === 'dang-chay') return b.end ? `Còn ${leftText(Date.parse(b.end) - now)}` : 'Đang chạy';
   return `Kết thúc ${vnTime(b.end, false)}`;
@@ -76,12 +102,12 @@ function statusLine(b: Banner, now: number): string {
 export function BannerCard({ b, now }: { b: Banner; now: number }) {
   const s = bannerStatus(b, now);
   return (
-    <a className={`banner-card ${s}`} href={href(BANNER_SECTION.id, b.page_name)}>
+    <a className={`banner-card ${s}${b.with ? ' cho' : ''}`} href={href(BANNER_SECTION.id, (b.with ?? b).page_name)}>
       <div className="banner-art"><Img file={b.image ?? undefined} size={800} alt={b.name} /></div>
       <div className="banner-info">
         <span className={`banner-status ${s}`}>{STATUS_LABEL[s]}</span>
         <b>{b.name}</b>
-        <span className="muted small">{b.type}{b.theme ? ` · ${THEME_LABEL[b.theme]}` : ''}</span>
+        <span className="muted small">{b.with ? 'Chưa có thông tin' : b.type}{b.theme ? ` · ${THEME_LABEL[b.theme]}` : ''}</span>
         <span className="banner-left">{statusLine(b, now)}</span>
       </div>
     </a>
@@ -93,10 +119,17 @@ export function Banners() {
   const now = useNow();
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Loading />;
-  const groups: [Status, Banner[]][] = (['dang-chay', 'sap-toi', 'ket-thuc'] as Status[]).map((s) => {
-    const list = data.filter((b) => bannerStatus(b, now) === s);
+  const all = withPlaceholders(data);
+  const groups: [Status, Banner[]][] = (['dang-chay', 'sap-toi', 'ket-thuc', 'thu-nghiem'] as Status[]).map((s) => {
+    const list = all.filter((b) => bannerStatus(b, now) === s);
     // Đang chạy / sắp tới: cái gần nhất lên trước; đã kết thúc: mới nhất lên trước
-    list.sort((a, b) => (s === 'ket-thuc' ? Date.parse(b.end ?? '') - Date.parse(a.end ?? '') : Date.parse((s === 'sap-toi' ? a.start : a.end) ?? '') - Date.parse((s === 'sap-toi' ? b.start : b.end) ?? '')));
+    // Ô chờ xếp theo banner chạy cùng, ngay sau nó
+    const desc = s === 'ket-thuc' || s === 'thu-nghiem';
+    const t = (x: Banner) => {
+      const o = x.with ?? x;
+      return (Date.parse((s === 'sap-toi' ? o.start : o.end) ?? '') || 0) + (x.with ? (desc ? -1 : 1) : 0);
+    };
+    list.sort((a, b) => (desc ? t(b) - t(a) : t(a) - t(b)));
     return [s, list];
   });
   return (
@@ -108,9 +141,12 @@ export function Banners() {
           <p className="muted">Các đợt quay Starsea Call: món có trong banner, tỉ lệ, giá mỗi lượt. Giờ đã đổi sang giờ Việt Nam.</p>
         </div>
       </div>
-      {groups.map(([s, list]) => (
+      {groups.filter(([s, list]) => s === 'dang-chay' || s === 'sap-toi' || list.length > 0).map(([s, list]) => (
         <section key={s} className="banner-group">
           <h2>{STATUS_LABEL[s]} <span className="muted small">({list.length})</span></h2>
+          {s === 'thu-nghiem' && (
+            <p className="muted">Banner của các đợt thử nghiệm trước khi game ra chính thức (wiki ghi lại). Để tham khảo món và tỉ lệ, không còn quay được.</p>
+          )}
           {list.length === 0 ? (
             <p className="muted">{s === 'dang-chay' ? 'Hiện chưa có banner nào đang chạy.' : s === 'sap-toi' ? 'Wiki chưa đăng banner sắp tới.' : 'Chưa có.'}</p>
           ) : (
@@ -153,6 +189,7 @@ export function BannerDetail({ name }: { name: string }) {
             <div><dt>Kết thúc</dt><dd>{vnTime(b.end)}</dd></div>
           </dl>
           <p className="muted small">Đã đổi sang giờ Việt Nam (wiki ghi giờ UTC+8, nhanh hơn Việt Nam 1 tiếng).</p>
+          {b.beta && <p className="banner-beta-note">Banner của bản thử nghiệm <b>{b.beta}</b> (trước khi game ra chính thức), không còn quay được. Món và tỉ lệ để tham khảo.</p>}
           {target && left > 0 && (
             <div className="banner-countdown" role="timer">
               <span>{s === 'sap-toi' ? 'Bắt đầu sau' : 'Còn'}</span>

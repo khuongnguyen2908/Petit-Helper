@@ -1,19 +1,18 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, INFO_SECTION } from '../sections';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, INFO_SECTION } from '../sections';
 import { useJson, type Meta } from '../lib/data';
 import { go } from '../lib/router';
 import { useLang } from '../lib/lang';
 import { Img } from './ui';
 
-const NAV = [
+interface NavItem { id: string; label: string; icon: string }
+const NAV: NavItem[] = [
   ...SECTIONS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
   NEIGHBOR_SECTION,
   BANNER_SECTION,
-  GUIDE_SECTION,
-  TIPS_SECTION,
-  FAQ_SECTION,
-  INFO_SECTION,
 ];
+/** Gom vào nút "Thêm ▾" trên máy tính cho đỡ chật; điện thoại hiện thẳng trong menu ☰. */
+const NAV_MORE: NavItem[] = [GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, INFO_SECTION];
 
 export function Layout({ current, children }: { current: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
@@ -38,12 +37,8 @@ export function Layout({ current, children }: { current: string; children: React
         <nav className={`nav ${menu ? 'open' : ''}`} aria-label="Các mục">
           <div className="nav-inner">
             <a href="#/" className={current === '' ? 'active' : ''}>Trang chủ</a>
-            {NAV.map((n) => (
-              <a key={n.id} href={`#/${n.id}`} className={current === n.id ? 'active' : ''}>
-                <Img file={n.icon} size={64} alt="" className="nav-icon" />
-                {n.label}
-              </a>
-            ))}
+            {NAV.map((n) => <NavLink key={n.id} n={n} current={current} />)}
+            <NavMore current={current} />
           </div>
         </nav>
       </header>
@@ -67,6 +62,41 @@ export function Layout({ current, children }: { current: string; children: React
           {meta && <p className="muted">Dữ liệu cập nhật lần cuối: {new Date(meta.dataUpdatedAt).toLocaleString('vi-VN')}</p>}
         </div>
       </footer>
+    </div>
+  );
+}
+
+function NavLink({ n, current }: { n: NavItem; current: string }) {
+  return (
+    <a href={`#/${n.id}`} className={current === n.id ? 'active' : ''} aria-current={current === n.id ? 'page' : undefined}>
+      <span className="nav-icon-box"><Img file={n.icon} size={64} alt="" className="nav-icon" /></span>
+      {n.label}
+    </a>
+  );
+}
+
+function NavMore({ current }: { current: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const activeHere = NAV_MORE.some((n) => n.id === current);
+  useEffect(() => setOpen(false), [current]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+  return (
+    <div className={`nav-more ${open ? 'open' : ''}`} ref={ref}>
+      <button type="button" className={`nav-more-btn ${activeHere ? 'active' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        Thêm
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+      </button>
+      <div className="nav-more-menu">
+        {NAV_MORE.map((n) => <NavLink key={n.id} n={n} current={current} />)}
+      </div>
     </div>
   );
 }

@@ -1,14 +1,17 @@
 # Ghi chú làm tiếp (cập nhật 03/12/2026)
 
 ## Mở dự án ở máy mới
-- Cài Node.js 22+ và git. Clone repo (khi đã có repo GitHub), rồi `npm install`, `npm run dev`.
+- Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
+- Repo public, nhánh `main`. Web: https://khuongnguyen2908.github.io/Petit-Helper/
+- Bot GitHub Actions commit dữ liệu mỗi ngày → luôn `git pull` trước khi sửa.
 - Kho quy trình phải có ở `D:\Game\Claude Project\_Kho quy trinh` (clone https://github.com/khuongnguyen2908/Quy-Tr-nh-Claude).
 
 ## Đang ở đâu
 - Xong (03/12/2026): cài quy trình; script lấy dữ liệu `scripts/lay-du-lieu.mjs`; web Vite + React + TS đủ các mục
   (Trang chủ có đếm ngược + sinh nhật hàng xóm, Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập, Hàng xóm, Hướng dẫn, Tìm kiếm);
-  nút "Đã có" lưu localStorage; workflow `.github/workflows/cap-nhat.yml` (6:00 sáng VN mỗi ngày). `git init` nhánh `main`, **chưa commit**.
-- Đang chờ người dùng: xem web bằng trình duyệt của họ (kiểm ảnh); tạo repo GitHub **public**; bật Pages (Source: GitHub Actions); gửi link repo → AI push khi được bảo.
+  nút "Đã có" lưu localStorage; workflow `.github/workflows/cap-nhat.yml` (6:00 sáng VN mỗi ngày); README có phần hướng dẫn dùng.
+  Đã push lần đầu lên GitHub (03/12/2026, commit 861cdb5).
+- Đang chờ người dùng: bật Pages (Settings → Pages → Source: GitHub Actions) rồi chạy lại workflow; xem web bằng trình duyệt của họ (kiểm ảnh).
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~58 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
 - Dữ liệu wiki có chỗ không đồng nhất (độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue"; bảng Quần áo mới 337 dòng trong khi wiki đếm 683 trang) — web hiện đúng như wiki, chưa gộp.
 

@@ -11,7 +11,9 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Tìm kiếm** (ô trên cùng): gõ tên tiếng Anh (vd `Kabuto`, `Rug`, `Tea`), tìm trong mọi mục cùng lúc.
 - **Mỗi mục** (Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập): lọc theo độ hiếm, nơi sống, giờ, thời tiết, bộ, màu, chất liệu,
   cách có…; con số cạnh mỗi lựa chọn là số món còn lại nếu chọn nó. Sắp xếp theo tên, số thứ tự, giá bán, độ hiếm.
+  Bộ lọc nằm trên đường dẫn: bấm Back quay lại vẫn còn, gửi link cho bạn bè là họ thấy đúng danh sách đã lọc.
 - **Bấm vào một món** để xem chi tiết; tên bộ, tên hàng xóm, nguyên liệu bấm được để chuyển sang trang tương ứng.
+  Màu, chất liệu, bộ, cách có… bấm được để xem mọi món cùng giá trị đó.
 - **Nút ✓ / Đã có**: đánh dấu đồ đã sưu tầm; thanh tiến độ ở đầu mỗi mục đếm số đã có. Dữ liệu này chỉ lưu trong trình duyệt của bạn
   (đổi máy / xoá dữ liệu trình duyệt thì mất).
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
@@ -46,9 +48,9 @@ Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
 
 | File | Nội dung |
 |---|---|
-| `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch |
+| `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch; món có trang riêng mà bảng chưa có thì lấy từ khung thông tin trên trang |
 | `search.json` | Chỉ mục tìm kiếm gọn: tên, bảng, ảnh, độ hiếm |
-| `pages/*.json`, `pages/index.json` | Nội dung các trang hướng dẫn, trang hàng xóm, trang nhóm sinh vật (HTML của wiki, web lọc lại khi hiển thị) |
+| `pages/*.json`, `pages/index.json` | Nội dung các trang hướng dẫn (kèm trang mà Trang chủ wiki đang trỏ tới), trang hàng xóm, trang nhóm sinh vật (HTML của wiki, web lọc lại khi hiển thị) |
 | `meta.json` | Ngày cập nhật, số lượng, đếm ngược sự kiện, nguồn và giấy phép |
 
 Script đi chậm (~1 yêu cầu/giây), chỉ tải lại trang có sửa đổi. Wiki lỗi hoặc trả thiếu quá nửa so với lần trước thì giữ bản cũ.

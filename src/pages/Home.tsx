@@ -42,7 +42,7 @@ export function Home() {
             <h1><Planet size={44} /> Petit Helper</h1>
             <p>Sổ tay tra cứu cho người chơi <b>Petit Planet</b>: sinh vật, nội thất, quần áo, món ăn, hàng xóm. Dữ liệu lấy từ The Petit Planet Wiki, tự cập nhật mỗi ngày.</p>
           </div>
-          {meta?.countdowns.map((c) => <CountdownCard key={c.title} c={c} />)}
+          {meta?.countdowns.filter(stillShown).map((c) => <CountdownCard key={c.title} c={c} />)}
         </div>
       </section>
 
@@ -99,6 +99,13 @@ export function Home() {
       )}
     </div>
   );
+}
+
+/** Đếm ngược ẩn sau khi đã ra mắt / kết thúc được 7 ngày (đến lúc đó wiki thường đã đổi sang mốc mới). */
+const SHOW_AFTER_MS = 7 * 86400000;
+function stillShown(c: Countdown): boolean {
+  const last = new Date(c.end ?? c.start).getTime();
+  return Date.now() - last < SHOW_AFTER_MS;
 }
 
 function CountdownCard({ c }: { c: Countdown }) {

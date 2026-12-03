@@ -11,7 +11,8 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới | Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới | Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng | Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -26,6 +27,14 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 
 ## 1. Lấy dữ liệu từ wiki
 
+### Bảng dữ liệu của wiki thiếu nhiều món so với trang
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: web có 337 món Quần áo trong khi wiki có 683 trang; Nội thất, Vật phẩm cũng thiếu.
+- Nguyên nhân: bảng Bucket chỉ có món mà trang đã được wiki ghi vào bảng; nhiều trang mới chưa vào.
+- Đã sửa thế nào: `BUCKETS[].extra` trong `scripts/lay-du-lieu.mjs` — lấy danh mục, trang chưa có trong bảng thì đọc khung `{{X Infobox}}`
+  (`parseTemplate`, `rowFromInfobox`). Sau sửa: Quần áo 697, Nội thất 1055, Vật phẩm 398, Bộ sưu tập 110 (11 bộ còn lại đã gỡ khỏi game).
+- Lần sau tránh bằng cách: thêm mục mới thì so số dòng bảng với số trang trong danh mục (`prop=categoryinfo`).
+
 ### Bảng ra 0 dòng vì đọc sai trường true/false
 - Ngày: 03/12/2026
 - Chuyện gì xảy ra: lần chạy đầu, Quần áo / Món ăn / Vật phẩm / Bộ sưu tập ra 0 dòng (Sinh vật, Hàng xóm vẫn đủ).
@@ -39,3 +48,13 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Nguyên nhân: Cloudflare của wiki chặn user-agent có chữ "Claude" (robots.txt của wiki cũng chặn ClaudeBot). Chrome thường: 200.
 - Đã sửa thế nào: không sửa (không lách). Kiểm ảnh có thật bằng API `titles=File:...`; ảnh lỗi thì web hiện ô chữ cái.
 - Lần sau tránh bằng cách: kiểm phần ảnh bằng `curl` UA Chrome hoặc nhờ người dùng xem trên trình duyệt của họ; ghi rõ "chưa thấy ảnh" khi báo.
+
+## 2. Giao diện web
+
+### Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: lọc Nội thất còn 18 món, sang mục khác rồi Back thì về đủ 960; đóng chi tiết bằng × rồi Back thì chi tiết mở lại.
+- Nguyên nhân: bộ lọc giữ trong bộ nhớ của trang (mất khi rời mục); nút × đẩy thêm một bước lịch sử thay vì lùi.
+- Đã sửa thế nào: bộ lọc nằm trên đường dẫn (`#/noi-that?set=Bazaar&q=…`, `src/pages/Collection.tsx`, đổi bằng `go(…, true)`);
+  × / Esc gọi `history.back()` nếu chi tiết mở từ danh sách, còn lại thay đường dẫn. `router.ts` tách `?…` trước khi giải mã.
+- Lần sau tránh bằng cách: trạng thái người dùng muốn giữ khi Back / gửi link thì để trên đường dẫn; thử Back sau mỗi thao tác mở / đóng.

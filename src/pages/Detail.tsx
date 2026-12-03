@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useJson, vals, type Row } from '../lib/data';
-import { href } from '../lib/router';
+import { href, go, filterHref } from '../lib/router';
 import type { Resolver } from '../lib/links';
 import type { Section } from '../sections';
-import { Img, QualityPill, CollectButton, LinkedList, WikiLink } from '../components/ui';
+import { Img, QualityPill, CollectButton, WikiLink } from '../components/ui';
 
 /** Bảng chi tiết một món (mở chồng lên danh sách). */
-export function Detail({ section, row, name, resolver, onClose }: {
-  section: Section; row: Row | undefined; name: string; resolver: Resolver; onClose: () => void;
+export function Detail({ section, row, name, resolver, query, onClose }: {
+  section: Section; row: Row | undefined; name: string; resolver: Resolver; query: URLSearchParams; onClose: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
@@ -23,9 +23,23 @@ export function Detail({ section, row, name, resolver, onClose }: {
     box.current?.scrollTo(0, 0);
   }, [name]);
 
+  // Bấm sang món khác cùng mục (vd món trong bộ): thay chi tiết đang mở, không chồng thêm lịch sử
+  // → nút × vẫn đưa về đúng danh sách. Giữ nguyên bộ lọc đang có.
+  const onSheetClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const a = (e.target as HTMLElement).closest('a');
+    const to = a?.getAttribute('href');
+    const prefix = href(section.id) + '/';
+    if (!to || !to.startsWith(prefix) || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const q = query.toString();
+    go(to.split('?')[0] + (q ? '?' + q : ''), true);
+  };
+  const filterKeys = new Set(section.filters.map((f) => f.key));
+
   return (
     <div className="overlay" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={name} tabIndex={-1} ref={box} onClick={(e) => e.stopPropagation()}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={name} tabIndex={-1} ref={box} onClick={onSheetClick}>
         <button type="button" className="close-btn sheet-close" onClick={onClose} aria-label="Đóng">×</button>
         {!row ? (
           <div className="state">Không tìm thấy “{name}” trong {section.label.toLowerCase()}. <WikiLink title={name}>Tìm trên wiki</WikiLink></div>
@@ -54,7 +68,16 @@ export function Detail({ section, row, name, resolver, onClose }: {
                 return (
                   <div key={f.label} className="fact">
                     <dt>{f.label}</dt>
-                    <dd>{f.get ? text : f.link ? <LinkedList values={list} resolver={resolver} /> : list.join(', ')}</dd>
+                    <dd>{f.get ? text : list.map((v, i) => {
+                      // Có trang riêng trong web → mở trang đó; không thì mở danh sách lọc theo giá trị này
+                      const to = (f.link && resolver.resolve(v)) || (f.key && filterKeys.has(f.key) ? filterHref(section.id, f.key, v) : null);
+                      return (
+                        <span key={v + i}>
+                          {i > 0 && ', '}
+                          {to ? <a href={to} title={to.includes('?') ? `Xem mọi món có “${v}”` : undefined}>{v}</a> : v}
+                        </span>
+                      );
+                    })}</dd>
                   </div>
                 );
               })}

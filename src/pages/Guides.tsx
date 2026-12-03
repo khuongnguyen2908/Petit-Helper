@@ -16,9 +16,7 @@ const GUIDES: Record<string, { vi: string; icon: string; sub: string }> = {
   'Loomix Footprints': { vi: 'Loomix Footprints', icon: 'Loomi Icon.png', sub: 'Dấu chân Loomix, nhiệm vụ' },
   'Omni-Gallery': { vi: 'Omni-Gallery', icon: 'Mors Icon.png', sub: 'Phòng trưng bày, quyên góp' },
   'Dress Up': { vi: 'Trang phục (wiki)', icon: 'Hardy Craftsman Top Icon.png', sub: 'Trang tổng hợp gốc của wiki' },
-  Furniture: { vi: 'Nội thất (wiki)', icon: 'Hexia Meadow Rug Icon.png', sub: 'Trang tổng hợp gốc của wiki' },
   Creatures: { vi: 'Sinh vật (wiki)', icon: 'Kabuto Beetle Icon.png', sub: 'Trang tổng hợp gốc của wiki' },
-  Dish: { vi: 'Món ăn (wiki)', icon: 'Aromatic Fruit Tea Icon.png', sub: 'Trang tổng hợp gốc của wiki' },
   Neighbors: { vi: 'Hàng xóm (wiki)', icon: 'Glenn Icon.png', sub: 'Trang tổng hợp gốc của wiki' },
 };
 

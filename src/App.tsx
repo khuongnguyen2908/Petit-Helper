@@ -19,7 +19,7 @@ export function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [pageKey]);
 
   let page;
-  if (section) page = <Collection key={section.id} section={section} selected={sub ? rest : undefined} />;
+  if (section) page = <Collection key={section.id} section={section} selected={sub ? rest : undefined} query={query} />;
   else if (head === NEIGHBOR_SECTION.id) page = sub ? <NeighborDetail name={rest} /> : <Neighbors />;
   else if (head === GUIDE_SECTION.id) page = sub ? <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} /> : <Guides />;
   else if (head === 'trang' && sub) page = <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} />;

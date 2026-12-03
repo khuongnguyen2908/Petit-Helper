@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useJson, vals, fold, qualityRank, qualityTone, type Row } from '../lib/data';
-import { href, go } from '../lib/router';
+import { href, go, withQuery } from '../lib/router';
 import { useCollected, keyOf } from '../lib/collected';
 import { useResolver } from '../lib/links';
 import type { Section, Filter } from '../sections';
@@ -10,16 +10,53 @@ import { Detail } from './Detail';
 type Owned = 'all' | 'need' | 'have';
 const PAGE = 60;
 
-export function Collection({ section, selected }: { section: Section; selected?: string }) {
+/**
+ * Bộ lọc nằm trên đường dẫn (#/noi-that?set=Bazaar&color=Blue&q=…&sort=gia&co=need):
+ * bấm Back quay lại vẫn còn, gửi link cho người khác cũng thấy đúng danh sách đã lọc.
+ */
+export function Collection({ section, selected, query }: { section: Section; selected?: string; query: URLSearchParams }) {
   const { data, error } = useJson<Row[]>(`${section.file}.json`);
   const collected = useCollected();
   const resolver = useResolver();
-  const [q, setQ] = useState('');
-  const [sel, setSel] = useState<Record<string, string[]>>({});
-  const [sort, setSort] = useState(section.sorts[0].id);
-  const [owned, setOwned] = useState<Owned>('all');
+  const q = query.get('q') ?? '';
+  const sort = section.sorts.some((s) => s.id === query.get('sort')) ? query.get('sort')! : section.sorts[0].id;
+  const owned: Owned = query.get('co') === 'need' || query.get('co') === 'have' ? (query.get('co') as Owned) : 'all';
+  const queryKey = query.toString();
+  const sel = useMemo(() => {
+    const out: Record<string, string[]> = {};
+    for (const f of section.filters) {
+      const v = query.getAll(f.key).filter(Boolean);
+      if (v.length) out[f.key] = v;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryKey, section]);
   const [panel, setPanel] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+
+  /** Đổi bộ lọc: thay đường dẫn hiện tại (không thêm lịch sử, Back vẫn về trang trước đó). */
+  const update = (change: (p: URLSearchParams) => void) => {
+    const p = new URLSearchParams(query);
+    change(p);
+    go(withQuery(selected ? href(section.id, selected) : href(section.id), p), true);
+  };
+  const setQ = (v: string) => update((p) => (v ? p.set('q', v) : p.delete('q')));
+  const setSort = (v: string) => update((p) => (v === section.sorts[0].id ? p.delete('sort') : p.set('sort', v)));
+  const setOwned = (v: Owned) => update((p) => (v === 'all' ? p.delete('co') : p.set('co', v)));
+  const listHref = withQuery(href(section.id), query);
+
+  // Mở chi tiết từ danh sách thì nút × / Esc quay lại như bấm Back (không để lại một bước lịch sử thừa)
+  const openedFromList = useRef(false);
+  const prevSelected = useRef(selected);
+  useEffect(() => {
+    if (!selected) openedFromList.current = false;
+    else if (!prevSelected.current) openedFromList.current = true;
+    prevSelected.current = selected;
+  }, [selected]);
+  const closeDetail = () => {
+    if (openedFromList.current) history.back();
+    else go(listHref, true);
+  };
 
   const getVals = (f: Filter, r: Row) => (f.get ? f.get(r) : vals(r, f.key));
 
@@ -65,6 +102,15 @@ export function Collection({ section, selected }: { section: Section; selected?:
   }, [data, q, sel, owned, collected, section]);
 
   useEffect(() => setLimit(PAGE), [q, sel, sort, owned]);
+  // Ô tìm: gõ tới đâu lọc tới đó nhưng chỉ ghi lên đường dẫn sau khi ngừng gõ một chút
+  const [qText, setQText] = useState(q);
+  useEffect(() => setQText(q), [q]);
+  useEffect(() => {
+    if (qText === q) return;
+    const t = setTimeout(() => setQ(qText), 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [qText]);
 
   // Cuộn tới cuối thì hiện thêm
   const sentinel = useRef<HTMLDivElement>(null);
@@ -83,11 +129,13 @@ export function Collection({ section, selected }: { section: Section; selected?:
   const have = data.filter((r) => collected.has(keyOf(section.id, r.page_name))).length;
   const activeCount = Object.values(sel).reduce((n, v) => n + v.length, 0);
   const toggle = (key: string, v: string) =>
-    setSel((s) => {
-      const cur = s[key] ?? [];
-      return { ...s, [key]: cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v] };
+    update((p) => {
+      const cur = p.getAll(key);
+      p.delete(key);
+      for (const x of cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]) p.append(key, x);
     });
-  const clearAll = () => { setSel({}); setQ(''); setOwned('all'); };
+  const clearFilters = () => update((p) => section.filters.forEach((f) => p.delete(f.key)));
+  const clearAll = () => { setQText(''); update((p) => { for (const k of [...p.keys()]) if (k !== 'sort') p.delete(k); }); };
   const current = selected ? data.find((r) => r.page_name === selected) : undefined;
 
   return (
@@ -107,7 +155,7 @@ export function Collection({ section, selected }: { section: Section; selected?:
       <div className="toolbar">
         <div className="field grow">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-          <input type="search" placeholder={`Tìm trong ${section.label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Tìm theo tên" />
+          <input type="search" placeholder={`Tìm trong ${section.label.toLowerCase()}…`} value={qText} onChange={(e) => setQText(e.target.value)} aria-label="Tìm theo tên" />
         </div>
         <div className="seg" role="group" aria-label="Lọc theo đã có">
           {([['all', 'Tất cả'], ['need', 'Chưa có'], ['have', 'Đã có']] as const).map(([id, label]) => (
@@ -129,7 +177,7 @@ export function Collection({ section, selected }: { section: Section; selected?:
         <aside className={`filters ${panel ? 'open' : ''}`} aria-label="Bộ lọc">
           <div className="filters-head">
             <b>Bộ lọc</b>
-            {activeCount > 0 && <button type="button" className="link-btn" onClick={() => setSel({})}>Bỏ chọn hết</button>}
+            {activeCount > 0 && <button type="button" className="link-btn" onClick={clearFilters}>Bỏ chọn hết</button>}
             <button type="button" className="close-btn" onClick={() => setPanel(false)} aria-label="Đóng bộ lọc">×</button>
           </div>
           {facets.map(({ filter, entries }) => (
@@ -156,7 +204,7 @@ export function Collection({ section, selected }: { section: Section; selected?:
             <ul className="grid">
               {rows.slice(0, limit).map((r) => (
                 <li key={r.page_name} className="card-wrap">
-                  <a className={`card tone-${qualityTone(r.quality)}`} href={href(section.id, r.page_name)}>
+                  <a className={`card tone-${qualityTone(r.quality)}`} href={withQuery(href(section.id, r.page_name), query)}>
                     <div className="card-img"><Img file={r.image} size={128} alt={r.page_name} /></div>
                     <div className="card-body">
                       <div className="card-title">{r.page_name}</div>
@@ -179,7 +227,8 @@ export function Collection({ section, selected }: { section: Section; selected?:
           row={current}
           name={selected}
           resolver={resolver}
-          onClose={() => go(href(section.id))}
+          query={query}
+          onClose={closeDetail}
         />
       )}
     </div>

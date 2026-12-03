@@ -11,9 +11,15 @@
   (Trang chủ có đếm ngược + sinh nhật hàng xóm, Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập, Hàng xóm, Hướng dẫn, Tìm kiếm);
   nút "Đã có" lưu localStorage; workflow `.github/workflows/cap-nhat.yml` (6:00 sáng VN mỗi ngày); README có phần hướng dẫn dùng.
   Đã lên GitHub Pages (03/12/2026), build + deploy xanh, web thật mở được.
+- Xong đợt rà soát (03/12/2026, chưa commit lúc ghi): script lấy thêm món có trang riêng mà bảng wiki chưa có (Quần áo 697, Nội thất 1055,
+  Vật phẩm 398, Bộ sưu tập 110); giải mã đủ ký tự `&mdash;` `&shy;`…, bỏ "citation needed"; tự lấy trang mà Trang chủ wiki trỏ tới;
+  bỏ trang tổng Furniture, Dish (nặng, trùng mục web — liên kết tới chúng chuyển sang mục Nội thất / Món ăn).
+  Web: bộ lọc nằm trên đường dẫn (Back giữ lọc, gửi link được); giá trị trong chi tiết (bộ, màu, nguồn…) bấm ra danh sách lọc sẵn;
+  × đóng như Back; bảng hướng dẫn không chặt chữ; đếm ngược ẩn sau 7 ngày.
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên web (người dùng xem bằng trình duyệt của họ).
-- Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~58 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
-- Dữ liệu wiki có chỗ không đồng nhất (độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue"; bảng Quần áo mới 337 dòng trong khi wiki đếm 683 trang) — web hiện đúng như wiki, chưa gộp.
+- Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
+- Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
+  có phải một không); 4 hàng xóm thiếu thiên hà, Trixie thiếu sinh nhật — web hiện đúng như wiki.
 
 ## Công cụ
 - Kho quy trình: `D:\Game\Claude Project\_Kho quy trinh`; loại: Khác — chỉ dùng chung (`chung\`). Không có file khung riêng.

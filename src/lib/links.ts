@@ -6,6 +6,12 @@ import { sectionByFile, NEIGHBOR_SECTION } from '../sections';
 /** [tên, bảng, ảnh, độ hiếm] — sinh ra bởi scripts/lay-du-lieu.mjs */
 export type SearchEntry = [string, string, string, string];
 
+/** Trang tổng của wiki → mục của web (scripts/lay-du-lieu.mjs bỏ qua các trang này vì quá nặng). */
+const HUB_PAGES: Record<string, string> = {
+  furniture: 'noi-that', dish: 'mon-an', dishes: 'mon-an',
+  'clothing items': 'quan-ao', items: 'vat-pham', sets: 'bo-suu-tap', 'furniture set': 'bo-suu-tap',
+};
+
 export function routeForFile(file: string, name: string): string {
   if (file === 'neighbors') return href(NEIGHBOR_SECTION.id, name);
   const s = sectionByFile(file);
@@ -41,6 +47,9 @@ export function useResolver(): Resolver {
         if (e) return routeForFile(e[1], e[0]);
         const p = pageNames.get(t.toLowerCase());
         if (p) return pages![p].kind === 'guide' ? href('huong-dan', p) : href('trang', p);
+        // Trang tổng của wiki mà web không lấy về (nội dung đã có ở mục tương ứng)
+        const hub = HUB_PAGES[t.toLowerCase()];
+        if (hub) return href(hub);
         return null;
       },
     };

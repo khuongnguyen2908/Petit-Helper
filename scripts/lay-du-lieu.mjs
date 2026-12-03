@@ -36,13 +36,20 @@ async function api(params, tries = 3) {
 }
 
 // ---------- Làm sạch chữ wikitext ----------
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", times: '×' };
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', times: '×', shy: '', zwj: '', zwnj: '',
+  mdash: '—', ndash: '–', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»',
+  middot: '·', bull: '•', deg: '°', hearts: '♥', star: '☆', starf: '★', larr: '←', rarr: '→', uarr: '↑', darr: '↓',
+  divide: '÷', plusmn: '±', le: '≤', ge: '≥', copy: '©', reg: '®', trade: '™', eacute: 'é', egrave: 'è', ntilde: 'ñ',
+};
 export function cleanWiki(s) {
   if (s == null) return s;
   if (typeof s !== 'string') return s;
   let t = s;
   t = t.replace(/\x7f'"`UNIQ--[\s\S]*?-QINU`"'\x7f/g, '');
   t = t.replace(/\[\[Category:[^\]]*\]\]/gi, '');
+  // Ghi chú "citation needed" của wiki (vd <span class="cite-template" …>citation needed</span>)
+  t = t.replace(/<span[^>]*cite-template[\s\S]*?<\/span>/gi, '').replace(/\[?citation needed\]?/gi, '');
   t = t.replace(/<sup[\s\S]*?<\/sup>/gi, '').replace(/<ref[\s\S]*?(<\/ref>|\/>)/gi, '');
   t = t.replace(/\{\{[^{}]*\}\}/g, '');
   t = t.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');
@@ -69,7 +76,9 @@ function cleanRow(row, schema) {
     }
     if (v === '' || v == null) continue;
     if (Array.isArray(v)) {
-      const arr = v.map(cleanWiki).filter((x) => x !== '' && x != null);
+      // Wiki tách giá trị theo ";" — có khi cắt đôi một thẻ HTML (ghi chú citation needed); ghép lại, làm sạch rồi tách lại
+      const parts = v.some((x) => typeof x === 'string' && /<[^>]*$/.test(x)) ? cleanWiki(v.join(';')).split(';') : v;
+      const arr = parts.map(cleanWiki).filter((x) => x !== '' && x != null);
       if (arr.length) out[k] = type === 'INTEGER' ? arr.map(Number) : arr;
     } else if (type === 'INTEGER') {
       const n = Number(v);
@@ -82,14 +91,18 @@ function cleanRow(row, schema) {
 }
 
 // ---------- Bảng dữ liệu (Bucket) ----------
+// extra: bảng Bucket của wiki chưa có hết các món đã có trang riêng (vd Quần áo 337 / 683 trang).
+// Lấy thêm: trang trong danh mục mà bảng chưa có → đọc khung thông tin {{<template>}} trên trang đó.
+// rename: tên tham số trong khung → tên trường trong bảng (khi khác nhau).
 const BUCKETS = [
   { file: 'creatures', bucket: 'creatures', title: 'Creatures' },
-  { file: 'furniture', bucket: 'furniture', title: 'Furniture' },
-  { file: 'clothing', bucket: 'clothing', title: 'Clothing' },
+  { file: 'furniture', bucket: 'furniture', title: 'Furniture',
+    extra: { category: 'Furniture', template: 'Furniture Infobox', rename: { score: 'folio_score' } } },
+  { file: 'clothing', bucket: 'clothing', title: 'Clothing', extra: { category: 'Clothing Items', template: 'Clothing Infobox' } },
   { file: 'dishes', bucket: 'dishes', title: 'Dishes' },
   { file: 'recipes', bucket: 'recipes', title: 'Recipes' },
-  { file: 'items', bucket: 'items', title: 'Items' },
-  { file: 'sets', bucket: 'sets', title: 'Sets' },
+  { file: 'items', bucket: 'items', title: 'Items', extra: { category: 'Items', template: 'Item Infobox' } },
+  { file: 'sets', bucket: 'sets', title: 'Sets', extra: { category: 'Sets', template: 'Set Infobox' } },
   { file: 'neighbors', bucket: 'neighbors', title: 'Neighbors' },
 ];
 
@@ -111,6 +124,68 @@ async function fetchBucket(name, fields) {
   return rows;
 }
 
+async function fetchCategoryMembers(category) {
+  const titles = [];
+  let cont = {};
+  do {
+    const d = await api({ action: 'query', list: 'categorymembers', cmtitle: 'Category:' + category, cmnamespace: 0, cmlimit: 500, ...cont });
+    titles.push(...d.query.categorymembers.map((m) => m.title));
+    cont = d.continue ?? null;
+  } while (cont);
+  return titles;
+}
+
+async function fetchWikitext(titles) {
+  const map = {};
+  for (let i = 0; i < titles.length; i += 50) {
+    const d = await api({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', titles: titles.slice(i, i + 50).join('|') });
+    for (const p of d.query.pages) if (p.revisions) map[p.title] = p.revisions[0].slots.main.content;
+  }
+  return map;
+}
+
+/** Đọc tham số của {{Tên khung ...}} trong wikitext (bỏ qua | nằm trong [[ ]] hay {{ }} con). */
+export function parseTemplate(text, name) {
+  const m = new RegExp('\\{\\{\\s*' + name.replace(/ /g, '[ _]') + '\\s*(?=[|}])', 'i').exec(text);
+  if (!m) return null;
+  const parts = [];
+  let depth = 0, cur = '';
+  for (let i = m.index + m[0].length; i < text.length; i++) {
+    const two = text.slice(i, i + 2);
+    if (two === '{{' || two === '[[') { depth++; cur += two; i++; continue; }
+    if (two === '}}' || two === ']]') {
+      if (depth === 0 && two === '}}') { parts.push(cur); break; }
+      depth--; cur += two; i++; continue;
+    }
+    if (text[i] === '|' && depth === 0) { parts.push(cur); cur = ''; continue; }
+    cur += text[i];
+  }
+  const params = {};
+  for (const p of parts) {
+    const eq = p.indexOf('=');
+    if (eq < 0) continue;
+    const k = p.slice(0, eq).trim().toLowerCase();
+    const v = p.slice(eq + 1).replace(/<!--[\s\S]*?-->/g, '').trim();
+    if (k && v) params[k] = v;
+  }
+  return params;
+}
+
+/** Biến tham số khung thông tin thành một dòng giống dòng của bảng Bucket. */
+function rowFromInfobox(title, params, schema, rename = {}) {
+  const raw = { page_name: title };
+  for (const [k0, v] of Object.entries(params)) {
+    const k = rename[k0] ?? k0;
+    const f = schema[k];
+    if (!f) continue;
+    if (f.type === 'BOOLEAN') raw[k] = !/^(0|no|false)$/i.test(v);
+    else if (f.repeated) raw[k] = v.split(';').map((x) => x.trim()).filter(Boolean);
+    else raw[k] = v;
+  }
+  if (typeof raw.size === 'string') raw.size = raw.size.replace(/\s*[xX]\s*/, ' × ');
+  return raw;
+}
+
 /** Ảnh đại diện của trang (dùng cho món ăn, hàng xóm… không có trường image). */
 async function fetchPageImages(titles) {
   const map = {};
@@ -122,10 +197,23 @@ async function fetchPageImages(titles) {
 }
 
 // ---------- Trang hướng dẫn (nội dung HTML) ----------
+// Trang luôn lấy. Ngoài ra script tự lấy thêm các trang mà Trang chủ wiki đang trỏ tới
+// (ô "Useful Links", tiêu đề đếm ngược) — wiki thêm trang sự kiện / phiên bản mới thì web tự có.
 const GUIDE_PAGES = [
-  'Petit Planet', 'Version/1.0', 'Dress Up', 'Furniture', 'Creatures', 'Dish', 'Crafting', 'Shop',
+  'Petit Planet', 'Version/1.0', 'Dress Up', 'Creatures', 'Crafting', 'Shop',
   'Luca Arbor', 'Starsea Voyage', 'Loomix Footprints', 'Omni-Gallery', 'Neighbors',
 ];
+// Không lấy: trang tổng rất nặng (Furniture 1,3MB / 822 ảnh, Dish 600KB) mà nội dung đã có ở mục Nội thất, Món ăn của web.
+const SKIP_PAGES = ['Furniture', 'Dish'];
+
+/** Các trang mà Trang chủ wiki trỏ tới (ô Useful Links + tiêu đề khung). */
+function mainPageLinks(src) {
+  const links = [
+    ...[...src.matchAll(/\{\{\s*Main Page\/Card[^}]*?\|\s*link\s*=\s*([^|}\n]+)/g)].map((m) => m[1].trim()),
+    ...[...src.matchAll(/main-title">\s*\[\[([^\]|#]+)/g)].map((m) => m[1].trim()),
+  ];
+  return [...new Set(links)].filter((t) => !/^(https?:|File:|Category:|Special:)/i.test(t));
+}
 
 function slugify(title) {
   return title.replace(/[\/\\?%*:|"<>]/g, '-').replace(/\s+/g, '_');
@@ -152,9 +240,12 @@ async function fetchParsed(title) {
 }
 
 // ---------- Đếm ngược (từ Template:Main Page) ----------
-async function fetchCountdowns() {
+async function fetchMainPageSource() {
   const d = await api({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', titles: 'Template:Main Page' });
-  const src = d.query.pages[0].revisions[0].slots.main.content;
+  return d.query.pages[0].revisions[0].slots.main.content;
+}
+
+function parseCountdowns(src) {
   const out = [];
   const re = /main-title">([\s\S]*?)<\/div>[\s\S]*?\{\{Countdown([\s\S]*?)\}\}/g;
   let m;
@@ -207,11 +298,25 @@ async function main() {
       const schema = await fetchSchema(b.title);
       const fields = Object.keys(schema);
       const raw = await fetchBucket(b.bucket, fields);
+      if (b.extra) {
+        const have = new Set(raw.map((r) => r.page_name));
+        const missing = (await fetchCategoryMembers(b.extra.category)).filter((t) => !have.has(t));
+        const texts = await fetchWikitext(missing);
+        let added = 0;
+        const noBox = [];
+        for (const t of missing) {
+          const params = texts[t] && parseTemplate(texts[t], b.extra.template);
+          if (!params) { noBox.push(t); continue; }
+          raw.push(rowFromInfobox(t, params, schema, b.extra.rename));
+          added++;
+        }
+        console.log(`  ${b.file}: thêm ${added} món từ trang riêng (bảng wiki chưa có)` + (noBox.length ? `, ${noBox.length} trang không có khung thông tin` : ''));
+      }
       let rows = raw.map((r) => {
         const row = cleanRow(r, { ...schema, page_name: { type: 'TEXT' } });
         // Giữ tên trang nguồn có liên kết (vd "[[Glenn's Goods]]") để web dẫn tới trang tương ứng
         if (Array.isArray(r.source)) {
-          const links = r.source.map(firstLink).filter(Boolean);
+          const links = r.source.map(firstLink).filter((l) => l && !/^(Category|File):/i.test(l));
           if (links.length) row.source_links = links;
         }
         return row;
@@ -267,9 +372,12 @@ async function main() {
   if (writeJson(path.join(OUT, 'search.json'), search)) changed.push('search');
 
   // 4. Trang hướng dẫn + trang từng hàng xóm + nhóm sinh vật (chỉ tải lại trang có sửa)
+  let mainSrc = null;
+  try { mainSrc = await fetchMainPageSource(); } catch (e) { warnings.push(`Trang chủ wiki: lỗi ${e.message}`); }
+  const guidePages = [...new Set([...GUIDE_PAGES, ...(mainSrc ? mainPageLinks(mainSrc) : [])])].filter((t) => !SKIP_PAGES.includes(t));
   const neighborPages = data.neighbors.map((n) => n.page_name);
   const groupPages = [...new Set(data.creatures.map((c) => c.group).filter(Boolean))];
-  const allPages = [...new Set([...GUIDE_PAGES, ...neighborPages, ...groupPages])];
+  const allPages = [...new Set([...guidePages, ...neighborPages, ...groupPages])];
   const index = readJson(path.join(OUT, 'pages', 'index.json'), {});
   const newIndex = {};
   try {
@@ -279,7 +387,7 @@ async function main() {
       if (!i) { warnings.push(`trang "${title}" không có trên wiki`); continue; }
       const slug = slugify(title);
       const file = path.join(OUT, 'pages', slug + '.json');
-      const kind = GUIDE_PAGES.includes(title) ? 'guide' : neighborPages.includes(title) ? 'neighbor' : 'group';
+      const kind = guidePages.includes(title) ? 'guide' : neighborPages.includes(title) ? 'neighbor' : 'group';
       if (index[title]?.revid === i.lastrevid && fs.existsSync(file)) {
         newIndex[title] = { ...index[title], kind };
         continue;
@@ -300,10 +408,20 @@ async function main() {
     Object.assign(newIndex, index);
   }
   if (writeJson(path.join(OUT, 'pages', 'index.json'), newIndex)) changed.push('pages/index');
+  // Xoá file của trang không còn trong danh sách (vd trang đã bỏ, hàng xóm đổi tên)
+  const keep = new Set(Object.values(newIndex).map((p) => p.slug + '.json'));
+  for (const f of fs.readdirSync(path.join(OUT, 'pages'))) {
+    if (f !== 'index.json' && f.endsWith('.json') && !keep.has(f)) {
+      fs.unlinkSync(path.join(OUT, 'pages', f));
+      changed.push('xoá trang:' + f);
+    }
+  }
 
   // 5. Đếm ngược
   let countdowns = oldMeta.countdowns ?? [];
-  try { countdowns = await fetchCountdowns(); } catch (e) { warnings.push(`đếm ngược: lỗi ${e.message}`); }
+  if (mainSrc) {
+    try { countdowns = parseCountdowns(mainSrc); } catch (e) { warnings.push(`đếm ngược: lỗi ${e.message}`); }
+  }
   if (JSON.stringify(countdowns) !== JSON.stringify(oldMeta.countdowns)) changed.push('countdowns');
 
   const now = new Date().toISOString();

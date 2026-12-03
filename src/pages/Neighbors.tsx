@@ -3,7 +3,7 @@ import { href } from '../lib/router';
 import { useResolver } from '../lib/links';
 import { useT } from '../lib/lang';
 import { NEIGHBOR_SECTION } from '../sections';
-import { Img, LinkedList, WikiLink, Loading, ErrorBox } from '../components/ui';
+import { Img, LinkedList, WikiLink, Loading, ErrorBox, StateBox } from '../components/ui';
 import { WikiHtml } from '../components/WikiHtml';
 import { daysUntilBirthday } from './Home';
 
@@ -54,7 +54,7 @@ export function NeighborDetail({ name }: { name: string }) {
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Loading />;
   const n = data.find((x) => x.page_name === name);
-  if (!n) return <div className="state">Không tìm thấy hàng xóm “{name}”. <a href={href(NEIGHBOR_SECTION.id)}>Về danh sách</a></div>;
+  if (!n) return <StateBox>Không tìm thấy hàng xóm “{name}”. <a href={href(NEIGHBOR_SECTION.id)}>Về danh sách</a></StateBox>;
   const b = n.birthday ? daysUntilBirthday(String(n.birthday)) : null;
   const facts: [string, string[] | string, boolean?][] = [
     ['Vai trò', t(String(n.role ?? ''))],

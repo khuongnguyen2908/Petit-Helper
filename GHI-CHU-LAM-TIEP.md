@@ -54,10 +54,27 @@
   địa chỉ https://petit-helper-dong-bo.khuongnguyen2908.workers.dev. Gộp: máy chủ giữ bản mới nhất; hai bên cùng sửa thì gộp hợp.
   Đã thử: 17 phép kiểm API (trên máy + bản thật), luồng tạo mã / bấm Đã có / tải lại / ngừng / máy thứ hai nhập mã / mất mạng rồi có lại.
   Dữ liệu thử trên D1 đã xoá (bảng rỗng lúc ghi).
+- Góp ý công khai (03/12/2026): trang `#/gop-y` (`src/pages/Feedback.tsx`, `src/lib/gop-y.ts`), menu Thêm + chân trang; nút "Báo dữ liệu sai"
+  ở bảng chi tiết món (`Detail.tsx`) mở trang với loại + món điền sẵn. Ai cũng đọc; gửi cần tên (≤30), nội dung ≤2000, 5 lần/giờ/IP, 300/ngày.
+  Máy chủ: cùng worker, file `may-chu-dong-bo/src/gop-y.js`, bảng `gop_y` (đã tạo trên D1 thật, đã đăng worker, đã xoá góp ý thử).
+  Quản lý (ẩn / trả lời): link "Quản lý" cuối trang, mật khẩu = secret `ADMIN_KEY`. **Chưa đặt** → người dùng chạy
+  `npx wrangler secret put ADMIN_KEY` trong `may-chu-dong-bo` (tự gõ mật khẩu); chưa thử phần quản lý trên máy chủ thật.
+  Chạy thử ở máy: `may-chu-dong-bo/.dev.vars` (không commit) giữ mật khẩu thử `ADMIN_KEY=...`.
 - Gardevoir góc phải dưới (03/12/2026): GIF người dùng gửi, đã tách nền trắng bên ngoài (giữ váy trắng) →
   WebP động lặp mãi `public/anh/gardevoir.webp` (78KB). Người dùng biết là nhân vật Pokémon (bản quyền Nintendo / Game Freak / TPC), vẫn chọn đăng.
   `Layout.tsx` (`useMascot`): cao 140px, điện thoại 90px, không chặn bấm (pointer-events none), nút × ẩn → lưu localStorage
   `petit-helper-an-gardevoir`; chân trang có nút "Hiện lại Gardevoir ở góc màn hình".
+- Ô đang tải / lỗi / trống (03/12/2026): `StateBox` trong `src/components/ui.tsx` (Loading, ErrorBox dùng nó) — ảnh Gardevoir bong bóng "…"
+  người dùng gửi, 96px. `public/anh/gardevoir-cho.webp` (192px), `gardevoir-cho-trong.webp` (đã xoá 3 chấm; lúc đang tải 3 chấm vẽ bằng CSS
+  `.state-pic i`, nhún lệch nhịp). Ô mới thì dùng `<StateBox kind=…>`, không viết `<div className="state">`.
+  Gửi góp ý xong: GIF "even faster" (Tenor, tải về với sự đồng ý, WebP động 200×198, 34KB) `public/anh/gardevoir-even-faster.webp`,
+  hiện dưới nút Gửi tới khi gõ góp ý mới.
+- Ảnh thiếu (03/12/2026): 77 món không ảnh. 28 là món wiki đã đổi tên (bảng Bucket còn dòng tên cũ, trang cũ chuyển hướng)
+  → script bước 3c bỏ dòng tên cũ khi tên mới đã có, ghi `public/data/doi-ten.json` (giữ dồn qua các lần chạy); web: link tên cũ mở món tên mới
+  (`Collection.tsx`, `links.ts`), "Đã có" tên cũ tự đổi sang tên mới (`App.tsx` + `renameCollected`). Nội thất 1055 → 1027.
+  Bước 3d: món chưa có ảnh dùng ảnh đại diện trang (4 nhà). Còn 46 món wiki chưa có ảnh (đa số quần áo Campus / Tomato / mắt / lông mày) — chờ wiki.
+  Chỉ hỏi chuyển hướng cho món có ảnh lạ (không phải "<tên> Icon.png") — ~300 tên, 7 lượt; truy vấn liệt kê mọi trang chuyển hướng
+  (`generator=allpages`) bị Cloudflare của wiki chặn → không dùng.
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
@@ -69,6 +86,8 @@
 - `public/data/` do script sinh ra — không sửa tay, chạy `npm run data`. `public/dich/` (từ điển dịch) viết tay — script không ghi đè.
 - Máy chủ đồng bộ: thư mục `may-chu-dong-bo/` có package riêng (wrangler 231MB trong `node_modules`, không commit);
   đăng bản mới `npm run deploy` trong thư mục đó — đây là việc ra bên ngoài, hỏi người dùng trước. Chi tiết: `may-chu-dong-bo/README.md`.
+  Thử máy chủ ở máy (`npx wrangler dev` chạy nền): dừng xong phải tắt hẳn tiến trình node wrangler + workerd (xem BAI-HOC "máy chủ thử cũ"),
+  rồi kiểm cổng 8787 trống. Thử máy chủ thật thì không gửi header `CF-Connecting-IP` (Cloudflare trả 403).
 - Lệnh tìm chữ chưa dịch: `npm run chua-dich` → `dich-tam/chua-dich.json` (thư mục `dich-tam/` không commit).
 - Lệnh kiểm tra: `npm run check` (tsc). Build: `npm run build` (ra `dist/`, đã có trong `.gitignore`).
 - Cách AI tự chạy thử: `preview_start` tên `petit-helper-ai-test` (`.claude/launch.json`, cổng 5291); thử xong `preview_stop`.

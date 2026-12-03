@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useCollected } from '../lib/collected';
 import { useSync, createCode, linkCode, unlink, pull, formatCode, syncReady } from '../lib/dong-bo';
 import { SYNC_SECTION } from '../sections';
-import { Img } from '../components/ui';
+import { Img, StateBox } from '../components/ui';
 
 export function Sync() {
   const st = useSync();
@@ -28,7 +28,7 @@ export function Sync() {
       </div>
 
       {!syncReady ? (
-        <div className="state">Tính năng đồng bộ chưa bật. Danh sách "Đã có" hiện chỉ lưu trên trình duyệt này.</div>
+        <StateBox>Tính năng đồng bộ chưa bật. Danh sách "Đã có" hiện chỉ lưu trên trình duyệt này.</StateBox>
       ) : st.code ? (
         <section className="panel sync-box">
           <h2>Máy này đang đồng bộ</h2>

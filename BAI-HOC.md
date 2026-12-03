@@ -12,8 +12,8 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
-| 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng | Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -27,6 +27,14 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Món wiki đã đổi tên hiện 2 lần, bản tên cũ không có ảnh
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: "Azure Crystalline Window" không có ảnh; thật ra wiki đã đổi tên thành "Snowlit Lake Window" (web có cả hai).
+- Nguyên nhân: bảng Bucket của wiki còn dòng tên cũ; trang tên cũ thành trang chuyển hướng, file ảnh tên cũ bị xoá.
+- Đã sửa thế nào: `lay-du-lieu.mjs` bước 3c (`fetchRedirects`) bỏ dòng tên cũ, ghi `doi-ten.json`; web chuyển link + "Đã có" sang tên mới.
+- Lần sau tránh bằng cách: món mất ảnh → hỏi wiki trang đó có chuyển hướng không trước khi kết luận "wiki chưa có ảnh".
+  Truy vấn liệt kê cả wiki (`generator=allpages`) bị Cloudflare chặn — hỏi theo nhóm 50 tên cụ thể.
 
 ### Trang wiki của bản thử nghiệm bị coi như bản chính thức
 - Ngày: 03/12/2026
@@ -65,7 +73,16 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Đã sửa thế nào: không sửa (không lách). Kiểm ảnh có thật bằng API `titles=File:...`; ảnh lỗi thì web hiện ô chữ cái.
 - Lần sau tránh bằng cách: kiểm phần ảnh bằng `curl` UA Chrome hoặc nhờ người dùng xem trên trình duyệt của họ; ghi rõ "chưa thấy ảnh" khi báo.
 
-## 2. Giao diện web
+## 2. Giao diện web, máy chủ
+
+### Thử máy chủ ở máy ra kết quả cũ: máy chủ thử cũ vẫn chiếm cổng [đã đưa vào kho]
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: làm Góp ý, mật khẩu quản lý thử đúng vẫn bị báo sai; log cho thấy máy chủ không có `ADMIN_KEY`.
+- Nguyên nhân: `npx wrangler dev` chạy nền, dừng bằng TaskStop chỉ tắt `npx` — node wrangler + `workerd.exe` vẫn chạy và giữ cổng 8787
+  (4 bản cũ từ lần làm Đồng bộ); yêu cầu đi vào bản cũ chưa đọc `.dev.vars`.
+- Đã sửa thế nào: tắt mọi node có `wrangler dev` + workerd của dự án (PowerShell `Get-CimInstance Win32_Process`), kiểm cổng trống rồi chạy lại.
+- Lần sau tránh bằng cách: trước khi chạy máy chủ thử và sau khi thử xong: `Get-NetTCPConnection -LocalPort 8787 -State Listen` phải rỗng.
+  Thử máy chủ thật (workers.dev) không gắn header `CF-Connecting-IP` — Cloudflare trả 403 trước khi tới code.
 
 ### Bảng rộng làm cả trang tràn ngang trên điện thoại [chờ đưa vào kho]
 - Ngày: 03/12/2026

@@ -29,12 +29,18 @@ export interface Resolver {
 export function useResolver(): Resolver {
   const { data: search } = useJson<SearchEntry[]>('search.json');
   const { data: pages } = useJson<Record<string, PageIndexEntry>>('pages/index.json');
+  const { data: aliases } = useJson<RenameEntry[]>('doi-ten.json');
   return useMemo(() => {
     const byName = new Map<string, SearchEntry>();
     // Ưu tiên bảng đầu tiên gặp (hàng xóm / nội thất trùng tên bộ…): bộ sưu tập để sau
     for (const e of search ?? []) {
       const k = e[0].toLowerCase();
       if (!byName.has(k) || byName.get(k)![1] === 'sets') byName.set(k, e);
+    }
+    // Tên cũ của món wiki đã đổi tên → món tên mới (link cũ trong mẹo, bộ sưu tập, banner… vẫn mở được)
+    for (const [oldName, newName] of aliases ?? []) {
+      const e = byName.get(newName.toLowerCase());
+      if (e && !byName.has(oldName.toLowerCase())) byName.set(oldName.toLowerCase(), e);
     }
     const pageNames = new Map(Object.keys(pages ?? {}).map((t) => [t.toLowerCase(), t]));
     return {
@@ -53,5 +59,8 @@ export function useResolver(): Resolver {
         return null;
       },
     };
-  }, [search, pages]);
+  }, [search, pages, aliases]);
 }
+
+/** [tên cũ, tên mới, bảng] — món wiki đã đổi tên (scripts/lay-du-lieu.mjs → doi-ten.json) */
+export type RenameEntry = [string, string, string];

@@ -3,7 +3,7 @@ import { fold } from '../lib/data';
 import { go } from '../lib/router';
 import { useResolver, routeForFile } from '../lib/links';
 import { SECTIONS, NEIGHBOR_SECTION } from '../sections';
-import { Img, QualityPill, Loading } from '../components/ui';
+import { Img, QualityPill, Loading, StateBox } from '../components/ui';
 
 const LABEL: Record<string, string> = Object.fromEntries([
   ...SECTIONS.map((s) => [s.file, s.label]),
@@ -44,7 +44,7 @@ export function Search({ q: initial }: { q: string }) {
         </div>
       </form>
       {!resolver.ready ? <Loading /> : !q.trim() ? null : total === 0 ? (
-        <div className="state">Không tìm thấy “{q}”. Thử từ khác ngắn hơn (tên tiếng Anh).</div>
+        <StateBox>Không tìm thấy “{q}”. Thử từ khác ngắn hơn (tên tiếng Anh).</StateBox>
       ) : (
         <>
           <p className="muted">{total} kết quả</p>

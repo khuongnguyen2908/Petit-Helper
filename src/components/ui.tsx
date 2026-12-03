@@ -72,10 +72,27 @@ export function WikiLink({ title, children }: { title: string; children?: ReactN
   );
 }
 
+/**
+ * Ô trạng thái có ảnh Gardevoir (bong bóng "…"): đang tải (ba chấm nhún), lỗi, hoặc không có gì để hiện.
+ * Ảnh: public/anh/gardevoir-cho.webp (có chấm), gardevoir-cho-trong.webp (bỏ chấm — chấm vẽ bằng CSS để nhún).
+ */
+export function StateBox({ kind = 'empty', children }: { kind?: 'loading' | 'error' | 'empty'; children: ReactNode }) {
+  const loading = kind === 'loading';
+  return (
+    <div className={`state state-art${kind === 'error' ? ' error' : ''}`} role={loading ? 'status' : kind === 'error' ? 'alert' : undefined}>
+      <span className={`state-pic${loading ? ' is-loading' : ''}`} aria-hidden="true">
+        <img src={`./anh/${loading ? 'gardevoir-cho-trong' : 'gardevoir-cho'}.webp`} alt="" width={96} height={96} />
+        {loading && <><i /><i /><i /></>}
+      </span>
+      <div>{children}</div>
+    </div>
+  );
+}
+
 export function Loading({ text = 'Đang tải dữ liệu…' }: { text?: string }) {
-  return <div className="state"><span className="spinner" aria-hidden="true" />{text}</div>;
+  return <StateBox kind="loading">{text}</StateBox>;
 }
 
 export function ErrorBox({ error }: { error: string }) {
-  return <div className="state error">Không tải được dữ liệu: {error}. Thử tải lại trang.</div>;
+  return <StateBox kind="error">Không tải được dữ liệu: {error}. Thử tải lại trang.</StateBox>;
 }

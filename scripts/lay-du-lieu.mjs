@@ -288,6 +288,17 @@ async function resolveFiles(names) {
   return out;
 }
 
+/** { tên trang: tên trang đích } cho các trang là trang chuyển hướng (món đã đổi tên). */
+async function fetchRedirects(titles) {
+  const out = {};
+  for (let i = 0; i < titles.length; i += 50) {
+    const d = await api({ action: 'query', redirects: 1, titles: titles.slice(i, i + 50).join('|') });
+    const norm = Object.fromEntries((d.query.normalized ?? []).map((x) => [x.to, x.from]));
+    for (const r of d.query.redirects ?? []) if (!r.tofragment) out[norm[r.from] ?? r.from] = r.to;
+  }
+  return out;
+}
+
 /** Ảnh đại diện của trang (dùng cho món ăn, hàng xóm… không có trường image). */
 async function fetchPageImages(titles) {
   const map = {};
@@ -476,6 +487,49 @@ async function main() {
     console.log(`ảnh: ${renamed} đổi tên theo wiki, ${missing} wiki chưa có file`);
   } catch (e) {
     warnings.push(`kiểm tên ảnh: lỗi ${e.message}`);
+  }
+
+  // 3c. Món wiki đã đổi tên: bảng Bucket còn dòng tên cũ (trang cũ chuyển hướng sang trang tên mới, ảnh tên cũ mất)
+  //     → bỏ dòng tên cũ nếu tên mới đã có trong cùng bảng; ghi doi-ten.json để web mở link / "Đã có" tên cũ sang tên mới.
+  //     Chỉ hỏi wiki về món không có ảnh / ảnh đã đổi tên (món đổi tên đều rơi vào nhóm này) — vài lượt thay vì vài chục.
+  const aliasFile = path.join(OUT, 'doi-ten.json');
+  const aliases = readJson(aliasFile, []); // [[tên cũ, tên mới, bảng], …]
+  try {
+    const suspect = new Set();
+    for (const rows of Object.values(data)) for (const r of rows) if (!r.image || r.image !== `${r.page_name} Icon.png`) suspect.add(r.page_name);
+    const redirects = await fetchRedirects([...suspect]);
+    let dropped = 0, kept = 0;
+    for (const [k, rows] of Object.entries(data)) {
+      const names = new Set(rows.map((r) => r.page_name));
+      data[k] = rows.filter((r) => {
+        const to = redirects[r.page_name];
+        if (!to) return true;
+        if (!names.has(to)) { kept++; return true; }
+        dropped++;
+        if (!aliases.some(([o, , t]) => o === r.page_name && t === k)) aliases.push([r.page_name, to, k]);
+        return false;
+      });
+    }
+    console.log(`đổi tên: bỏ ${dropped} dòng tên cũ (đã có dòng tên mới)` + (kept ? `, ${kept} trang chuyển hướng mà tên mới chưa có — giữ` : ''));
+  } catch (e) {
+    warnings.push(`kiểm món đổi tên: lỗi ${e.message}`);
+  }
+  // Chỉ giữ bí danh mà tên mới còn trong dữ liệu (tên cũ không còn là món riêng)
+  const live = (k, n) => data[k]?.some((r) => r.page_name === n);
+  const aliasOut = aliases.filter(([o, n, k]) => live(k, n) && !live(k, o)).sort((a, b) => a[0].localeCompare(b[0]));
+  if (writeJson(aliasFile, aliasOut)) changed.push('doi-ten');
+
+  // 3d. Món vẫn chưa có ảnh → ảnh đại diện của trang wiki (vd nhà: "House Bright Cottage (Green).png")
+  const noImg = [...new Set(Object.values(data).flatMap((rows) => rows.filter((r) => !r.image).map((r) => r.page_name)))];
+  if (noImg.length) {
+    try {
+      const imgs = await fetchPageImages(noImg);
+      let found = 0;
+      for (const rows of Object.values(data)) for (const r of rows) if (!r.image && imgs[r.page_name]) { r.image = imgs[r.page_name]; found++; }
+      console.log(`ảnh: ${found} món lấy ảnh đại diện của trang, ${noImg.length - found} món wiki chưa có ảnh`);
+    } catch (e) {
+      warnings.push(`ảnh đại diện: lỗi ${e.message}`);
+    }
   }
 
   for (const [k, rows] of Object.entries(data)) {

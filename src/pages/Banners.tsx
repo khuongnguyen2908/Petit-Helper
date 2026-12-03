@@ -5,7 +5,7 @@ import { useResolver, type Resolver } from '../lib/links';
 import { useT } from '../lib/lang';
 import { BANNER_SECTION } from '../sections';
 import { bannerRule, BANNER_NOTE, STARSEA_GRACE } from '../noi-dung/banner';
-import { Img, QualityPill, WikiLink, Loading, ErrorBox } from '../components/ui';
+import { Img, QualityPill, WikiLink, Loading, ErrorBox, StateBox } from '../components/ui';
 
 /** Một banner (Starsea Call) — sinh ra bởi scripts/lay-du-lieu.mjs → public/data/banners.json */
 export interface Banner {
@@ -168,7 +168,7 @@ export function BannerDetail({ name }: { name: string }) {
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Loading />;
   const b = data.find((x) => x.page_name === name);
-  if (!b) return <div className="state">Không tìm thấy banner “{name}”. <a href={href(BANNER_SECTION.id)}>Về danh sách</a></div>;
+  if (!b) return <StateBox>Không tìm thấy banner “{name}”. <a href={href(BANNER_SECTION.id)}>Về danh sách</a></StateBox>;
   const s = bannerStatus(b, now);
   const rule = bannerRule(b.type, b.theme ?? undefined);
   const target = s === 'sap-toi' ? b.start : s === 'dang-chay' ? b.end : null;

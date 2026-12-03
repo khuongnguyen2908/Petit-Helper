@@ -4,7 +4,7 @@ import { go, href, withQuery } from '../lib/router';
 import { useResolver } from '../lib/links';
 import { FAQ_SECTION } from '../sections';
 import { FAQ_GROUPS, type FaqItem } from '../noi-dung/hoi-dap';
-import { Img } from '../components/ui';
+import { Img, StateBox } from '../components/ui';
 import { RichText, RichTable, RichImage, plainText } from '../components/RichText';
 
 /** Chữ lọc nằm trên đường dẫn (#/hoi-dap?q=…) để Back / gửi link vẫn giữ. */
@@ -44,7 +44,7 @@ export function Faq({ query }: { query: URLSearchParams }) {
       </div>
 
       {total === 0 ? (
-        <div className="state">Chưa có câu hỏi nào. Sẽ bổ sung sớm.</div>
+        <StateBox>Chưa có câu hỏi nào. Sẽ bổ sung sớm.</StateBox>
       ) : (
         <>
           <div className="toolbar">

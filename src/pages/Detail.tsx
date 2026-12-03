@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useJson, vals, type Row } from '../lib/data';
 import { href, go, filterHref } from '../lib/router';
+import { reportHref } from '../lib/gop-y';
 import type { Resolver } from '../lib/links';
 import { useT } from '../lib/lang';
 import type { Section } from '../sections';
-import { Img, QualityPill, CollectButton, WikiLink } from '../components/ui';
+import { Img, QualityPill, CollectButton, WikiLink, StateBox } from '../components/ui';
 
 /** Bảng chi tiết một món (mở chồng lên danh sách). */
 export function Detail({ section, row, name, resolver, query, onClose }: {
@@ -44,7 +45,7 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
       <div className="sheet" role="dialog" aria-modal="true" aria-label={name} tabIndex={-1} ref={box} onClick={onSheetClick}>
         <button type="button" className="close-btn sheet-close" onClick={onClose} aria-label="Đóng">×</button>
         {!row ? (
-          <div className="state">Không tìm thấy “{name}” trong {section.label.toLowerCase()}. <WikiLink title={name}>Tìm trên wiki</WikiLink></div>
+          <StateBox>Không tìm thấy “{name}” trong {section.label.toLowerCase()}. <WikiLink title={name}>Tìm trên wiki</WikiLink></StateBox>
         ) : (
           <>
             <div className="sheet-hero">
@@ -59,6 +60,7 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
                 <div className="sheet-actions">
                   <CollectButton section={section.id} name={row.page_name} />
                   <WikiLink title={row.page_name} />
+                  <a className="report-link" href={reportHref(section.id, row.page_name)}>Báo dữ liệu sai</a>
                 </div>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, INFO_SECTION } from '../sections';
+import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION } from '../sections';
 import { useJson, type Meta } from '../lib/data';
 import { go } from '../lib/router';
 import { useLang } from '../lib/lang';
@@ -12,7 +12,7 @@ const NAV: NavItem[] = [
   BANNER_SECTION,
 ];
 /** Gom vào nút "Thêm ▾" trên máy tính cho đỡ chật; điện thoại hiện thẳng trong menu ☰. */
-const NAV_MORE: NavItem[] = [GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, INFO_SECTION];
+const NAV_MORE: NavItem[] = [GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION];
 
 export function Layout({ current, children }: { current: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
@@ -55,7 +55,7 @@ export function Layout({ current, children }: { current: string; children: React
             Dữ liệu từ <a href="https://petitplanet.wiki" target="_blank" rel="noopener noreferrer">The Petit Planet Wiki</a> (petitplanet.wiki),
             giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>.
             Petit Helper là web phi thương mại do người hâm mộ làm, không liên quan tới HoYoverse.
-            {' '}<a href={`#/${INFO_SECTION.id}`}>Thông tin về web</a>
+            {' '}<a href={`#/${INFO_SECTION.id}`}>Thông tin về web</a> · <a href={`#/${FEEDBACK_SECTION.id}`}>Góp ý</a>
           </p>
           <p className="muted">Phần dịch tiếng Việt của dữ liệu wiki do Petit Helper làm, dùng chung giấy phép trên. Bấm EN ở trên cùng để xem nguyên văn tiếng Anh.</p>
           {!mascot && <p className="muted"><button type="button" className="link-btn" onClick={() => setMascot(true)}>Hiện lại Gardevoir ở góc màn hình</button></p>}

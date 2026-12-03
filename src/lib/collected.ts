@@ -48,6 +48,14 @@ export function replaceCollected(items: string[]) {
   save();
 }
 
+/** Đổi khoá "Đã có" của món wiki đã đổi tên: { 'noi-that:Tên cũ': 'noi-that:Tên mới' }. Có đổi thì lưu + báo đồng bộ. */
+export function renameCollected(map: Map<string, string>) {
+  if (![...set].some((k) => map.has(k))) return;
+  set = new Set([...set].map((k) => map.get(k) ?? k));
+  save();
+  localChange.forEach((l) => l());
+}
+
 export function onLocalChange(l: () => void): () => void {
   localChange.add(l);
   return () => localChange.delete(l);

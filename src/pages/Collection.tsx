@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useJson, vals, fold, qualityRank, qualityTone, type Row } from '../lib/data';
 import { href, go, withQuery } from '../lib/router';
 import { useCollected, keyOf } from '../lib/collected';
-import { useResolver } from '../lib/links';
+import { useResolver, type RenameEntry } from '../lib/links';
 import { useT } from '../lib/lang';
 import { SYNC_SECTION, type Section, type Filter } from '../sections';
 import { useSync, syncReady } from '../lib/dong-bo';
-import { Img, QualityPill, CollectButton, Loading, ErrorBox } from '../components/ui';
+import { Img, QualityPill, CollectButton, Loading, ErrorBox, StateBox } from '../components/ui';
 import { Detail } from './Detail';
 
 type Owned = 'all' | 'need' | 'have';
@@ -56,6 +56,15 @@ export function Collection({ section, selected, query }: { section: Section; sel
     else if (!prevSelected.current) openedFromList.current = true;
     prevSelected.current = selected;
   }, [selected]);
+
+  // Link tới tên cũ của món wiki đã đổi tên → mở món tên mới (thay đường dẫn, không thêm lịch sử)
+  const { data: renames } = useJson<RenameEntry[]>('doi-ten.json');
+  useEffect(() => {
+    if (!selected || !data || data.some((r) => r.page_name === selected)) return;
+    const to = renames?.find(([o, , file]) => o === selected && file === section.file)?.[1];
+    if (to) go(withQuery(href(section.id, to), query), true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, data, renames, section]);
   const closeDetail = () => {
     if (openedFromList.current) history.back();
     else go(listHref, true);
@@ -204,7 +213,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
             </div>
           </div>
           {rows.length === 0 ? (
-            <div className="state">Không có món nào khớp. <button type="button" className="link-btn" onClick={clearAll}>Xoá bộ lọc</button></div>
+            <StateBox>Không có món nào khớp. <button type="button" className="link-btn" onClick={clearAll}>Xoá bộ lọc</button></StateBox>
           ) : (
             <ul className="grid">
               {rows.slice(0, limit).map((r) => (

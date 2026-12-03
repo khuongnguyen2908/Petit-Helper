@@ -17,6 +17,9 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Nút ✓ / Đã có**: đánh dấu đồ đã sưu tầm; thanh tiến độ ở đầu mỗi mục đếm số đã có. Mặc định chỉ lưu trong trình duyệt của bạn.
 - **Đồng bộ** (menu Thêm): tạo một mã bí mật 12 ký tự rồi nhập mã đó ở máy khác để dùng chung danh sách "Đã có". Không cần tài khoản;
   giữ kín mã, mất mã thì không lấy lại được.
+- **Góp ý** (menu Thêm, chân trang): gửi góp ý / báo lỗi / báo dữ liệu sai, chỉ cần điền tên; mọi người đều đọc được.
+  Trong bảng chi tiết mỗi món có nút **Báo dữ liệu sai** điền sẵn tên món. Mỗi máy gửi tối đa 5 góp ý một giờ.
+  Người làm web bấm **Quản lý** cuối trang, nhập mật khẩu để ẩn hoặc trả lời góp ý.
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
 - **Banner**: các đợt quay Starsea Call đang chạy, sắp tới, đã kết thúc và của bản thử nghiệm; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
   Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
@@ -26,6 +29,7 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
 - **Thông tin**: người làm web, giới thiệu web và nguồn dữ liệu.
 - **Gardevoir** ở góc phải dưới: chỉ để trang trí, bấm × để ẩn (web nhớ lựa chọn), hiện lại bằng nút ở chân trang.
+  Lúc đang tải, lỗi hoặc không có gì để hiện, ô thông báo có ảnh Gardevoir với bong bóng "…" (ba chấm nhún khi đang tải).
 - **Nút VI / EN** cạnh tên web: VI hiện bản dịch tiếng Việt của dữ liệu wiki (nơi sống, màu, kiểu, nguồn có, câu mô tả, lời hàng xóm…),
   EN hiện nguyên văn tiếng Anh. Tên đồ và tên riêng trong game luôn giữ tiếng Anh. Trang Hướng dẫn hiện vẫn là tiếng Anh.
 
@@ -60,6 +64,7 @@ Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
 |---|---|
 | `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch; món có trang riêng mà bảng chưa có thì lấy từ khung thông tin trên trang |
 | `banners.json` | Các banner (Starsea Call): giờ bắt đầu / kết thúc, món và tỉ lệ, luật, cửa hàng đổi |
+| `doi-ten.json` | Món wiki đã đổi tên: `[tên cũ, tên mới, bảng]` — link / "Đã có" theo tên cũ tự chuyển sang tên mới |
 | `search.json` | Chỉ mục tìm kiếm gọn: tên, bảng, ảnh, độ hiếm |
 | `pages/*.json`, `pages/index.json` | Nội dung các trang hướng dẫn (kèm trang mà Trang chủ wiki đang trỏ tới), trang hàng xóm, trang nhóm sinh vật (HTML của wiki, web lọc lại khi hiển thị) |
 | `meta.json` | Ngày cập nhật, số lượng, đếm ngược sự kiện, nguồn và giấy phép |
@@ -105,4 +110,4 @@ Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Bui
 | `public/dich/` | Từ điển dịch dữ liệu wiki sang tiếng Việt (`vi-ngan.json` chữ ngắn, `vi-dai.json` câu dài); quy tắc dịch ở `scripts/huong-dan-dich.md`, tìm chữ chưa dịch bằng `npm run chua-dich` |
 | `src/components/WikiHtml.tsx` | Lọc HTML của wiki (chỉ giữ thẻ an toàn, đổi liên kết sang trang trong web) |
 | `src/lib/` | Tải dữ liệu, định tuyến bằng `#`, lưu "Đã có", đồng bộ bằng mã (`dong-bo.ts`) |
-| `may-chu-dong-bo/` | Máy chủ đồng bộ (Cloudflare Worker + D1) — cách chạy / đăng ở `may-chu-dong-bo/README.md` |
+| `may-chu-dong-bo/` | Máy chủ đồng bộ + góp ý (Cloudflare Worker + D1) — cách chạy / đăng / đặt mật khẩu quản lý ở `may-chu-dong-bo/README.md` |

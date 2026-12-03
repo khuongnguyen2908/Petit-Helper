@@ -1,4 +1,4 @@
-# Máy chủ đồng bộ "Đã có"
+# Máy chủ đồng bộ "Đã có" + Góp ý
 
 Cloudflare Worker + cơ sở dữ liệu D1 (gói miễn phí), tài khoản Cloudflare của Khương.
 Web gọi tới: https://petit-helper-dong-bo.khuongnguyen2908.workers.dev (ghi trong `src/lib/dong-bo.ts`, `SYNC_URL`).
@@ -7,6 +7,25 @@ Web gọi tới: https://petit-helper-dong-bo.khuongnguyen2908.workers.dev (ghi 
 - API: `POST /v1/ma`, `GET /v1/ma/:mã`, `PUT /v1/ma/:mã` — mô tả ở đầu `src/index.js`.
 - Chỉ web `https://khuongnguyen2908.github.io` (và localhost để chạy thử) được gọi từ trình duyệt (`ALLOWED_ORIGINS` trong `wrangler.toml`).
 - Bảng `ma` (`schema.sql`): mã, danh sách món (JSON), giờ sửa, giờ tạo.
+- **Góp ý** (trang `#/gop-y`): `GET / POST /v1/gop-y`, quản lý `PATCH /v1/gop-y/:id` — mô tả ở đầu `src/gop-y.js`.
+  Bảng `gop_y`: tên, loại, nội dung, món liên quan, giờ gửi, đã ẩn, trả lời. Không lưu IP thật (chỉ mã băm để đếm 5 lần / giờ).
+
+## Mật khẩu quản lý góp ý
+
+Đặt (hoặc đổi) mật khẩu — lệnh hỏi mật khẩu, bạn tự gõ, không cần đăng lại máy chủ:
+
+```powershell
+npx wrangler secret put ADMIN_KEY
+```
+
+Rồi trên web: trang Góp ý → **Quản lý** (cuối trang) → nhập mật khẩu đó. Trình duyệt nhớ mật khẩu tới khi bấm **Thoát quản lý**.
+Chạy thử ở máy: tạo file `.dev.vars` (không commit) có dòng `ADMIN_KEY=mật-khẩu-thử`.
+
+Xem góp ý ngay trong Cloudflare (cả góp ý đã ẩn):
+
+```powershell
+npx wrangler d1 execute petit-helper-dong-bo --remote --command "SELECT id, name, kind, body, hidden FROM gop_y ORDER BY id DESC LIMIT 20"
+```
 
 ## Lệnh (chạy trong thư mục này)
 

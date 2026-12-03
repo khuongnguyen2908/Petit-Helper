@@ -2,7 +2,7 @@ import { useJson, type PageIndexEntry, type WikiPage } from '../lib/data';
 import { href } from '../lib/router';
 import { useResolver } from '../lib/links';
 import { GUIDE_SECTION } from '../sections';
-import { Img, WikiLink, Loading } from '../components/ui';
+import { Img, WikiLink, Loading, StateBox } from '../components/ui';
 import { WikiHtml } from '../components/WikiHtml';
 
 /** Tên tiếng Việt + ảnh cho các trang hướng dẫn chính (tên gốc giữ nguyên tiếng Anh). */
@@ -71,12 +71,12 @@ export function WikiPageView({ title, back }: { title: string; back: { label: st
   if (!index) return <Loading />;
   if (!slug) {
     return (
-      <div className="state">
+      <StateBox>
         Web chưa có trang “{title}”. <WikiLink title={title}>Mở trên wiki</WikiLink>
-      </div>
+      </StateBox>
     );
   }
-  if (error) return <div className="state error">Không tải được trang: {error}</div>;
+  if (error) return <StateBox kind="error">Không tải được trang: {error}</StateBox>;
   if (!page) return <Loading />;
   const g = GUIDES[title];
   return (

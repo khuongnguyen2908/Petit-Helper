@@ -9,7 +9,10 @@
  *   PUT  /v1/ma/:code      { items: string[] }            → ghi đè      → { code, items, updatedAt } | 404
  *
  * items: khoá món đã có, dạng "noi-that:Floradise Arch" (xem src/lib/collected.ts).
+ *
+ * Góp ý công khai: /v1/gop-y — xem src/gop-y.js.
  */
+import { handleFeedback } from './gop-y.js';
 
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // bỏ 0/O, 1/I/L cho dễ đọc
 const CODE_LEN = 12;
@@ -25,6 +28,15 @@ export default {
     if (origin && !cors['Access-Control-Allow-Origin']) return json({ error: 'origin' }, 403, cors);
 
     const url = new URL(req.url);
+    const fb = /^\/v1\/gop-y(?:\/([a-z0-9-]+))?\/?$/.exec(url.pathname);
+    if (fb) {
+      try {
+        return await handleFeedback(req, env, fb[1], url, (data, status) => json(data, status, cors));
+      } catch (e) {
+        console.error(e);
+        return json({ error: 'server' }, 500, cors);
+      }
+    }
     const m = /^\/v1\/ma(?:\/([A-Za-z0-9-]+))?\/?$/.exec(url.pathname);
     if (!m) return json({ error: 'not_found' }, 404, cors);
 
@@ -106,8 +118,8 @@ function corsHeaders(origin, env) {
   const allowed = (env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   const ok = allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   const h = {
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };

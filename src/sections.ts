@@ -131,6 +131,7 @@ export const SECTIONS: Section[] = [
 
 export const NEIGHBOR_SECTION = { id: 'hang-xom', file: 'neighbors', label: 'Hàng xóm', icon: 'Glenn Icon.png' };
 export const BANNER_SECTION = { id: 'banner', label: 'Banner', icon: 'Curio Sea Whistle Icon.png' };
+export const CODE_SECTION = { id: 'code', label: 'Code game', icon: 'Furniture Gift Box Icon.png' };
 export const GUIDE_SECTION = { id: 'huong-dan', label: 'Hướng dẫn', icon: 'DIY Bench Icon.png' };
 export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' };
 export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Trixie Icon.png' };

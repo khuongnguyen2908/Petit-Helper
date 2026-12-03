@@ -23,6 +23,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
 - **Banner**: các đợt quay Starsea Call đang chạy, sắp tới, đã kết thúc và của bản thử nghiệm; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
   Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
+- **Code game**: code đổi quà còn dùng được (nút **Chép** để chép nhanh, quà, máy chủ, hạn còn bao nhiêu ngày) và code đã hết hạn.
+  Web kiểm tra trang Redemption Code của wiki mỗi giờ; tới hạn là code tự chuyển xuống nhóm "Đã hết hạn". Trang chủ cũng có ô code đang dùng được.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
 - **Mẹo**: mẹo khởi đầu, mẹo ngày ra mắt, mẹo nên biết, 24 sai lầm người mới nên tránh; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
 - **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ, bảng chọn thiên hà Hexia / Taffeh), bấm vào câu hỏi để xem trả lời;
@@ -63,6 +65,7 @@ Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
 | File | Nội dung |
 |---|---|
 | `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch; món có trang riêng mà bảng chưa có thì lấy từ khung thông tin trên trang |
+| `codes.json` | Code game (từ trang Redemption Code): code, máy chủ, quà, ngày thấy, hạn, nguồn — script riêng `scripts/lay-code.mjs` (`node scripts/lay-code.mjs`) |
 | `banners.json` | Các banner (Starsea Call): giờ bắt đầu / kết thúc, món và tỉ lệ, luật, cửa hàng đổi |
 | `doi-ten.json` | Món wiki đã đổi tên: `[tên cũ, tên mới, bảng]` — link / "Đã có" theo tên cũ tự chuyển sang tên mới |
 | `search.json` | Chỉ mục tìm kiếm gọn: tên, bảng, ảnh, độ hiếm |
@@ -84,6 +87,7 @@ Hai mục này viết tay, script lấy dữ liệu không đụng tới:
 
 Trong nội dung: xuống dòng là đoạn mới, `**chữ**` là chữ đậm, `[[Tên món]]` là liên kết tới món đó trên web,
 `[[Tên món|chữ hiện]]` hiện chữ khác, `[[#/sinh-vat|mục Sinh vật]]` liên kết tới một mục.
+Không đặt `[[…]]` bên trong `**…**` (link sẽ hiện nguyên chữ `[[…]]`): viết `**10** [[Curio Sea Whistle]]`.
 Một mẹo có thể kèm bảng (`table`: `head` + `rows`) và dòng chữ nhỏ dưới bảng (`after`) — xem mẹo so sánh tiền tệ trong `meo.ts`. Câu trả lời lấy từ video / bài viết
 thì viết lại bằng lời mình, ghi link vào `nguon`.
 
@@ -96,6 +100,7 @@ npm run build
 Ra thư mục `dist/`. Trên GitHub, file `.github/workflows/cap-nhat.yml` tự làm:
 - Mỗi ngày 6:00 sáng giờ Việt Nam (và khi bấm chạy tay trong tab **Actions**): lấy dữ liệu mới → commit nếu có đổi → build → đăng lên GitHub Pages.
 - Mỗi lần push lên nhánh `main`: build và đăng bằng dữ liệu đang có.
+- File `.github/workflows/code-game.yml`: mỗi giờ (phút 17) đọc lại code game; có code mới / đổi hạn thì commit, build và đăng web, không đổi thì thôi.
 
 Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Build and deployment → Source: GitHub Actions**;
 **Settings → Environments → github-pages** cho phép nhánh `main` deploy.

@@ -33,7 +33,9 @@ jobs:
 
       - name: Lấy dữ liệu từ wiki
         if: github.event_name != 'push'
-        run: node scripts/lay-du-lieu.mjs
+        run: |
+          node scripts/lay-du-lieu.mjs
+          node scripts/lay-code.mjs
 
       - name: Lưu dữ liệu mới vào repo (nếu có đổi)
         if: github.event_name != 'push'

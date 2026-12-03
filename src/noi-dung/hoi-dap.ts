@@ -21,6 +21,10 @@ export const FAQ_GROUPS: FaqGroup[] = [
     title: 'Bắt đầu chơi',
     items: [
       {
+        q: 'Mấy giờ vào chơi được?',
+        a: 'Theo thông báo sự kiện, server mở lúc **17:00 ngày 04/12/2026** giờ Việt Nam (18:00 giờ UTC+8).\nĐồng hồ đếm ngược ở Trang chủ lấy theo wiki, đang ghi **08:00**. Có thể đó là giờ cho tải game trước. Giờ vào chơi xem theo thông báo trong game.',
+      },
+      {
         q: 'Máy nào chơi được Petit Planet?',
         a: 'Theo wiki: **Android** 9 trở lên, RAM 6 GB, cần khoảng 12 GB trống. **iPhone** XS / iOS 15 trở lên, cần khoảng 10 GB. **PC** Windows, RAM 8 GB, cần khoảng 18 GB.\nChi tiết: [[Petit Planet|Hướng dẫn → Giới thiệu game]].',
       },
@@ -32,7 +36,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'Quà đăng ký trước nhận ở đâu?',
-        a: 'Vào game, mở **hộp thư** là nhận. Theo video, quà gồm một cây đèn cầm tay và một "bộ mầm sao nhỏ". Sự kiện kết bạn lập đội trước ngày ra mắt tặng thêm áo.\nTrước khi vào chơi, nên xem lại các trang sự kiện xem mình đã làm đủ chưa.\n(Theo video, chưa rõ tên tiếng Anh của quà.)',
+        a: 'Vào game, mở **hộp thư** là nhận. Theo video, quà gồm một cây đèn cầm tay và một "bộ mầm sao nhỏ". Sự kiện kết bạn lập đội trước ngày ra mắt tặng thêm áo.\nTrước khi vào chơi, nên xem lại các trang sự kiện xem mình đã làm đủ chưa.\nQuà 10 [[Curio Sea Whistle]] dịp ra mắt cũng gửi vào hộp thư. Nhớ vào game trước 22:59 ngày 05/01/2027 (giờ Việt Nam).\n(Theo video, chưa rõ tên tiếng Anh của quà.)',
         nguon: 'https://www.youtube.com/watch?v=sMqrmKDYEMI',
         tenNguon: 'HydraTV — Bạn đã sẵn sàng? Cài đặt & cấu hình (YouTube)',
       },

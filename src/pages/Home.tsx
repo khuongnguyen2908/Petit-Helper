@@ -6,6 +6,7 @@ import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION
 import { Img } from '../components/ui';
 import { Planet } from '../components/Layout';
 import { BannerCard, bannerStatus, useNow, withPlaceholders, type Banner } from './Banners';
+import { HomeCodes } from './Codes';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -64,6 +65,8 @@ export function Home() {
           </ul>
         </section>
       )}
+
+      <HomeCodes />
 
       <section className="tiles" aria-label="Các mục">
         {SECTIONS.map((s) => (

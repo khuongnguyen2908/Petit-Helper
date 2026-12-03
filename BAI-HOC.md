@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
@@ -27,6 +27,13 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Trình duyệt người xem không gọi thẳng API wiki được
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: muốn mục Code game tự lấy code "liên tục" ngay trên trình duyệt người xem.
+- Nguyên nhân: API wiki trả 403 (Cloudflare) cho yêu cầu có header `Origin` như trình duyệt gửi — không có CORS cho web khác.
+- Đã sửa thế nào: lấy qua GitHub Actions (`scripts/lay-code.mjs` + `code-game.yml` mỗi giờ), web chỉ đọc `public/data/codes.json`.
+- Lần sau tránh bằng cách: dữ liệu wiki cần "mới liên tục" thì làm workflow chạy dày + chỉ deploy khi đổi; đừng giả UA / lách bộ chặn.
 
 ### Món wiki đã đổi tên hiện 2 lần, bản tên cũ không có ảnh
 - Ngày: 03/12/2026

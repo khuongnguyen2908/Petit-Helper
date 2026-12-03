@@ -1,0 +1,56 @@
+{
+ "page": "https://petitplanet.wiki/wiki/Redemption_Code",
+ "wikiUpdated": "2026-11-28T14:29:38Z",
+ "list": [
+  {
+   "codes": [
+    "PTPL1204"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Curio Sea Whistle",
+     10
+    ]
+   ],
+   "found": "2026-11-01",
+   "expires": "2027-01-03T23:59:59.000Z",
+   "expiryText": "2027-01-03",
+   "notes": null,
+   "source": {
+    "url": "https://www.youtube.com/watch?v=CTQeBMLVY1M",
+    "text": "Official Petit Planet YouTube: 🌱Petit Planet🌱 Pre-Launch Special Program"
+   }
+  },
+  {
+   "codes": [
+    "CUPTPL1204"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Quartz",
+     1
+    ],
+    [
+     "Stone",
+     10
+    ],
+    [
+     "Dough",
+     100
+    ]
+   ],
+   "found": "2026-11-28",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/PetitPlanetGame/status/2126504562337173864",
+    "text": "Official Petit Planet X (Twitter): Petit Planet Launch Countdown Event: Day 1!"
+   }
+  }
+ ]
+}

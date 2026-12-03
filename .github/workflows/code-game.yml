@@ -1,0 +1,79 @@
+# Mỗi giờ: đọc trang "Redemption Code" của wiki → có code mới / đổi hạn thì lưu vào repo, build và đăng web.
+# Không đổi gì thì dừng sau bước kiểm tra (không đăng lại web).
+name: Cập nhật code game
+
+on:
+  schedule:
+    - cron: '17 * * * *' # phút 17 mỗi giờ (tránh giờ chẵn GitHub đông, hay trễ)
+  workflow_dispatch: {}   # bấm chạy tay trong tab Actions
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lấy code từ wiki
+        run: node scripts/lay-code.mjs
+
+      - name: Lưu vào repo (nếu có đổi)
+        id: save
+        run: |
+          git add public/data/codes.json
+          if git diff --cached --quiet; then
+            echo "Code game không đổi."
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "petit-helper-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Cập nhật code game ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+            git pull --rebase
+            git push
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.changed == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # lấy bản vừa commit ở bước trên
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency: # chỉ chặn lúc đăng web, để bước kiểm tra mỗi giờ không làm hủy lượt chạy hằng ngày đang chờ
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

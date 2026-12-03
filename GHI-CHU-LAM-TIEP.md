@@ -28,6 +28,9 @@
   nhóm Mẹo "Mẹo ngày ra mắt" (3 mẹo) + Hỏi đáp "Cài game xong nên chỉnh gì?", "Quà đăng ký trước nhận ở đâu?",
   "Nên chọn thiên hà Hexia hay Taffeh?" (bảng; hoa đối chiếu wiki, còn lại theo video). Chưa đối chiếu wiki: vé quay quà đăng nhập / cấp 30,
   tên tiếng Anh quà đăng ký trước, "đấu bọ" của Isaki.
+  Thêm 03/12/2026 từ ảnh thông báo sự kiện người dùng gửi: 10 Curio Sea Whistle khi ra mắt (hộp thư, hạn vào game trước 22:59 05/01/2027 giờ VN)
+  trong mẹo "Nhận vé quay miễn phí" + câu "Quà đăng ký trước…"; câu mới "Mấy giờ vào chơi được?" (server mở 17:00 04/12 giờ VN theo thông báo,
+  đếm ngược wiki ghi 08:00 — chưa rõ cái nào là giờ vào chơi; sau ngày ra mắt nên sửa / bỏ câu này).
   Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
   Hỏi đáp (03/12/2026): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
   câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.
@@ -98,6 +101,11 @@
 - Cách AI tự chạy thử: `preview_start` tên `petit-helper-ai-test` (`.claude/launch.json`, cổng 5291); thử xong `preview_stop`.
   **Trình duyệt của app không tải được ảnh** (`cdn.petitplanet.wiki` chặn trình duyệt có chữ "Claude" — 403); ảnh hiện ô chữ cái thay thế.
   Không lách; nhờ người dùng xem ảnh bằng trình duyệt của họ. Kiểm ảnh có trên wiki bằng API `action=query&titles=File:...`.
+- Mục Code game (`#/code`, 03/12/2026): `scripts/lay-code.mjs` đọc trang wiki "Redemption Code" (mẫu `{{Code Row|code;code|máy chủ|notacode=|quà*sl;…|ngày thấy|hạn|ghi chú|ref=}}`)
+  → `public/data/codes.json`. Wiki lỗi / không ra code → giữ file cũ, chỉ cảnh báo (không làm đỏ workflow). Workflow `code-game.yml` chạy phút 17 mỗi giờ:
+  có đổi mới commit + build + deploy; workflow hằng ngày cũng chạy script này. Hạn chỉ có ngày → hết hạn 23:59:59 UTC ngày đó;
+  web tự xếp "Còn dùng được" / "Đã hết hạn" theo giờ máy người xem. Trang chủ có ô `HomeCodes` (ẩn khi không còn code). Trình duyệt người xem
+  không gọi thẳng wiki được (Cloudflare chặn yêu cầu có Origin) → phải đi qua GitHub. Nút Chép dùng `navigator.clipboard`, có cách dự phòng.
 - API wiki: `https://petitplanet.wiki/api.php`. Truy vấn Bucket: `action=bucket&query=bucket('<tên>').select(...).limit(..).run()`.
   Dùng `formatversion=2` (trường BOOLEAN ra true/false). Bộ chặn của wiki từng chặn URL có ký tự `|` chưa mã hoá — luôn mã hoá tham số.
 - `gh` (GitHub CLI) chưa cài trên máy này (máy Windows của người dùng).
@@ -107,6 +115,7 @@
 
 ## Build và phát hành
 - GitHub Pages qua GitHub Actions (`cap-nhat.yml`): lịch hằng ngày + chạy tay (lấy dữ liệu, commit `public/data` nếu đổi, build, deploy);
+  `code-game.yml` mỗi giờ chỉ lấy code game, không đổi thì không deploy (concurrency `pages` chỉ đặt ở job deploy);
   push lên `main` thì chỉ build + deploy. `vite.config.ts` dùng `base: './'` và định tuyến `#/` nên chạy được ở `/<tên-repo>/`.
 - Commit / push dự án: chỉ khi người dùng bảo.
 

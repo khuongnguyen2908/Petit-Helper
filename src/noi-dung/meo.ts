@@ -59,7 +59,7 @@ export const TIP_GROUPS: TipGroup[] = [
       },
       {
         title: 'Nhận vé quay miễn phí',
-        text: 'Quà đăng nhập có [[Curio Sea Whistle]] để quay banner giới hạn. Lên **cấp 30** thì nhận [[Sea Whistle]] để quay banner mùa (Seasonal Goods). Để dành đúng chỗ, đừng quay lung tung.\n(Theo video, chưa đối chiếu wiki.)',
+        text: 'Ra mắt xong, đăng nhập game là được tặng **10** [[Curio Sea Whistle]] để quay 10 lượt banner giới hạn ([[#/banner|Starsea Call]]). Quà gửi vào **hộp thư** trong game, phải mở khoá tính năng hộp thư trước mới nhận được. Hạn: vào game trước **22:59 ngày 05/01/2027** (giờ Việt Nam).\nLên **cấp 30** thì nhận [[Sea Whistle]] để quay banner mùa (Seasonal Goods). Để dành đúng chỗ, đừng quay lung tung.\n(10 vé và hạn nhận theo thông báo sự kiện; phần cấp 30 theo video, chưa đối chiếu wiki.)',
       },
     ],
   },

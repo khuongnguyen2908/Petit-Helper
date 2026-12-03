@@ -381,6 +381,17 @@ function parseCountdowns(src) {
 }
 
 // ---------- Ghi file ----------
+/** Số chữ phải sửa để biến a thành b (Levenshtein). */
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
 }
@@ -539,6 +550,42 @@ async function main() {
   // Chỉ mục tìm kiếm gọn cho cả web: [tên, bảng, ảnh, độ hiếm]
   const search = Object.entries(data).flatMap(([k, rows]) => rows.map((r) => [r.page_name, k, r.image ?? '', r.quality ?? '']));
   if (writeJson(path.join(OUT, 'search.json'), search)) changed.push('search');
+
+  // 3e. Công thức lai hoa: wiki không có bảng Bucket, chỉ ghi trên trang từng hoa lai
+  //     ({{Recipe |Hoa A = 1 |Hoa B = 1 |type = Flower Breeding}}) → lai-hoa.json: [hoa ra, hoa A, hoa B]
+  const laiFile = path.join(OUT, 'lai-hoa.json');
+  const oldLai = readJson(laiFile, []);
+  try {
+    const hybrids = data.items.filter((r) => r.category === 'Flower' && r.type === 'Hybrid Flower').map((r) => r.page_name);
+    const texts = await fetchWikitext(hybrids);
+    const lai = [];
+    const noRecipe = [];
+    // Trang wiki có lúc gõ sai tên hoa bố mẹ (vd "Fuschia Moss Rose") → đổi sang tên hoa gần giống duy nhất (khác ≤ 2 chữ)
+    const flowerNames = data.items.filter((r) => r.category === 'Flower').map((r) => r.page_name);
+    const fixName = (n) => {
+      if (flowerNames.includes(n)) return n;
+      const near = flowerNames.filter((f) => editDistance(f.toLowerCase(), n.toLowerCase()) <= 2);
+      if (near.length !== 1) return n;
+      console.log(`  lai hoa: wiki ghi "${n}" → hiểu là "${near[0]}"`);
+      return near[0];
+    };
+    for (const t of hybrids) {
+      const parts = texts[t] ? templateParts(texts[t], 'Recipe') ?? [] : [];
+      const kv = parts.map((p) => p.replace(/<!--[\s\S]*?-->/g, '').split('=').map((s) => s.trim())).filter(([k, v]) => k && v);
+      const type = kv.find(([k]) => k.toLowerCase() === 'type')?.[1] ?? '';
+      const parents = kv.filter(([k]) => !['page', 'type', 'sort'].includes(k.toLowerCase()))
+        .flatMap(([k, v]) => Array(Math.max(1, Number(v) || 1)).fill(fixName(k)));
+      if (!/flower breeding/i.test(type) || parents.length !== 2) { noRecipe.push(t); continue; }
+      lai.push([t, ...parents.sort()]);
+    }
+    lai.sort((a, c) => a[0].localeCompare(c[0]));
+    console.log(`lai hoa: ${lai.length}/${hybrids.length} hoa lai có công thức` + (noRecipe.length ? ` — chưa có: ${noRecipe.join(', ')}` : ''));
+    if (oldLai.length && lai.length < oldLai.length * 0.5) warnings.push(`lai hoa: chỉ lấy được ${lai.length}/${oldLai.length} công thức — giữ bản cũ`);
+    else if (writeJson(laiFile, lai)) changed.push('lai-hoa');
+    counts['lai-hoa'] = lai.length;
+  } catch (e) {
+    warnings.push(`lai hoa: lỗi ${e.message} — giữ bản cũ`);
+  }
 
   // 4. Trang hướng dẫn + trang từng hàng xóm + nhóm sinh vật (chỉ tải lại trang có sửa)
   let mainSrc = null;

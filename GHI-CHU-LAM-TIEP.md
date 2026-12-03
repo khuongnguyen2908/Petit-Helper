@@ -36,7 +36,12 @@
   Hòa Hạ = Hexia, Tháp Pháp = Taffeh. Hình vẽ ở `src/components/HoaLai.tsx` (trường `nhomHoa`, `loaiHoa`, `luoi`, `mau` của mẹo).
   18 công thức lai đã khớp wiki (trang từng hoa lai có `{{Recipe … type = Flower Breeding}}`); vùng núi = Luca Arbor cấp 13 (wiki).
   Theo người chơi, chưa đối chiếu wiki: chất lượng hoa 4 mức, nhuộm 30 bông / hệ màu, 60 mã màu (đo điểm ảnh từ ảnh 8, ảnh vẽ tay),
-  bọt ma thuật của Ni Ni ở Phố Sao (chưa rõ tên tiếng Anh). Wiki ghi Taffeh có thêm Canna — chưa thêm công thức Canna.
+  bọt ma thuật của Ni Ni ở Phố Sao (chưa rõ tên tiếng Anh). Mẹo công thức Hexia / Taffeh giữ hình, có link sang trang Lai hoa.
+- Trang Lai hoa `#/lai-hoa` (03/12/2026, menu Thêm + ô Trang chủ, `src/pages/FlowerBreeding.tsx`, `src/lib/lai-hoa.ts`):
+  script bước 3e đọc trang các hoa "Hybrid Flower" (1 lượt gọi wiki) → `public/data/lai-hoa.json` [hoa ra, A, B]; lúc ghi 48/48 công thức, 13 loài
+  (Hexia 3, Taffeh 4 gồm Canna, đảo Islet 6). Loài = hoa nối nhau qua công thức, gộp nhánh cùng tên; vùng = nguồn wiki của màu gốc.
+  Tên bố mẹ wiki gõ sai ("Fuschia Moss Rose") → script đổi sang tên gần giống, in dòng báo. Nhãn "Vùng núi" = danh sách tay `MOUNTAIN_FLOWERS` (theo người chơi).
+  Bảng chi tiết hoa (Vật phẩm) có "Lai từ" / "Dùng để lai ra".
   Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
   Hỏi đáp (03/12/2026): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
   câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.

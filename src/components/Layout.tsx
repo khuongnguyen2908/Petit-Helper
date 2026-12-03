@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { SECTIONS, BANNER_SECTION, CODE_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION } from '../sections';
+import { SECTIONS, BANNER_SECTION, CODE_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, BREED_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION } from '../sections';
 import { useJson, type Meta } from '../lib/data';
 import { go } from '../lib/router';
 import { useLang } from '../lib/lang';
@@ -13,7 +13,7 @@ const NAV: NavItem[] = [
   CODE_SECTION,
 ];
 /** Gom vào nút "Thêm ▾" trên máy tính cho đỡ chật; điện thoại hiện thẳng trong menu ☰. */
-const NAV_MORE: NavItem[] = [GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION];
+const NAV_MORE: NavItem[] = [GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, BREED_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION];
 
 export function Layout({ current, children }: { current: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);

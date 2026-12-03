@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
@@ -27,6 +27,14 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Công thức lai hoa: tên gõ sai, loài bị tách đôi
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: trang Lai hoa hiện "Fuschia Moss Rose" như một màu gốc; Lily, Mooncycle Rose… mỗi loài bị tách thành 2 khung (React báo trùng key, trang còn sót khung lặp).
+- Nguyên nhân: công thức lai không có bảng Bucket, chỉ ghi trong `{{Recipe … type = Flower Breeding}}` trên trang từng hoa lai — 2 trang gõ sai "Fuschia".
+  Web chia loài theo hoa nối nhau qua công thức, nhưng một loài có thể gồm vài nhánh không nối nhau (White + Yellow → Golden Yellow; Teal → Mauve → Black Velvet).
+- Đã sửa thế nào: script bước 3e đổi tên bố mẹ lạ sang tên hoa gần giống duy nhất (khác ≤ 2 chữ, in dòng báo); `src/lib/lai-hoa.ts` gộp các nhánh cùng tên loài.
+- Lần sau tránh bằng cách: dữ liệu đọc từ khung trên trang wiki → kiểm mọi tên tham chiếu có trong bảng món; nhóm theo quan hệ thì đếm số nhóm so với con số mong đợi (13 loài) trước khi báo xong.
 
 ### Trình duyệt người xem không gọi thẳng API wiki được
 - Ngày: 03/12/2026

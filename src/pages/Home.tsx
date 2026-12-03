@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useJson, fmt, type Meta, type Row, type Countdown } from '../lib/data';
 import { href } from '../lib/router';
 import { useCollected } from '../lib/collected';
-import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
+import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, BREED_SECTION } from '../sections';
 import { Img } from '../components/ui';
 import { Planet } from '../components/Layout';
 import { BannerCard, bannerStatus, useNow, withPlaceholders, type Banner } from './Banners';
@@ -118,6 +118,13 @@ export function Home() {
           <div>
             <div className="tile-title">{FAQ_SECTION.label}</div>
             <div className="tile-sub">Câu hỏi thường gặp của người chơi, trả lời ngắn gọn.</div>
+          </div>
+        </a>
+        <a className="tile" href={href(BREED_SECTION.id)}>
+          <Img file={BREED_SECTION.icon} size={64} alt="" className="tile-icon" />
+          <div>
+            <div className="tile-title">{BREED_SECTION.label}</div>
+            <div className="tile-sub">Công thức lai mọi loài hoa: Hexia, Taffeh, đảo Islet.</div>
           </div>
         </a>
       </section>

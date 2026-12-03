@@ -44,7 +44,7 @@ export function FlowerGroups({ groups, resolver }: { groups: FlowerGroupData[]; 
 /** Một loài hoa: `hat` 3 màu mua hạt, `nui` màu chỉ có khi mở vùng núi, `cong` [hoa A, hoa B, ra hoa] (A = B là 2 bông cùng màu). */
 export interface FlowerSpeciesData { loai: string; hat: string[]; nui?: string; cong: [string, string, string][] }
 
-export function FlowerSpecies({ list, resolver }: { list: FlowerSpeciesData[]; resolver: Resolver }) {
+export function FlowerSpecies({ list, resolver, baseLabel = 'Mua hạt' }: { list: FlowerSpeciesData[]; resolver: Resolver; baseLabel?: string }) {
   return (
     <div className="flower-species-list">
       {list.map((s) => (
@@ -52,29 +52,38 @@ export function FlowerSpecies({ list, resolver }: { list: FlowerSpeciesData[]; r
           <div className="flower-box-title">{s.loai}</div>
           <div className="flower-species">
             <div>
-              <div className="flower-sub">Mua hạt</div>
+              <div className="flower-sub">{baseLabel}</div>
               <div className="flower-row">
                 {s.hat.map((h) => <Flower key={h} name={h} resolver={resolver} tag={h === s.nui ? 'Vùng núi' : undefined} />)}
               </div>
             </div>
             <div>
               <div className="flower-sub">Lai ra màu mới</div>
-              <ul className="flower-recipes">
-                {s.cong.map(([a, b, r]) => (
-                  <li key={r}>
-                    <Flower name={a} resolver={resolver} />
-                    <span className="flower-op" aria-label="cộng">+</span>
-                    <Flower name={b} resolver={resolver} />
-                    <span className="flower-op flower-arrow" aria-label="ra">→</span>
-                    <Flower name={r} resolver={resolver} />
-                  </li>
-                ))}
-              </ul>
+              <FlowerRecipes list={s.cong} resolver={resolver} />
             </div>
           </div>
         </div>
       ))}
     </div>
+  );
+}
+
+/** Các dòng công thức [hoa A, hoa B, ra hoa] → "[A] + [B] → [ra]". `mark` = tên hoa cần tô đậm (trang chi tiết). */
+export function FlowerRecipes({ list, resolver, mark }: { list: [string, string, string][]; resolver: Resolver; mark?: string }) {
+  return (
+    <ul className="flower-recipes">
+      {list.map(([a, b, r]) => (
+        <li key={`${a}|${b}|${r}`}>
+          {[a, b, r].map((n, i) => (
+            <span key={i} className="flower-step">
+              {i === 1 && <span className="flower-op" aria-label="cộng">+</span>}
+              {i === 2 && <span className="flower-op flower-arrow" aria-label="ra">→</span>}
+              <span className={n === mark ? 'flower-mark' : undefined}><Flower name={n} resolver={resolver} /></span>
+            </span>
+          ))}
+        </li>
+      ))}
+    </ul>
   );
 }
 

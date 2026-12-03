@@ -4,7 +4,9 @@ import { href, go, filterHref } from '../lib/router';
 import { reportHref } from '../lib/gop-y';
 import type { Resolver } from '../lib/links';
 import { useT } from '../lib/lang';
-import type { Section } from '../sections';
+import { BREED_SECTION, type Section } from '../sections';
+import type { BreedRecipe } from '../lib/lai-hoa';
+import { FlowerRecipes } from '../components/HoaLai';
 import { Img, QualityPill, CollectButton, WikiLink, StateBox } from '../components/ui';
 
 /** Bảng chi tiết một món (mở chồng lên danh sách). */
@@ -87,9 +89,27 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
               })}
             </dl>
             {section.file === 'sets' && <SetMembers row={row} />}
+            {section.file === 'items' && vals(row, 'category').includes('Flower') && <FlowerBreedInfo name={row.page_name} resolver={resolver} />}
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Hoa: công thức lai ra bông này và các công thức dùng bông này (lai-hoa.json). */
+function FlowerBreedInfo({ name, resolver }: { name: string; resolver: Resolver }) {
+  const { data } = useJson<BreedRecipe[]>('lai-hoa.json');
+  if (!data) return null;
+  const toAbr = ([r, a, b]: BreedRecipe): [string, string, string] => [a, b, r];
+  const from = data.filter(([r]) => r === name).map(toAbr);
+  const uses = data.filter(([, a, b]) => a === name || b === name).map(toAbr);
+  if (!from.length && !uses.length) return null;
+  return (
+    <div className="members">
+      {from.length > 0 && (<><h3>Lai từ</h3><FlowerRecipes list={from} resolver={resolver} mark={name} /></>)}
+      {uses.length > 0 && (<><h3>Dùng để lai ra</h3><FlowerRecipes list={uses} resolver={resolver} mark={name} /></>)}
+      <p className="muted small">Xem mọi công thức ở <a href={href(BREED_SECTION.id)}>trang Lai hoa</a>.</p>
     </div>
   );
 }

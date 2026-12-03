@@ -135,6 +135,7 @@ export const CODE_SECTION = { id: 'code', label: 'Code game', icon: 'Furniture G
 export const GUIDE_SECTION = { id: 'huong-dan', label: 'Hướng dẫn', icon: 'DIY Bench Icon.png' };
 export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' };
 export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Trixie Icon.png' };
+export const BREED_SECTION = { id: 'lai-hoa', label: 'Lai hoa', icon: 'Mauve Mooncycle Rose Icon.png' };
 export const SYNC_SECTION = { id: 'dong-bo', label: 'Đồng bộ', icon: 'Cherrywood Planet Box Icon.png' };
 export const FEEDBACK_SECTION = { id: 'gop-y', label: 'Góp ý', icon: 'Wooden A-Frame Chalkboard Icon.png' };
 export const INFO_SECTION ={ id: 'thong-tin', label: 'Thông tin', icon: 'Floradise Letter Box Icon.png' };

@@ -221,7 +221,7 @@ export const TIP_GROUPS: TipGroup[] = [
       },
       {
         title: 'Công thức lai hoa Hexia',
-        text: 'Mỗi loại hoa có 6 màu: 3 màu mua hạt + 3 màu chỉ có khi lai. Hai bông **cùng màu** đứng cạnh nhau cũng lai được.\nMàu có nhãn **Vùng núi**: theo người chơi, phải mở vùng núi mới có. Vùng núi mở khi cây [[Luca Arbor]] lên cấp 13 (theo wiki).',
+        text: 'Mỗi loại hoa có 6 màu: 3 màu mua hạt + 3 màu chỉ có khi lai. Hai bông **cùng màu** đứng cạnh nhau cũng lai được.\nMàu có nhãn **Vùng núi**: theo người chơi, phải mở vùng núi mới có. Vùng núi mở khi cây [[Luca Arbor]] lên cấp 13 (theo wiki).\nXem đủ mọi loài hoa (cả Canna và hoa đảo Islet) ở [[#/lai-hoa|trang Lai hoa]].',
         loaiHoa: [
           {
             loai: 'Mooncycle Rose',
@@ -257,7 +257,7 @@ export const TIP_GROUPS: TipGroup[] = [
       },
       {
         title: 'Công thức lai hoa Taffeh',
-        text: 'Cũng 6 màu mỗi loại: 3 màu mua hạt + 3 màu lai. Màu có nhãn **Vùng núi** cần mở vùng núi (theo người chơi).\nCanna chưa có trong bộ ảnh mẹo; công thức lai của Canna xem ở trang từng bông trên wiki.',
+        text: 'Cũng 6 màu mỗi loại: 3 màu mua hạt + 3 màu lai. Màu có nhãn **Vùng núi** cần mở vùng núi (theo người chơi).\nCanna chưa có trong bộ ảnh mẹo; công thức lai của Canna và mọi loài khác xem ở [[#/lai-hoa|trang Lai hoa]].',
         loaiHoa: [
           {
             loai: 'Sunflower',

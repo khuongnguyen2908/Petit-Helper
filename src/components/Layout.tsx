@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION } from '../sections';
+import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
 import { useJson, type Meta } from '../lib/data';
 import { go } from '../lib/router';
 import { Img } from './ui';
@@ -8,6 +8,8 @@ const NAV = [
   ...SECTIONS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
   NEIGHBOR_SECTION,
   GUIDE_SECTION,
+  TIPS_SECTION,
+  FAQ_SECTION,
 ];
 
 export function Layout({ current, children }: { current: string; children: ReactNode }) {

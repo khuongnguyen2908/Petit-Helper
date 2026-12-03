@@ -127,6 +127,8 @@ export const SECTIONS: Section[] = [
 
 export const NEIGHBOR_SECTION = { id: 'hang-xom', file: 'neighbors', label: 'Hàng xóm', icon: 'Glenn Icon.png' };
 export const GUIDE_SECTION = { id: 'huong-dan', label: 'Hướng dẫn', icon: 'DIY Bench Icon.png' };
+export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' };
+export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Loomi Icon.png' };
 
 export const sectionById = (id: string) => SECTIONS.find((s) => s.id === id);
 export const sectionByFile = (file: string) => SECTIONS.find((s) => s.file === file);

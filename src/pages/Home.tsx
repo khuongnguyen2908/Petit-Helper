@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useJson, fmt, type Meta, type Row, type Countdown } from '../lib/data';
 import { href } from '../lib/router';
 import { useCollected } from '../lib/collected';
-import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION } from '../sections';
+import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
 import { Img } from '../components/ui';
 import { Planet } from '../components/Layout';
 
@@ -74,6 +74,20 @@ export function Home() {
           <div>
             <div className="tile-title">{GUIDE_SECTION.label}</div>
             <div className="tile-sub">Chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Omni-Gallery…</div>
+          </div>
+        </a>
+        <a className="tile" href={href(TIPS_SECTION.id)}>
+          <Img file={TIPS_SECTION.icon} size={64} alt="" className="tile-icon" />
+          <div>
+            <div className="tile-title">{TIPS_SECTION.label}</div>
+            <div className="tile-sub">Mẹo khởi đầu, mẹo nên biết, hướng dẫn cho người mới.</div>
+          </div>
+        </a>
+        <a className="tile" href={href(FAQ_SECTION.id)}>
+          <Img file={FAQ_SECTION.icon} size={64} alt="" className="tile-icon" />
+          <div>
+            <div className="tile-title">{FAQ_SECTION.label}</div>
+            <div className="tile-sub">Câu hỏi thường gặp của người chơi, trả lời ngắn gọn.</div>
           </div>
         </a>
       </section>

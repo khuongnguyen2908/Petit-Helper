@@ -18,6 +18,10 @@
   × đóng như Back; bảng hướng dẫn không chặt chữ; đếm ngược ẩn sau 7 ngày.
 - Sửa ảnh không hiện (03/12/2026): máy chủ ảnh wiki chỉ có sẵn vài cỡ thu nhỏ → web thử lần lượt nhiều cỡ rồi ảnh gốc
   (`imageCandidates`); script đổi tên ảnh đã chuyển hướng, bỏ ảnh wiki chưa có. Thử 150 ảnh mẫu bằng fetch UA Chrome: 150/150 tải được.
+- Mục Mẹo (`#/meo`) + Hỏi đáp (`#/hoi-dap`) (03/12/2026, chưa commit lúc ghi): nội dung viết tay ở `src/noi-dung/meo.ts`, `hoi-dap.ts`
+  (cú pháp `[[Tên]]`, `**đậm**`, xuống dòng = đoạn mới — `src/components/RichText.tsx`). 16 mẹo AI soạn từ wiki, **chờ người dùng duyệt chữ**.
+  Hỏi đáp đang trống — chờ người dùng gửi câu hỏi (tổng hợp từ YouTube/Google; viết lại bằng lời mình, ghi `nguon` nếu có link).
+  Đề xuất: có đợt câu hỏi đầu rồi mới đưa lên web.
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
@@ -33,7 +37,9 @@
   Không lách; nhờ người dùng xem ảnh bằng trình duyệt của họ. Kiểm ảnh có trên wiki bằng API `action=query&titles=File:...`.
 - API wiki: `https://petitplanet.wiki/api.php`. Truy vấn Bucket: `action=bucket&query=bucket('<tên>').select(...).limit(..).run()`.
   Dùng `formatversion=2` (trường BOOLEAN ra true/false). Bộ chặn của wiki từng chặn URL có ký tự `|` chưa mã hoá — luôn mã hoá tham số.
-- `gh` (GitHub CLI) chưa cài trên máy này.
+- `gh` (GitHub CLI) chưa cài trên máy này (máy Windows của người dùng).
+- Phiên Claude Code trên đám mây: mạng chặn `petitplanet.wiki` / `cdn.petitplanet.wiki` (403 ở proxy) → không chạy được `npm run data`,
+  không thử được ảnh. Chạy thử web bằng Playwright + `npx vite preview` (không có `preview_start`). Chỉ được push nhánh `claude/…`, web chỉ cập nhật khi vào `main`.
 - Lệnh quen của người dùng: chưa có.
 
 ## Build và phát hành

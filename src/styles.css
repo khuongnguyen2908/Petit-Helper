@@ -285,6 +285,25 @@ svg { flex: none; }
 .wiki-content h2 { clear: both; }
 @media (max-width: 720px) { .wiki-content [data-infobox] { float: none; width: auto; margin: 0 0 16px; } }
 
+/* ---------- Mẹo + Hỏi đáp ---------- */
+.group-blurb { margin: -6px 0 12px; }
+.tip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: tip; }
+.tip { position: relative; padding: 12px 14px 12px 52px; border-radius: 14px; background: #faf8ff; border: 1px solid var(--line); counter-increment: tip; }
+.tip::before { content: counter(tip); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--primary); color: #fff; font-weight: 800; font-size: .85rem; }
+.tip h3 { margin: 2px 0 4px; font-size: 1.02rem; }
+.tip p, .faq-answer p { margin: 4px 0 0; line-height: 1.55; }
+.faq-list { display: grid; gap: 8px; }
+.faq { border-radius: 14px; background: #faf8ff; border: 1px solid var(--line); }
+.faq[open] { border-color: var(--primary-2); background: var(--card); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.faq[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.faq-answer { padding: 0 14px 14px; }
+.faq-source { font-size: .85rem; color: var(--muted); }
+
 /* ---------- Điện thoại / máy tính bảng ---------- */
 @media (max-width: 900px) {
   .collection-body { grid-template-columns: minmax(0, 1fr); }

@@ -1,6 +1,6 @@
 # Petit Helper
 
-Web tra cứu cho người chơi **Petit Planet**: sinh vật, nội thất, quần áo, món ăn, vật phẩm, bộ sưu tập, hàng xóm và các trang hướng dẫn.
+Web tra cứu cho người chơi **Petit Planet**: sinh vật, nội thất, quần áo, món ăn, vật phẩm, bộ sưu tập, hàng xóm, các trang hướng dẫn, mẹo chơi và câu hỏi thường gặp.
 Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 
 **Mở web:** https://khuongnguyen2908.github.io/Petit-Helper/
@@ -18,6 +18,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   (đổi máy / xoá dữ liệu trình duyệt thì mất).
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
+- **Mẹo**: mẹo khởi đầu, mẹo nên biết, hướng dẫn cho người mới (viết tiếng Việt). Tên đồ trong mẹo bấm được.
+- **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm, bấm vào câu hỏi để xem trả lời; ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
 
 Dữ liệu lấy từ [The Petit Planet Wiki](https://petitplanet.wiki) qua API chính thức của wiki, tự cập nhật mỗi ngày.
 Nội dung wiki theo giấy phép [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): web này **phi thương mại**,
@@ -56,6 +58,19 @@ Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
 Script đi chậm (~1 yêu cầu/giây), chỉ tải lại trang có sửa đổi. Wiki lỗi hoặc trả thiếu quá nửa so với lần trước thì giữ bản cũ.
 Ảnh hiển thị thẳng từ máy chủ ảnh của wiki (`cdn.petitplanet.wiki`), không lưu trong repo.
 
+## Sửa Mẹo và Hỏi đáp
+
+Hai mục này viết tay, script lấy dữ liệu không đụng tới:
+
+| File | Nội dung |
+|---|---|
+| `src/noi-dung/meo.ts` | Các nhóm mẹo, mỗi mẹo có tiêu đề + nội dung |
+| `src/noi-dung/hoi-dap.ts` | Các nhóm câu hỏi: câu hỏi, câu trả lời, link nguồn (không bắt buộc) |
+
+Trong nội dung: xuống dòng là đoạn mới, `**chữ**` là chữ đậm, `[[Tên món]]` là liên kết tới món đó trên web,
+`[[Tên món|chữ hiện]]` hiện chữ khác, `[[#/sinh-vat|mục Sinh vật]]` liên kết tới một mục. Câu trả lời lấy từ video / bài viết
+thì viết lại bằng lời mình, ghi link vào `nguon`.
+
 ## Build và đăng web
 
 ```powershell
@@ -74,6 +89,7 @@ Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Bui
 | Đường dẫn | Việc |
 |---|---|
 | `src/sections.ts` | Cấu hình từng mục: bộ lọc, cách sắp xếp, các ô thông tin chi tiết |
-| `src/pages/` | Màn hình: trang chủ, danh sách + chi tiết, hàng xóm, hướng dẫn, tìm kiếm |
+| `src/pages/` | Màn hình: trang chủ, danh sách + chi tiết, hàng xóm, hướng dẫn, mẹo, hỏi đáp, tìm kiếm |
+| `src/noi-dung/` | Nội dung viết tay của mục Mẹo và Hỏi đáp |
 | `src/components/WikiHtml.tsx` | Lọc HTML của wiki (chỉ giữ thẻ an toàn, đổi liên kết sang trang trong web) |
 | `src/lib/` | Tải dữ liệu, định tuyến bằng `#`, lưu "Đã có" |

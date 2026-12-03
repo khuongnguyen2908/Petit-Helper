@@ -332,6 +332,44 @@ svg { flex: none; }
 .rich-figure img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .rich-figure figcaption { margin-top: 6px; font-size: .85rem; color: var(--muted); }
 
+/* Hình mẹo hoa (src/components/HoaLai.tsx): icon hoa wiki, công thức lai, ô 3×3, hệ màu */
+.flower-groups, .flower-species-list { display: grid; gap: 10px; margin-top: 10px; }
+.flower-groups { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.flower-box { min-width: 0; margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.flower-box-title { font-weight: 800; margin-bottom: 6px; }
+.flower-sub { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 2px 0 4px; }
+.flower-species { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 16px; }
+.flower-row { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.flower { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 84px; min-width: 0; text-align: center; color: inherit; }
+a.flower:hover { text-decoration: none; }
+a.flower:hover .flower-name { color: var(--primary); text-decoration: underline; }
+.flower-icon, .flower .img-fallback { width: 44px; height: 44px; object-fit: contain; }
+.flower-name { font-size: .78rem; line-height: 1.2; overflow-wrap: anywhere; }
+.flower-tag { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: .7rem; font-weight: 700;
+  background: #e3eeff; color: #2160c4; white-space: nowrap; }
+.flower .flower-tag { margin: 1px 0 0; }
+.flower-recipes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.flower-recipes li { display: flex; align-items: flex-start; gap: 2px; }
+.flower-op { flex: none; width: 16px; padding-top: 12px; text-align: center; font-weight: 800; color: var(--muted); }
+.flower-arrow { color: var(--accent); }
+.flower-grid-pic { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; margin-top: 10px; text-align: center; }
+.flower-grid-pic figcaption { margin-top: 6px; font-size: .82rem; color: var(--muted); }
+.flower-grid { display: grid; grid-template-columns: repeat(3, 52px); gap: 4px; justify-content: center; }
+.flower-cell { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 8px; background: #a77b52; }
+.flower-cell img, .flower-cell .img-fallback { width: 42px; height: 42px; object-fit: contain; }
+.flower-cell.empty { background: #c9a27c; box-shadow: inset 0 0 0 3px #b48a62; }
+.flower-cell.new { background: #ffe9a8; box-shadow: 0 0 0 3px var(--accent); }
+.flower-grid-arrow { display: grid; justify-items: center; font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.flower-grid-arrow span { font-size: .8rem; color: var(--muted); }
+.color-families { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; margin-top: 10px; }
+.color-family-name { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+.color-dots { display: flex; gap: 6px; }
+.color-dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(43, 36, 80, .18); }
+@media (max-width: 560px) {
+  .flower-species { grid-template-columns: minmax(0, 1fr); }
+  .flower { width: 70px; }
+}
+
 /* ---------- Điện thoại / máy tính bảng ---------- */
 @media (max-width: 900px) {
   .collection-body { grid-template-columns: minmax(0, 1fr); }

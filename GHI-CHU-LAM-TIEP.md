@@ -31,6 +31,12 @@
   Thêm 03/12/2026 từ ảnh thông báo sự kiện người dùng gửi: 10 Curio Sea Whistle khi ra mắt (hộp thư, hạn vào game trước 22:59 05/01/2027 giờ VN)
   trong mẹo "Nhận vé quay miễn phí" + câu "Quà đăng ký trước…"; câu mới "Mấy giờ vào chơi được?" (server mở 17:00 04/12 giờ VN theo thông báo,
   đếm ngược wiki ghi 08:00 — chưa rõ cái nào là giờ vào chơi; sau ngày ra mắt nên sửa / bỏ câu này).
+  Nhóm Mẹo "Trồng, lai và nhuộm hoa" (03/12/2026, 7 mẹo, chưa commit): tóm từ 12 ảnh mẹo người dùng gửi (bài của txhgaming, có dòng quảng cáo
+  nạp game, tên hoa dịch máy) → người dùng chọn **vẽ lại bằng icon wiki**, không đăng ảnh, không link; lấy ảnh 1–6, 8, 9 (bỏ 7: tên hoa sai; 10–12: quảng cáo công cụ).
+  Hòa Hạ = Hexia, Tháp Pháp = Taffeh. Hình vẽ ở `src/components/HoaLai.tsx` (trường `nhomHoa`, `loaiHoa`, `luoi`, `mau` của mẹo).
+  18 công thức lai đã khớp wiki (trang từng hoa lai có `{{Recipe … type = Flower Breeding}}`); vùng núi = Luca Arbor cấp 13 (wiki).
+  Theo người chơi, chưa đối chiếu wiki: chất lượng hoa 4 mức, nhuộm 30 bông / hệ màu, 60 mã màu (đo điểm ảnh từ ảnh 8, ảnh vẽ tay),
+  bọt ma thuật của Ni Ni ở Phố Sao (chưa rõ tên tiếng Anh). Wiki ghi Taffeh có thêm Canna — chưa thêm công thức Canna.
   Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
   Hỏi đáp (03/12/2026): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
   câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.

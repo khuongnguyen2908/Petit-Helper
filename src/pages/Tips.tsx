@@ -6,10 +6,11 @@ import { TIPS_SECTION } from '../sections';
 import { TIP_GROUPS, type Tip } from '../noi-dung/meo';
 import { Img } from '../components/ui';
 import { RichText, RichTable, plainText } from '../components/RichText';
+import { ColorFamilies, FlowerGrid, FlowerGroups, FlowerSpecies, flowerWords } from '../components/HoaLai';
 
-/** Chữ cả mẹo (tiêu đề, nội dung, bảng, ghi chú) — dùng để lọc. */
+/** Chữ cả mẹo (tiêu đề, nội dung, bảng, tên hoa trong hình, ghi chú) — dùng để lọc. */
 const tipText = (t: Tip) =>
-  fold([t.title, plainText(t.text), ...(t.table ? [...t.table.head, ...t.table.rows.flat()].map(plainText) : []), t.after ? plainText(t.after) : ''].join(' '));
+  fold([t.title, plainText(t.text), ...(t.table ? [...t.table.head, ...t.table.rows.flat()].map(plainText) : []), ...flowerWords(t), t.after ? plainText(t.after) : ''].join(' '));
 
 /**
  * Mỗi mẹo thu gọn còn số + tiêu đề, bấm mới mở. Chữ lọc nằm trên đường dẫn (#/meo?q=…) để Back / gửi link vẫn giữ;
@@ -80,6 +81,10 @@ export function Tips({ query }: { query: URLSearchParams }) {
                   <div className="tip-body">
                     <RichText text={t.text} resolver={resolver} />
                     {t.table && <RichTable table={t.table} resolver={resolver} />}
+                    {t.nhomHoa && <FlowerGroups groups={t.nhomHoa} resolver={resolver} />}
+                    {t.loaiHoa && <FlowerSpecies list={t.loaiHoa} resolver={resolver} />}
+                    {t.luoi && <FlowerGrid grid={t.luoi} resolver={resolver} />}
+                    {t.mau && <ColorFamilies list={t.mau} />}
                     {t.after && <div className="tip-after"><RichText text={t.after} resolver={resolver} /></div>}
                   </div>
                 </details>

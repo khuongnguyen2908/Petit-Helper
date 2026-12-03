@@ -9,11 +9,17 @@
  * - [[#/sinh-vat|mục Sinh vật]] → liên kết tới một mục của web.
  * Nhóm lấy từ video / bài viết: thêm `nguon` (link) và `tenNguon` (chữ hiện ra) → hiện dòng "Nguồn: …" dưới tên nhóm.
  * Mẹo có thể kèm bảng: `table` (hàng đầu `head`, các hàng `rows`; ô viết được [[Tên]] và **đậm**) và `after` (chữ dưới bảng).
+ * Mẹo hoa có thể kèm hình vẽ bằng icon wiki (src/components/HoaLai.tsx): `nhomHoa` (hoa theo thiên hà),
+ * `loaiHoa` (hạt + công thức lai), `luoi` (ô 3×3 trước / sau), `mau` (hệ màu nhuộm). Tên hoa viết đúng tên wiki thì mới có icon.
  */
 
 import type { RichTableData } from '../components/RichText';
+import type { ColorFamilyData, FlowerGridData, FlowerGroupData, FlowerSpeciesData } from '../components/HoaLai';
 
-export interface Tip { title: string; text: string; table?: RichTableData; after?: string }
+export interface Tip {
+  title: string; text: string; table?: RichTableData; after?: string;
+  nhomHoa?: FlowerGroupData[]; loaiHoa?: FlowerSpeciesData[]; luoi?: FlowerGridData; mau?: ColorFamilyData[];
+}
 export interface TipGroup { title: string; blurb?: string; nguon?: string; tenNguon?: string; tips: Tip[] }
 
 export const TIP_GROUPS: TipGroup[] = [
@@ -198,6 +204,140 @@ export const TIP_GROUPS: TipGroup[] = [
       {
         title: 'Câu cá theo đúng cách game dạy',
         text: 'Cá khó sẽ phải kéo co. Game dạy gặp dây đỏ thì buông tay, làm vậy đúng nhưng rất lâu. Gặp dây đỏ mà **bấm liên tục** thay vì buông thì kéo lên nhanh hơn nhiều.\n(Theo video.)',
+      },
+    ],
+  },
+  {
+    title: 'Trồng, lai và nhuộm hoa',
+    blurb: 'Tóm từ bộ ảnh mẹo người chơi chia sẻ, vẽ lại bằng icon wiki. 18 công thức lai và cấp mở vùng núi đã đối chiếu wiki; chỗ ghi "theo người chơi" là kinh nghiệm thử nghiệm, wiki chưa ghi.',
+    tips: [
+      {
+        title: 'Mỗi thiên hà có hoa riêng',
+        text: 'Hexia có 3 loại hoa: Mooncycle Rose, Lily, Daisy. Taffeh có Sunflower, King Protea, Amaryllis; wiki còn ghi thêm Canna (bộ ảnh mẹo chưa nói tới).\nHạt giống hoa của thiên hà mình bán ở Glenn\'s Goods. Hoa của thiên hà kia: sang hành tinh bạn bè mua hạt, hoặc mang về từ chuyến [[Starsea Voyage]].\nSau khi chọn thiên hà, hoa đặc trưng của hành tinh là một trong các loại đó, chọn ngẫu nhiên (theo người chơi).',
+        nhomHoa: [
+          { ten: 'Hexia', hoa: [['Pink Mooncycle Rose', 'Mooncycle Rose'], ['White Lily', 'Lily'], ['White Daisy', 'Daisy']] },
+          { ten: 'Taffeh', hoa: [['Red Sunflower', 'Sunflower'], ['White King Protea', 'King Protea'], ['Red Amaryllis', 'Amaryllis'], ['Red Canna', 'Canna']] },
+        ],
+      },
+      {
+        title: 'Công thức lai hoa Hexia',
+        text: 'Mỗi loại hoa có 6 màu: 3 màu mua hạt + 3 màu chỉ có khi lai. Hai bông **cùng màu** đứng cạnh nhau cũng lai được.\nMàu có nhãn **Vùng núi**: theo người chơi, phải mở vùng núi mới có. Vùng núi mở khi cây [[Luca Arbor]] lên cấp 13 (theo wiki).',
+        loaiHoa: [
+          {
+            loai: 'Mooncycle Rose',
+            hat: ['Pink Mooncycle Rose', 'Blue Mooncycle Rose', 'Teal Mooncycle Rose'],
+            nui: 'Teal Mooncycle Rose',
+            cong: [
+              ['Pink Mooncycle Rose', 'Blue Mooncycle Rose', 'Mauve Mooncycle Rose'],
+              ['Teal Mooncycle Rose', 'Teal Mooncycle Rose', 'Cream Mooncycle Rose'],
+              ['Mauve Mooncycle Rose', 'Mauve Mooncycle Rose', 'Black Velvet Mooncycle Rose'],
+            ],
+          },
+          {
+            loai: 'Lily',
+            hat: ['White Lily', 'Yellow Lily', 'Teal Lily'],
+            nui: 'Teal Lily',
+            cong: [
+              ['White Lily', 'Yellow Lily', 'Golden Yellow Lily'],
+              ['Teal Lily', 'Teal Lily', 'Mauve Lily'],
+              ['Mauve Lily', 'Mauve Lily', 'Black Velvet Lily'],
+            ],
+          },
+          {
+            loai: 'Daisy',
+            hat: ['White Daisy', 'Yellow Daisy', 'Teal Daisy'],
+            nui: 'Teal Daisy',
+            cong: [
+              ['White Daisy', 'Yellow Daisy', 'Champagne Daisy'],
+              ['Teal Daisy', 'Teal Daisy', 'Lime Daisy'],
+              ['Champagne Daisy', 'Lime Daisy', 'Violet Daisy'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Công thức lai hoa Taffeh',
+        text: 'Cũng 6 màu mỗi loại: 3 màu mua hạt + 3 màu lai. Màu có nhãn **Vùng núi** cần mở vùng núi (theo người chơi).\nCanna chưa có trong bộ ảnh mẹo; công thức lai của Canna xem ở trang từng bông trên wiki.',
+        loaiHoa: [
+          {
+            loai: 'Sunflower',
+            hat: ['Red Sunflower', 'Yellow Sunflower', 'Green Sunflower'],
+            nui: 'Green Sunflower',
+            cong: [
+              ['Red Sunflower', 'Yellow Sunflower', 'Tangerine Sunflower'],
+              ['Green Sunflower', 'Green Sunflower', 'Cream Sunflower'],
+              ['Tangerine Sunflower', 'Cream Sunflower', 'Pastel Pink Sunflower'],
+            ],
+          },
+          {
+            loai: 'King Protea',
+            hat: ['White King Protea', 'Purple King Protea', 'Red King Protea'],
+            nui: 'Red King Protea',
+            cong: [
+              ['White King Protea', 'Purple King Protea', 'Blush King Protea'],
+              ['Red King Protea', 'Red King Protea', 'Russet King Protea'],
+              ['Russet King Protea', 'Russet King Protea', 'Sunset King Protea'],
+            ],
+          },
+          {
+            loai: 'Amaryllis',
+            hat: ['White Amaryllis', 'Red Amaryllis', 'Orange Amaryllis'],
+            nui: 'Orange Amaryllis',
+            cong: [
+              ['White Amaryllis', 'Red Amaryllis', 'Blush Amaryllis'],
+              ['Orange Amaryllis', 'Orange Amaryllis', 'Canary Amaryllis'],
+              ['Canary Amaryllis', 'Canary Amaryllis', 'Lime Amaryllis'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Cách lai: trồng xen kẽ, chừa ô trống',
+        text: 'Trồng hai màu lai được với nhau sát cạnh nhau rồi tưới nước. Có lúc hoa màu mới mọc ra ở **ô trống** bên cạnh. Theo wiki, hoa không cần tưới vẫn lớn, nhưng muốn lai thì phải tưới; khách tưới giúp thì dễ ra màu mới hơn.',
+        luoi: {
+          truoc: ['Pink Mooncycle Rose', null, 'Blue Mooncycle Rose', null, 'Blue Mooncycle Rose', null, 'Blue Mooncycle Rose', null, 'Pink Mooncycle Rose'],
+          sau: ['Pink Mooncycle Rose', 'Mauve Mooncycle Rose', 'Blue Mooncycle Rose', null, 'Blue Mooncycle Rose', null, 'Blue Mooncycle Rose', null, 'Pink Mooncycle Rose'],
+          moi: 1,
+          chuTruoc: 'Ngày 1: trồng cách ô',
+          giua: 'Tưới nước',
+          chuSau: 'Sau đó: ô trống có thể ra màu mới',
+        },
+        after: 'Theo người chơi:\n**Ô chéo cũng tính**: cả 8 ô xung quanh, kể cả ô chéo, đều tính là đứng cạnh nhau.\n**Phải chừa ô trống**: hoa mới chỉ mọc vào ô trống. Mỗi cụm 3×3 nên đứng riêng, đừng trồng kín thành mảng lớn.\n**Nhờ bạn bè tưới**: tỉ lệ ra màu mới cao hơn. Trời mưa hay tuyết thì không cần tự tưới.\n**Thu hoa khoảng ngày thứ 3**: trồng ngày 1 thì khoảng ngày 3 hái được.',
+      },
+      {
+        title: 'Chất lượng hoa: càng cao càng đỡ tốn',
+        text: 'Hoa có 4 mức chất lượng. Hoa trồng từ hạt mua ở cửa hàng là chất lượng thường (trắng); chất lượng xanh, tím, vàng chỉ có khi lai. Chất lượng càng cao thì nhuộm càng tốn ít hoa.\n(Theo người chơi, wiki chưa ghi phần này.)',
+        table: {
+          head: ['Chất lượng', 'Lấy ở đâu', 'Nhuộm cả bộ cần'],
+          rows: [
+            ['Thường (trắng)', 'Trồng từ hạt mua ở cửa hàng', 'khoảng 30 bông'],
+            ['Xanh', 'Chỉ có khi lai', 'khoảng 3 bông'],
+            ['Tím', 'Chỉ có khi lai', 'khoảng 2 bông'],
+            ['Vàng', 'Chỉ có khi lai, khó ra nhất', 'Nên để đổi bọt ma thuật'],
+          ],
+        },
+        after: '**Hoa vàng rất quý**: đem đổi lấy bọt ma thuật (xem mẹo cuối), đừng dùng phí.\n**Đừng hái mãi cây giống**: cây màu mới hái khoảng 6–7 lần sẽ nhạt về chất lượng thường, màu cũng ngẫu nhiên lại. Đang có màu đẹp thì thu hoạch sớm.\n**Hoa đào lên trồng chỗ khác vẫn lai được**: cả hoa gieo từ hạt lẫn hoa chuyển chỗ đều tham gia lai.',
+      },
+      {
+        title: 'Nhuộm bằng hoa: 30 bông ra một hệ màu',
+        text: 'Theo wiki, hoa dùng để tặng hàng xóm hoặc nhuộm ở Hair Dye Salon.\nCách nhuộm cả bộ (theo người chơi): chọn ít nhất 1 loại hoa, mỗi loại 30 bông chất lượng thường (hoa chất lượng cao cần ít hơn). Game cho biết trước sẽ ra **hệ màu** nào, rồi chọn ngẫu nhiên 1 trong 6 sắc của hệ đó, mỗi sắc 1/6. Hoa đã dùng không được trả lại.\nPhối 2 loại hoa sẽ quyết định ra hệ màu nào. Ví dụ 30 [[Teal Mooncycle Rose]] + 30 [[Blue Mooncycle Rose]] ra hệ xanh lá.',
+        mau: [
+          { ten: 'Hệ đỏ', ghiChu: 'có công thức riêng', mau: ['#9a3a4a', '#bd4f46', '#ee4565', '#7f3440', '#fd9493', '#721118'] },
+          { ten: 'Hệ cam', mau: ['#fc9123', '#f7a467', '#c49356', '#d77e36', '#fdb47b', '#dd9371'] },
+          { ten: 'Hệ vàng sữa', mau: ['#fef6d2', '#fee788', '#d6b04b', '#fbf8d2', '#feea98', '#bdaf69'] },
+          { ten: 'Hệ xanh lá', mau: ['#60a010', '#8bf6a7', '#5b8849', '#a6d747', '#7ecc66', '#225f1a'] },
+          { ten: 'Hệ xanh dương', mau: ['#1e89b0', '#85c6f4', '#324d68', '#95dafe', '#8eaafe', '#6a98cf'] },
+          { ten: 'Hệ xanh lam', mau: ['#167374', '#1e6a65', '#8bbbad', '#40a7a9', '#84e5dd', '#479aa5'] },
+          { ten: 'Hệ tím', mau: ['#8c70bc', '#dad9ee', '#bc9eda', '#b69ad5', '#6c53d0', '#522866'] },
+          { ten: 'Hệ hồng', mau: ['#fa8bb5', '#fcafae', '#f2abac', '#d24f74', '#febecb', '#ff6e93'] },
+          { ten: 'Hệ xám trắng', ghiChu: 'có công thức riêng', mau: ['#f1f2f6', '#999793', '#a9b3b9', '#fce3e2', '#cddfeb', '#b5a8b6'] },
+          { ten: 'Hệ nâu đậm', ghiChu: 'có công thức riêng', mau: ['#52443b', '#433122', '#636071', '#51454b', '#6d6e4c', '#5a5444'] },
+        ],
+        after: 'Ô màu lấy từ ảnh minh hoạ của người chơi (vẽ tay), màu thật trong game là chuẩn. Hệ đỏ, xám trắng, nâu đậm có công thức riêng do vài người chơi ghi nhận, bộ ảnh chưa ghi rõ.',
+      },
+      {
+        title: 'Đổi hoa chất lượng vàng lấy bọt ma thuật',
+        text: 'Ở cửa hàng bọt ma thuật của Ni Ni (khu Phố Sao), đem hoa chất lượng vàng đổi lấy bọt ma thuật. Mỗi bọt = 1 lần nhuộm.\nSố lần đổi có giới hạn, làm mới theo chu kỳ, nhớ đổi kịp.\nBọt ma thuật còn có trong quà banner và bán ở cửa hàng.\nKhi nhuộm có 2 cách: "Nhuộm toàn bộ" và "Nhuộm theo từng màu"; lần nào cũng ra ngẫu nhiên 1 màu trong hệ.\n(Theo người chơi. Chưa rõ tên tiếng Anh của Ni Ni, Phố Sao, bọt ma thuật — sẽ sửa khi wiki có.)',
       },
     ],
   },

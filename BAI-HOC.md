@@ -14,6 +14,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 |---|---|---|
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
+| 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI | Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -126,3 +127,16 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Đã sửa thế nào: bộ lọc nằm trên đường dẫn (`#/noi-that?set=Bazaar&q=…`, `src/pages/Collection.tsx`, đổi bằng `go(…, true)`);
   × / Esc gọi `history.back()` nếu chi tiết mở từ danh sách, còn lại thay đường dẫn. `router.ts` tách `?…` trước khi giải mã.
 - Lần sau tránh bằng cách: trạng thái người dùng muốn giữ khi Back / gửi link thì để trên đường dẫn; thử Back sau mỗi thao tác mở / đóng.
+
+## 3. Dịch tiếng Việt
+
+### Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho]
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: chia 712 đoạn trang Hướng dẫn cho 4 AI dịch; gộp xong thấy phần 4 dịch cả tên thành tựu Footprint (phần 3 giữ tiếng Anh),
+  một phần gọi người chơi "Người chăm hành tinh", các phần khác giữ "Planet Tender"; một câu "sắp ra mắt" bị dịch thành "đã ra mắt".
+- Nguyên nhân: mỗi AI tự quyết những chỗ hướng dẫn dịch chưa nói (tên thành tựu, cách gọi người chơi).
+- Đã sửa thế nào: sửa theo khoá trong `public/dich/vi-trang.json`; thêm mục "Dịch trang wiki theo đoạn" vào `scripts/huong-dan-dich.md`.
+- Lần sau tránh bằng cách: trước khi chia, đọc lướt và ghi quyết định cho các loại chữ lặp (tên riêng, tên thành tựu, cách gọi người chơi, mục lịch sử)
+  vào hướng dẫn chung; gộp xong soát chéo các khoá ngắn và các tên lặp giữa các phần.
+  Đợt 2 (trang hàng xóm): đã chốt trước bảng từ nhưng các dòng lặp theo mẫu (Journey "Meet / Chat / Gifts…", "Reaction: X") vẫn ra 3 kiểu —
+  lần sau tự dịch sẵn các mẫu lặp (lọc bằng regex) trước khi chia; lấy sẵn bản dịch có trong từ điển khác (đợt 2 lấy được 107 đoạn).

@@ -45,5 +45,20 @@ export function LangProvider({ children }: { children: ReactNode }) {
 }
 
 export const useLang = () => useContext(LangContext);
+
+/** Từ điển dịch trang wiki theo đoạn (public/dich/vi-trang.json, xem src/lib/dich-trang.ts) — chỉ tải khi đang ở chế độ VI. */
+let pageDictPromise: Promise<Dict> | null = null;
+export function usePageDict(): Dict | null {
+  const { lang } = useLang();
+  const [dict, setDict] = useState<Dict | null>(null);
+  useEffect(() => {
+    if (lang !== 'vi') return;
+    pageDictPromise ??= fetch('./dich/vi-trang.json').then((r) => (r.ok ? r.json() as Promise<Dict> : {})).catch(() => ({}));
+    let alive = true;
+    pageDictPromise.then((d) => alive && setDict(d));
+    return () => { alive = false; };
+  }, [lang]);
+  return lang === 'vi' ? dict : null;
+}
 /** Hàm dịch chữ wiki theo ngôn ngữ đang chọn. */
 export const useT = () => useContext(LangContext).t;

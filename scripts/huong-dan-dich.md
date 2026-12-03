@@ -46,3 +46,20 @@ kết bạn với hàng xóm là thú nhân). Người đọc là game thủ Vi�
 - Khác: Furniture Set Bộ nội thất, Dress Up Set Bộ trang phục, Creature Set Bộ sinh vật, Outfit Trang phục, Hair & Makeup Tóc & trang điểm,
   Accessories Phụ kiện, Tops Áo, Bottoms Quần / váy, Footwear Giày dép, Seeds Hạt giống, Crop Cây trồng, Materials Nguyên liệu, Currency Tiền tệ,
   Fertilizer Phân bón, Building Blueprint Bản vẽ công trình, Miscellaneous Khác, Others / Other Khác, He/Him Nam (He/Him), She/Her Nữ (She/Her).
+
+## Dịch trang wiki theo đoạn (vi-trang.json)
+- Khoá là một đoạn trang; `⟦chữ⟧` là link, `⟦⟧` là ảnh. Bản dịch phải giữ **đủ và y hệt** mọi `⟦…⟧` (được đổi chỗ trong câu, không dịch chữ bên trong,
+  không thêm / bớt). Thiếu một cái là cả đoạn hiện tiếng Anh.
+- Gọi người chơi là "Planet Tender" (giữ tiếng Anh, không dịch "người chăm hành tinh").
+- Tên thành tựu Footprint (Miracle Ashore, Housewarming…) giữ tiếng Anh (`""`); dòng yêu cầu của thành tựu và tiêu đề nhóm thì dịch.
+- Để `""`: cấu hình máy (System Requirements), tên game ở ngôn ngữ khác, lịch sử phát hành / phát triển, mục Change History, đoạn chỉ có số / tên riêng.
+- Chia file cho nhiều người / AI dịch song song: đưa cùng một bảng quyết định này cho tất cả, xong thì soát chéo các tên lặp giữa các phần.
+- Trang hàng xóm / nhóm sinh vật (03/12/2026, người dùng chọn): giữ tiếng Anh (`""`) danh hiệu và tên mốc Bond (Living Legend, Kindred Spirits…),
+  tên Bond Talent, Keepsake, nhà (Frostia's Faintglow House), Homi Decor, Planette; tên ở ngôn ngữ khác, diễn viên lồng tiếng, nhân vật cùng diễn viên ở game khác;
+  mục Other Languages / Change History / References / Navigation (script chia việc tự để `""`). Phần mô tả / lời thoại / yêu cầu thì dịch.
+- Lời thoại hàng xóm: giữ giọng như bản dịch lời giới thiệu (`about`) của chính nhân vật đó trong `public/dich/vi-dai.json`.
+- Chữ ngắn đã có trong `vi-ngan.json` / `vi-dai.json` / `vi-trang.json` thì dùng đúng bản dịch đó.
+- Mẫu đã chốt ở trang hàng xóm: dòng Journey "⟦⟧ Nhãn yêu cầu" → "⟦⟧ Nhãn: yêu cầu" (Meet → Gặp mặt, Chat → Trò chuyện, Gifts → Tặng quà,
+  Neighbor Events → Sự kiện hàng xóm, Starsea Voyages → Starsea Voyage); "Reaction: X" → "Biểu cảm: X" (tên biểu cảm giữ tiếng Anh);
+  tên con vật trong link: "⟦yak⟧ (bò Tây Tạng)"; "animal features" → "đặc điểm động vật"; character model tall / medium / short → mẫu nhân vật cao / cỡ vừa / thấp;
+  "X Enthusiast" → "Mê X", "X Expert ★" → "Chuyên gia X ★"; vai trò Harpeno: Cảnh sát tuần tra Starsea (theo `vi-ngan.json`).

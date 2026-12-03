@@ -53,7 +53,22 @@
   Nút VI / EN cạnh tên web (`src/lib/lang.tsx`, lưu localStorage) — chỉ đổi chữ wiki; giao diện, Mẹo, Hỏi đáp luôn tiếng Việt.
   Bộ lọc vẫn dùng chữ gốc trên đường dẫn (`?material=Metal`), chỉ chữ hiện ra được dịch. Trường được dịch: `FIELDS` trong `scripts/chu-can-dich.mjs`.
   Chữ mới từ wiki chưa dịch thì web hiện tiếng Anh; script lấy dữ liệu in "Chưa dịch: N…" → chạy `npm run chua-dich`, dịch file `dich-tam/chua-dich.json`, gộp vào từ điển.
-  Chưa dịch: 55 trang Hướng dẫn (đợt 2). Còn lệch nhẹ: tên hoa trong câu mô tả có câu giữ tiếng Anh, có câu dịch (cúc, hướng dương).
+  Còn lệch nhẹ: tên hoa trong câu mô tả có câu giữ tiếng Anh, có câu dịch (cúc, hướng dương).
+- Dịch trang wiki (03/12/2026): 11 trang Hướng dẫn + 17 trang hàng xóm + 27 trang nhóm sinh vật dịch theo đoạn, từ điển `public/dich/vi-trang.json`
+  (1.449 đoạn: 875 dịch, 574 giữ tiếng Anh). Loại trang được dịch: `PAGE_KINDS` trong `scripts/chu-can-dich.mjs`; trang hàng xóm web ẩn khung thông tin wiki
+  (`HIDE_INFOBOX_KINDS`) nên đoạn trong khung đó không cần dịch.
+  Một đoạn = một khối lá (p, li, td, th, h2–h6, dt, dd, caption, div không chứa khối khác); khoá = chữ đã gộp khoảng trắng,
+  link viết `⟦chữ link⟧`, ảnh viết `⟦⟧`; bản dịch phải giữ đủ các `⟦…⟧` — web đặt lại link / ảnh gốc vào đúng chỗ (`src/lib/dich-trang.ts`).
+  Ô khớp lệch (thiếu / thừa `⟦…⟧`) thì đoạn đó hiện tiếng Anh, không vỡ trang. Từ điển chỉ tải khi ở chế độ VI (`usePageDict` trong `lang.tsx`).
+  Cách tách ở Node (`scripts/doan-trang.mjs`, chép bước dọn HTML của `WikiHtml.tsx`) phải ra y hệt web (`pageSegments` trong `WikiHtml.tsx`):
+  sửa bước dọn HTML ở một bên thì sửa cả bên kia, rồi so hai bên (đã khớp 1.097 đoạn trang Hướng dẫn + 4.357 đoạn trang hàng xóm / nhóm).
+  Cách so: ghi `segmentsOf()` ra file tạm trong `public/`, mở web dev, `import('/src/components/WikiHtml.tsx')` rồi so với `pageSegments()`; xong xoá file tạm.
+  `sectionedSegments()` (cùng file) trả thêm tên mục h2 / h3 của từng đoạn — dùng khi chia việc dịch (vd để `""` cả mục Change History).
+  Giữ tiếng Anh theo lựa chọn người dùng: cấu hình máy, tên game / nhân vật ở ngôn ngữ khác, diễn viên lồng tiếng, Change History, References, Navigation;
+  tên Footprint, danh hiệu / mốc Bond, Bond Talent, Keepsake, nhà, Planette. Quy tắc đủ: mục cuối `scripts/huong-dan-dich.md`.
+- Link sang trang nhóm sinh vật (03/12/2026): chi tiết sinh vật có "· bảng đầy đủ" cạnh "Thuộc bộ" (tên bộ vẫn mở chi tiết bộ sưu tập như cũ);
+  chi tiết bộ sinh vật có dòng "Xem bảng đầy đủ … ở trang nhóm …" dưới "Gồm N món". Cả hai trỏ `#/huong-dan/<tên bộ>`, chỉ hiện khi
+  `pages/index.json` có trang `kind: group` trùng tên (hiện 27 / 27 bộ sinh vật) — `useGroupPage` trong `src/pages/Detail.tsx`.
 - Banner (03/12/2026): script lấy các trang dùng `Template:Starsea Call Infobox` → `public/data/banners.json`
   (giờ bắt đầu / kết thúc kèm múi giờ, món + tỉ lệ từng món, luật, cửa hàng đổi, banner chạy cùng). Chủ đề đồ mặc / nội thất đoán từ tên món.
   Web: mục `#/banner` (Đang chạy / Sắp tới / Đã kết thúc), chi tiết `#/banner/<tên trang>` (đếm ngược, giờ VN, món bấm sang trang món,
@@ -97,7 +112,7 @@
   Chỉ hỏi chuyển hướng cho món có ảnh lạ (không phải "<tên> Icon.png") — ~300 tên, 7 lượt; truy vấn liệt kê mọi trang chuyển hướng
   (`generator=allpages`) bị Cloudflare của wiki chặn → không dùng.
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
-- Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
+- Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
   có phải một không); 4 hàng xóm thiếu thiên hà, Trixie thiếu sinh nhật — web hiện đúng như wiki.
 

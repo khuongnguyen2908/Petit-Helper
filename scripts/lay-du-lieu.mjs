@@ -682,8 +682,8 @@ async function main() {
   // Chữ mới từ wiki chưa có trong từ điển dịch (public/dich/) — web tạm hiện tiếng Anh; `npm run chua-dich` để lấy danh sách
   try {
     const miss = untranslated();
-    const n = Object.keys(miss.ngan).length, d = Object.keys(miss.dai).length;
-    console.log(n + d ? `Chưa dịch: ${n} chữ ngắn, ${d} câu dài (web tạm hiện tiếng Anh).` : 'Bản dịch: đủ.');
+    const n = Object.keys(miss.ngan).length, d = Object.keys(miss.dai).length, p = Object.keys(miss.trang).length;
+    console.log(n + d + p ? `Chưa dịch: ${n} chữ ngắn, ${d} câu dài, ${p} đoạn trang wiki — web tạm hiện tiếng Anh.` : 'Bản dịch: đủ.');
   } catch (e) { console.log('Không kiểm được bản dịch: ' + e.message); }
   // Lỗi toàn bộ (không lấy được bảng nào) thì báo lỗi để GitHub Actions dừng, không đăng bản hỏng
   if (Object.values(counts).every((c) => c === 0)) process.exit(1);

@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { WIKI } from '../lib/data';
 import type { Resolver } from '../lib/links';
+import { usePageDict } from '../lib/lang';
+import { applyPageDict, leafKeys } from '../lib/dich-trang';
 
 // Chỉ giữ thẻ / thuộc tính an toàn; bỏ toàn bộ class / style của wiki để hiển thị theo giao diện mới.
 const ALLOWED = new Set(['P', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'LI', 'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TH', 'TD',
@@ -23,7 +25,17 @@ function titleFromHref(h: string): string | null {
   }
 }
 
-function clean(html: string, resolver: Resolver, hideInfobox: boolean): string {
+function clean(html: string, resolver: Resolver, hideInfobox: boolean, dict?: Record<string, string> | null): string {
+  return cleanRoot(html, resolver, hideInfobox, dict).innerHTML;
+}
+
+/** Khoá các đoạn chữ của một trang (giống lúc dịch) — để kiểm cách tách đoạn khớp scripts/doan-trang.mjs. */
+export function pageSegments(html: string, hideInfobox = false): string[] {
+  const none: Resolver = { ready: true, entries: [], resolve: () => null, entry: () => undefined };
+  return leafKeys(cleanRoot(html, none, hideInfobox, null));
+}
+
+function cleanRoot(html: string, resolver: Resolver, hideInfobox: boolean, dict?: Record<string, string> | null): HTMLElement {
   const doc = new DOMParser().parseFromString(`<div id="root">${html}</div>`, 'text/html');
   const root = doc.getElementById('root')!;
   root.querySelectorAll(DROP + (hideInfobox ? ',.druid-infobox,.infobox' : '')).forEach((n) => n.remove());
@@ -83,6 +95,8 @@ function clean(html: string, resolver: Resolver, hideInfobox: boolean): string {
   root.querySelectorAll('p, div, span, li').forEach((el) => {
     if (!el.textContent?.trim() && !el.querySelector('img')) el.remove();
   });
+  // Chế độ VI: thay đoạn có trong từ điển vi-trang.json (giữ liên kết / ảnh gốc)
+  if (dict) applyPageDict(root, dict);
   // Bảng rộng: bọc khung cuộn ngang
   root.querySelectorAll('table').forEach((t) => {
     const wrap = doc.createElement('div');
@@ -90,11 +104,12 @@ function clean(html: string, resolver: Resolver, hideInfobox: boolean): string {
     t.replaceWith(wrap);
     wrap.appendChild(t);
   });
-  return root.innerHTML;
+  return root;
 }
 
 /** hideInfobox: bỏ khung thông tin của wiki khi web đã tự hiện các thông tin đó (vd trang hàng xóm). */
 export function WikiHtml({ html, resolver, hideInfobox = false }: { html: string; resolver: Resolver; hideInfobox?: boolean }) {
-  const safe = useMemo(() => (resolver.ready ? clean(html, resolver, hideInfobox) : ''), [html, resolver, hideInfobox]);
+  const dict = usePageDict();
+  const safe = useMemo(() => (resolver.ready ? clean(html, resolver, hideInfobox, dict) : ''), [html, resolver, hideInfobox, dict]);
   return <div className="wiki-content" dangerouslySetInnerHTML={{ __html: safe }} />;
 }

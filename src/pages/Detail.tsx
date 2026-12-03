@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { useJson, vals, type Row } from '../lib/data';
+import { useJson, vals, type Row, type PageIndexEntry } from '../lib/data';
 import { href, go, filterHref } from '../lib/router';
 import { reportHref } from '../lib/gop-y';
 import type { Resolver } from '../lib/links';
 import { useT } from '../lib/lang';
-import { BREED_SECTION, type Section } from '../sections';
+import { BREED_SECTION, GUIDE_SECTION, type Section } from '../sections';
 import type { BreedRecipe } from '../lib/lai-hoa';
 import { FlowerRecipes } from '../components/HoaLai';
 import { Img, QualityPill, CollectButton, WikiLink, StateBox } from '../components/ui';
@@ -14,6 +14,7 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
   section: Section; row: Row | undefined; name: string; resolver: Resolver; query: URLSearchParams; onClose: () => void;
 }) {
   const t = useT();
+  const groupPage = useGroupPage();
   const box = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -81,6 +82,9 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
                         <span key={v + i}>
                           {i > 0 && ', '}
                           {to ? <a href={to} title={to.includes('?') ? `Xem mọi món có “${t(v)}”` : undefined}>{t(v)}</a> : t(v)}
+                          {f.key === 'group' && groupPage(v) && (
+                            <> · <a className="small" href={groupPage(v)!} title={`Bảng đầy đủ các sinh vật của bộ “${v}”`}>bảng đầy đủ</a></>
+                          )}
                         </span>
                       );
                     })}</dd>
@@ -114,6 +118,12 @@ function FlowerBreedInfo({ name, resolver }: { name: string; resolver: Resolver 
   );
 }
 
+/** Trang nhóm sinh vật (wiki, đã dịch) của một bộ: tên bộ → đường dẫn #/huong-dan/<tên>, không có trang thì null. */
+function useGroupPage(): (name: string) => string | null {
+  const { data } = useJson<Record<string, PageIndexEntry>>('pages/index.json');
+  return (name) => (data?.[name]?.kind === 'group' ? href(GUIDE_SECTION.id, name) : null);
+}
+
 /** Các món thuộc một bộ sưu tập (nội thất / quần áo theo "set", sinh vật theo "group"). */
 function SetMembers({ row }: { row: Row }) {
   const kind = vals(row, 'type')[0] ?? '';
@@ -121,12 +131,16 @@ function SetMembers({ row }: { row: Row }) {
   const id = file === 'creatures' ? 'sinh-vat' : file === 'clothing' ? 'quan-ao' : 'noi-that';
   const key = file === 'creatures' ? 'group' : 'set';
   const { data } = useJson<Row[]>(`${file}.json`);
+  const groupPage = useGroupPage();
   if (!data) return null;
   const members = data.filter((r) => vals(r, key).includes(row.page_name));
   if (!members.length) return null;
   return (
     <div className="members">
       <h3>Gồm {members.length} món</h3>
+      {file === 'creatures' && groupPage(row.page_name) && (
+        <p className="muted small">Xem bảng đầy đủ (nơi sống, mùa, giờ, thời tiết…) ở <a href={groupPage(row.page_name)!}>trang nhóm {row.page_name}</a>.</p>
+      )}
       <ul className="mini-grid">
         {members.map((m) => (
           <li key={m.page_name}>

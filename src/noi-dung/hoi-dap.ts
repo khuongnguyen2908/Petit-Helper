@@ -25,6 +25,35 @@ export const FAQ_GROUPS: FaqGroup[] = [
         a: 'Theo wiki: **Android** 9 trở lên, RAM 6 GB, cần khoảng 12 GB trống. **iPhone** XS / iOS 15 trở lên, cần khoảng 10 GB. **PC** Windows, RAM 8 GB, cần khoảng 18 GB.\nChi tiết: [[Petit Planet|Hướng dẫn → Giới thiệu game]].',
       },
       {
+        q: 'Cài game xong nên chỉnh gì?',
+        a: '**Máy chủ**: người chơi ở Việt Nam chọn **Asia** cho ping thấp. Chọn máy chủ khác vẫn chơi được nhưng ping cao hơn.\n**Ngôn ngữ**: vào Cài đặt chọn tiếng Việt. Lồng tiếng chọn riêng được (ví dụ tiếng Nhật), game tải gói tiếng đó về. Xoá gói tiếng không dùng cho nhẹ máy.\n**Dung lượng**: bản PC cài xong khoảng 15 GB, thêm gói lồng tiếng thì khoảng 14–18 GB.\n(Theo video.)',
+        nguon: 'https://www.youtube.com/watch?v=sMqrmKDYEMI',
+        tenNguon: 'HydraTV — Bạn đã sẵn sàng? Cài đặt & cấu hình (YouTube)',
+      },
+      {
+        q: 'Quà đăng ký trước nhận ở đâu?',
+        a: 'Vào game, mở **hộp thư** là nhận. Theo video, quà gồm một cây đèn cầm tay và một "bộ mầm sao nhỏ". Sự kiện kết bạn lập đội trước ngày ra mắt tặng thêm áo.\nTrước khi vào chơi, nên xem lại các trang sự kiện xem mình đã làm đủ chưa.\n(Theo video, chưa rõ tên tiếng Anh của quà.)',
+        nguon: 'https://www.youtube.com/watch?v=sMqrmKDYEMI',
+        tenNguon: 'HydraTV — Bạn đã sẵn sàng? Cài đặt & cấu hình (YouTube)',
+      },
+      {
+        q: 'Nên chọn thiên hà Hexia hay Taffeh?',
+        a: 'Lúc bắt đầu, game cho chọn một trong hai thiên hà khởi đầu. Theo video, **chọn rồi không đổi được**. Nhưng hai bên chỉ khác nhiều trong mấy ngày đầu, nên cứ chọn theo cảnh mình thích.',
+        table: {
+          head: ['', 'Hexia', 'Taffeh'],
+          rows: [
+            ['Phong cảnh', 'Xanh mát, mùa xuân, đồi cỏ, sông suối', 'Khô nóng, mùa hè, sắc vàng'],
+            ['Cây đặc trưng', '[[Hexian Flower Tree]] (đào)', '[[Dragon Blood Tree]]'],
+            ['Cây ăn quả', '[[Plum]], [[Apple]]', '[[Mango]], [[Avocado]]'],
+            ['Hoa', 'Mooncycle Rose, Lily, Daisy', 'Sunflower, Amaryllis, Canna, King Protea'],
+            ['Hàng xóm thứ hai', '[[Isaki]] — thân với Isaki sẽ mở đấu bọ', '[[Msafiri]] — giỏi nhiều việc khi đi Starsea Voyage'],
+          ],
+        },
+        after: 'Hoa theo wiki; cây ăn quả và hàng xóm theo video. Hàng xóm đầu tiên giống nhau ở cả hai thiên hà.\nVề sau khác biệt mờ dần: đi [[Starsea Voyage]] sang được vùng của thiên hà kia (wiki cũng ghi vậy), đào cây mang về trồng; cửa hàng của [[Glenn]] ở hành tinh bạn bè bán hạt giống của thiên hà họ; Luca Fruit [[Hexia Meadows]] / [[Taffeh Meadows]] đổi màu đồng cỏ; về sau còn có tính năng cải tạo hành tinh để đổi địa hình.\nHàng xóm của thiên hà kia vẫn gặp được khi đi Starsea Voyage, nhưng hên xui vì phải gặp ngẫu nhiên 2 lần. Muốn chắc có Isaki hay Msafiri thì chọn thiên hà của người đó.',
+        nguon: 'https://www.youtube.com/watch?v=Ke7Z_sjczeo',
+        tenNguon: 'HydraTV — Hexia hay Taffeh? Newbie chọn hành tinh nào (YouTube)',
+      },
+      {
         q: 'Tiền và vé quay của Petit Planet giống gì bên Genshin, Star Rail, ZZZ?',
         a: 'Ai đã chơi Genshin Impact, Honkai: Star Rail hay Zenless Zone Zero có thể so nhanh theo bảng dưới. Ví dụ [[Lucasprout]] giống Primogem, [[Curio Sea Whistle]] giống Intertwined Fate.',
         table: {
@@ -56,7 +85,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'Làm sao đánh dấu món đã có?',
-        a: 'Mỗi món có nút **Chưa có / Đã có**. Bấm để đánh dấu, rồi chọn **Chưa có** ở đầu danh sách để chỉ xem món còn thiếu.\nĐánh dấu chỉ lưu trên máy và trình duyệt đang dùng.',
+        a: 'Mỗi món có nút **Chưa có / Đã có**. Bấm để đánh dấu, rồi chọn **Chưa có** ở đầu danh sách để chỉ xem món còn thiếu.\nMặc định chỉ lưu trên máy này. Muốn dùng chung giữa nhiều máy thì xem [[#/dong-bo|mục Đồng bộ]].',
       },
       {
         q: 'Xem sinh nhật và món hàng xóm thích ở đâu?',

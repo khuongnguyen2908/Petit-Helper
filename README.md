@@ -24,8 +24,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Banner**: các đợt quay Starsea Call đang chạy, sắp tới, đã kết thúc và của bản thử nghiệm; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
   Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
-- **Mẹo**: mẹo khởi đầu, mẹo nên biết, 24 sai lầm người mới nên tránh; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
-- **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ), bấm vào câu hỏi để xem trả lời;
+- **Mẹo**: mẹo khởi đầu, mẹo ngày ra mắt, mẹo nên biết, 24 sai lầm người mới nên tránh; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
+- **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ, bảng chọn thiên hà Hexia / Taffeh), bấm vào câu hỏi để xem trả lời;
   ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
 - **Thông tin**: người làm web, giới thiệu web và nguồn dữ liệu.
 - **Gardevoir** ở góc phải dưới: chỉ để trang trí, bấm × để ẩn (web nhớ lựa chọn), hiện lại bằng nút ở chân trang.

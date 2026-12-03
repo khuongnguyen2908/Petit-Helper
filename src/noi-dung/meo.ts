@@ -44,6 +44,26 @@ export const TIP_GROUPS: TipGroup[] = [
     ],
   },
   {
+    title: 'Mẹo ngày ra mắt',
+    blurb: 'Tóm tắt từ video của HydraTV làm trước ngày ra mắt. Phần trùng với mẹo đã có thì bỏ qua.',
+    nguon: 'https://www.youtube.com/watch?v=sMqrmKDYEMI',
+    tenNguon: 'HydraTV — Bạn đã sẵn sàng? Cài đặt, banner mới, 6 mẹo cho người chơi không nạp (YouTube)',
+    tips: [
+      {
+        title: 'Trồng 10–15 cây mỗi loại',
+        text: 'Mỗi loại cây nên trồng khoảng **10–15 cây**. Trồng nhiều hơn thì tốt, đừng ít hơn. Vừa đủ gỗ dùng, vừa dễ gom công thức chế đồ mà từng loại cây rơi ra khi chặt.\nCây to gặp trên đảo khi đi [[Starsea Voyage]] đều đào mang về trồng được.\nNhớ để cây cách nhau 1–2 ô (xem mẹo "Trồng cây sát nhau").\n(Theo video.)',
+      },
+      {
+        title: 'Không nạp thì nhắm món lẻ ở banner nội thất',
+        text: 'Banner nội thất giới hạn có món phải ghép với nhiều món khác mới đẹp, có món đứng một mình đã đẹp: cầu, hàng rào, lối hoa, cổng, gối… Ít [[Lucasprout]] thì nên nhắm món lẻ dễ dùng. Muốn đủ cả bộ thì tốn nhiều lượt quay hơn.\nXem món trong từng banner ở [[#/banner|mục Banner]].\n(Theo video.)',
+      },
+      {
+        title: 'Nhận vé quay miễn phí',
+        text: 'Quà đăng nhập có [[Curio Sea Whistle]] để quay banner giới hạn. Lên **cấp 30** thì nhận [[Sea Whistle]] để quay banner mùa (Seasonal Goods). Để dành đúng chỗ, đừng quay lung tung.\n(Theo video, chưa đối chiếu wiki.)',
+      },
+    ],
+  },
+  {
     title: 'Mẹo nên biết',
     blurb: 'Chơi một thời gian rồi vẫn nên nhớ.',
     tips: [

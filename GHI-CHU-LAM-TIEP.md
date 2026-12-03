@@ -24,6 +24,10 @@
   Nhóm "24 sai lầm người mới nên tránh" (03/12/2026): tóm từ video YouTube HydraTV (đọc phụ đề trong trang, không tải video);
   nhóm có `nguon` / `tenNguon` → dòng "Nguồn:" có link. Mục ghi "theo video" chưa đối chiếu wiki; chưa rõ tên tiếng Anh: góc phố, không gian sống,
   đơn giao đồ ăn, cây trồng dị thường / tươi tốt, máy đổi quần áo ở shop Glenn — sửa lại khi biết tên trong game.
+  Thêm 03/12/2026 từ 2 video HydraTV (sMqrmKDYEMI: cài đặt + 6 mẹo F2P; Ke7Z_sjczeo: Hexia hay Taffeh), bỏ phần trùng:
+  nhóm Mẹo "Mẹo ngày ra mắt" (3 mẹo) + Hỏi đáp "Cài game xong nên chỉnh gì?", "Quà đăng ký trước nhận ở đâu?",
+  "Nên chọn thiên hà Hexia hay Taffeh?" (bảng; hoa đối chiếu wiki, còn lại theo video). Chưa đối chiếu wiki: vé quay quà đăng nhập / cấp 30,
+  tên tiếng Anh quà đăng ký trước, "đấu bọ" của Isaki.
   Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
   Hỏi đáp (03/12/2026): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
   câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.
@@ -57,8 +61,9 @@
 - Góp ý công khai (03/12/2026): trang `#/gop-y` (`src/pages/Feedback.tsx`, `src/lib/gop-y.ts`), menu Thêm + chân trang; nút "Báo dữ liệu sai"
   ở bảng chi tiết món (`Detail.tsx`) mở trang với loại + món điền sẵn. Ai cũng đọc; gửi cần tên (≤30), nội dung ≤2000, 5 lần/giờ/IP, 300/ngày.
   Máy chủ: cùng worker, file `may-chu-dong-bo/src/gop-y.js`, bảng `gop_y` (đã tạo trên D1 thật, đã đăng worker, đã xoá góp ý thử).
-  Quản lý (ẩn / trả lời): link "Quản lý" cuối trang, mật khẩu = secret `ADMIN_KEY`. **Chưa đặt** → người dùng chạy
-  `npx wrangler secret put ADMIN_KEY` trong `may-chu-dong-bo` (tự gõ mật khẩu); chưa thử phần quản lý trên máy chủ thật.
+  Quản lý (ẩn / trả lời): link "Quản lý" cuối trang, mật khẩu = secret `ADMIN_KEY` — người dùng đã đặt 03/12/2026
+  (đổi: `npx wrangler secret put ADMIN_KEY --name petit-helper-dong-bo`, người dùng tự gõ). AI không biết mật khẩu: phần ẩn / trả lời
+  trên máy chủ thật do người dùng thử (máy chủ đã từ chối mật khẩu sai).
   Chạy thử ở máy: `may-chu-dong-bo/.dev.vars` (không commit) giữ mật khẩu thử `ADMIN_KEY=...`.
 - Gardevoir góc phải dưới (03/12/2026): GIF người dùng gửi, đã tách nền trắng bên ngoài (giữ váy trắng) →
   WebP động lặp mãi `public/anh/gardevoir.webp` (78KB). Người dùng biết là nhân vật Pokémon (bản quyền Nintendo / Game Freak / TPC), vẫn chọn đăng.

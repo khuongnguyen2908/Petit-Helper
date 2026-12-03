@@ -15,8 +15,10 @@ Web gọi tới: https://petit-helper-dong-bo.khuongnguyen2908.workers.dev (ghi 
 Đặt (hoặc đổi) mật khẩu — lệnh hỏi mật khẩu, bạn tự gõ, không cần đăng lại máy chủ:
 
 ```powershell
-npx wrangler secret put ADMIN_KEY
+npx wrangler secret put ADMIN_KEY --name petit-helper-dong-bo
 ```
+
+(`--name` để chạy được ở bất kỳ thư mục nào; chỉ chạy ở **một** cửa sổ — hai cửa sổ cùng đăng nhập thì Cloudflare báo "callback does not match".)
 
 Rồi trên web: trang Góp ý → **Quản lý** (cuối trang) → nhập mật khẩu đó. Trình duyệt nhớ mật khẩu tới khi bấm **Thoát quản lý**.
 Chạy thử ở máy: tạo file `.dev.vars` (không commit) có dòng `ADMIN_KEY=mật-khẩu-thử`.

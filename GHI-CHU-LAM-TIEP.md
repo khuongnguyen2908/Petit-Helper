@@ -10,8 +10,8 @@
 - Xong (03/12/2026): cài quy trình; script lấy dữ liệu `scripts/lay-du-lieu.mjs`; web Vite + React + TS đủ các mục
   (Trang chủ có đếm ngược + sinh nhật hàng xóm, Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập, Hàng xóm, Hướng dẫn, Tìm kiếm);
   nút "Đã có" lưu localStorage; workflow `.github/workflows/cap-nhat.yml` (6:00 sáng VN mỗi ngày); README có phần hướng dẫn dùng.
-  Đã push lần đầu lên GitHub (03/12/2026, commit 861cdb5).
-- Đang chờ người dùng: bật Pages (Settings → Pages → Source: GitHub Actions) rồi chạy lại workflow; xem web bằng trình duyệt của họ (kiểm ảnh).
+  Đã lên GitHub Pages (03/12/2026), build + deploy xanh, web thật mở được.
+- Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên web (người dùng xem bằng trình duyệt của họ).
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~58 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
 - Dữ liệu wiki có chỗ không đồng nhất (độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue"; bảng Quần áo mới 337 dòng trong khi wiki đếm 683 trang) — web hiện đúng như wiki, chưa gộp.
 

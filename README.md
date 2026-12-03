@@ -18,7 +18,7 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   (đổi máy / xoá dữ liệu trình duyệt thì mất).
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
-- **Mẹo**: mẹo khởi đầu, mẹo nên biết, hướng dẫn cho người mới (viết tiếng Việt). Tên đồ trong mẹo bấm được.
+- **Mẹo**: mẹo khởi đầu, mẹo nên biết, hướng dẫn cho người mới (viết tiếng Việt), có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ. Tên đồ trong mẹo bấm được.
 - **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm, bấm vào câu hỏi để xem trả lời; ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
 
 Dữ liệu lấy từ [The Petit Planet Wiki](https://petitplanet.wiki) qua API chính thức của wiki, tự cập nhật mỗi ngày.
@@ -68,7 +68,8 @@ Hai mục này viết tay, script lấy dữ liệu không đụng tới:
 | `src/noi-dung/hoi-dap.ts` | Các nhóm câu hỏi: câu hỏi, câu trả lời, link nguồn (không bắt buộc) |
 
 Trong nội dung: xuống dòng là đoạn mới, `**chữ**` là chữ đậm, `[[Tên món]]` là liên kết tới món đó trên web,
-`[[Tên món|chữ hiện]]` hiện chữ khác, `[[#/sinh-vat|mục Sinh vật]]` liên kết tới một mục. Câu trả lời lấy từ video / bài viết
+`[[Tên món|chữ hiện]]` hiện chữ khác, `[[#/sinh-vat|mục Sinh vật]]` liên kết tới một mục.
+Một mẹo có thể kèm bảng (`table`: `head` + `rows`) và dòng chữ nhỏ dưới bảng (`after`) — xem mẹo so sánh tiền tệ trong `meo.ts`. Câu trả lời lấy từ video / bài viết
 thì viết lại bằng lời mình, ghi link vào `nguon`.
 
 ## Build và đăng web

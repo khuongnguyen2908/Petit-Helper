@@ -9,6 +9,11 @@ export function RichText({ text, resolver }: { text: string; resolver: Resolver 
   return <>{text.split('\n').filter((p) => p.trim()).map((p, i) => <p key={i}>{inline(p, resolver)}</p>)}</>;
 }
 
+/** Một dòng chữ (không chia đoạn) — dùng cho ô bảng. */
+export function RichInline({ text, resolver }: { text: string; resolver: Resolver }) {
+  return <>{inline(text, resolver)}</>;
+}
+
 function inline(s: string, resolver: Resolver): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\*\*(.+?)\*\*/g;

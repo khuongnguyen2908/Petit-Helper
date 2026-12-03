@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới | Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
-| 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh | Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
+| 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng | Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -50,6 +50,15 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Lần sau tránh bằng cách: kiểm phần ảnh bằng `curl` UA Chrome hoặc nhờ người dùng xem trên trình duyệt của họ; ghi rõ "chưa thấy ảnh" khi báo.
 
 ## 2. Giao diện web
+
+### Bảng rộng làm cả trang tràn ngang trên điện thoại [chờ đưa vào kho]
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: bảng so sánh tiền tệ trong mục Mẹo (rộng 620px) đẩy cả trang tràn ngang ở màn 390px, thay vì chỉ bảng vuốt được.
+- Nguyên nhân: ô mẹo là phần tử con của khung `display: grid`; con của grid / flex mặc định `min-width: auto` nên giãn theo nội dung,
+  khung `overflow-x: auto` bọc bảng không có tác dụng.
+- Đã sửa thế nào: `.tip { min-width: 0; }` trong `src/styles.css`.
+- Lần sau tránh bằng cách: khung cuộn ngang nằm trong grid / flex thì đặt `min-width: 0` cho phần tử con chứa nó; thử ở màn 390px,
+  kiểm `document.documentElement.scrollWidth > innerWidth` phải ra false.
 
 ### Ảnh không hiện trên web thật: xin cỡ ảnh mà máy chủ không có
 - Ngày: 03/12/2026

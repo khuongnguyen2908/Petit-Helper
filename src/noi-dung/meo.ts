@@ -7,9 +7,10 @@
  * - [[Tên món]] → liên kết tới món đó trên web (tên tiếng Anh như trong game). Web chưa có món đó thì hiện chữ thường.
  * - [[Tên món|chữ hiện ra]] → liên kết nhưng hiện chữ khác.
  * - [[#/sinh-vat|mục Sinh vật]] → liên kết tới một mục của web.
+ * Mẹo có thể kèm bảng: `table` (hàng đầu `head`, các hàng `rows`; ô viết được [[Tên]] và **đậm**) và `after` (chữ dưới bảng).
  */
 
-export interface Tip { title: string; text: string }
+export interface Tip { title: string; text: string; table?: { head: string[]; rows: string[][] }; after?: string }
 export interface TipGroup { title: string; blurb?: string; tips: Tip[] }
 
 export const TIP_GROUPS: TipGroup[] = [
@@ -92,6 +93,22 @@ export const TIP_GROUPS: TipGroup[] = [
       {
         title: 'Xem sinh nhật và món hàng xóm thích',
         text: 'Trang chủ hiện các sinh nhật hàng xóm sắp tới. Trang của từng người trong [[#/hang-xom|mục Hàng xóm]] ghi món họ **Rất thích**, **Thích** và **Không thích**.',
+      },
+      {
+        title: 'Tiền và vé quay so với game HoYoverse khác',
+        text: 'Ai đã chơi Genshin Impact, Honkai: Star Rail hay Zenless Zone Zero có thể so nhanh theo bảng dưới. Ví dụ [[Lucasprout]] giống Primogem, [[Curio Sea Whistle]] giống Intertwined Fate.',
+        table: {
+          head: ['Loại', 'Petit Planet', 'Genshin Impact', 'Honkai: Star Rail', 'Zenless Zone Zero'],
+          rows: [
+            ['Tiền quay gacha', '[[Lucasprout]]', 'Primogem', 'Stellar Jade', 'Polychrome'],
+            ['Vé quay thường', '[[Sea Whistle]]', 'Acquaint Fate', 'Star Rail Pass', 'Master Tape'],
+            ['Vé quay giới hạn', '[[Curio Sea Whistle]]', 'Intertwined Fate', 'Star Rail Special Pass', 'Encrypted Master Tape'],
+            ['Tiền nạp', '[[Starberry]]', 'Genesis Crystals', 'Oneiric Shard', 'Monochrome Film'],
+            ['Thẻ tháng', 'Planet Nurturing Pass', 'Blessing of the Welkin Moon', 'Express Supply Pass', 'Inter-Knot Membership'],
+            ['Battle pass', 'Travel Pass', 'Gnostic Hymn', 'Nameless Honor', 'New Eridu City Fund'],
+          ],
+        },
+        after: '[[Lucasprout]] còn dùng để nâng cây [[Luca Arbor]].\nTheo bảng tổng hợp của EnjoyGM. Thẻ tháng và Battle pass lấy theo ảnh, chưa đối chiếu với wiki.',
       },
     ],
   },

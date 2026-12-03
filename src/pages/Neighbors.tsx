@@ -1,12 +1,14 @@
 import { useJson, vals, type Row, type WikiPage, type PageIndexEntry } from '../lib/data';
 import { href } from '../lib/router';
 import { useResolver } from '../lib/links';
+import { useT } from '../lib/lang';
 import { NEIGHBOR_SECTION } from '../sections';
 import { Img, LinkedList, WikiLink, Loading, ErrorBox } from '../components/ui';
 import { WikiHtml } from '../components/WikiHtml';
 import { daysUntilBirthday } from './Home';
 
 export function Neighbors() {
+  const t = useT();
   const { data, error } = useJson<Row[]>('neighbors.json');
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Loading />;
@@ -28,7 +30,7 @@ export function Neighbors() {
                 <div className="neighbor-art"><Img file={n.image} size={256} alt={n.page_name} /></div>
                 <div className="neighbor-info">
                   <b>{n.page_name}</b>
-                  <span>{String(n.role ?? '')}</span>
+                  <span>{t(String(n.role ?? ''))}</span>
                   <span className="muted small">
                     {[n.galaxy && String(n.galaxy), b && `Sinh nhật ${b.day}/${b.month}`].filter(Boolean).join(' · ')}
                   </span>
@@ -48,17 +50,18 @@ export function NeighborDetail({ name }: { name: string }) {
   const slug = index?.[name]?.slug;
   const { data: page } = useJson<WikiPage>(slug ? `pages/${slug}.json` : null);
   const resolver = useResolver();
+  const t = useT();
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Loading />;
   const n = data.find((x) => x.page_name === name);
   if (!n) return <div className="state">Không tìm thấy hàng xóm “{name}”. <a href={href(NEIGHBOR_SECTION.id)}>Về danh sách</a></div>;
   const b = n.birthday ? daysUntilBirthday(String(n.birthday)) : null;
   const facts: [string, string[] | string, boolean?][] = [
-    ['Vai trò', String(n.role ?? '')],
-    ['Danh hiệu', String(n.subtitle ?? '')],
+    ['Vai trò', t(String(n.role ?? ''))],
+    ['Danh hiệu', t(String(n.subtitle ?? ''))],
     ['Quê', String(n.galaxy ?? '')],
     ['Sinh nhật', b ? `${b.day}/${b.month}${b.days === 0 ? ' — hôm nay!' : ` (còn ${b.days} ngày)`}` : ''],
-    ['Danh xưng', String(n.pronouns ?? '')],
+    ['Danh xưng', t(String(n.pronouns ?? ''))],
     ['Bộ nội thất', vals(n, 'set'), true],
     ['Rất thích', vals(n, 'loves'), true],
     ['Thích', vals(n, 'likes'), true],
@@ -71,13 +74,14 @@ export function NeighborDetail({ name }: { name: string }) {
         <div className="neighbor-hero-art"><Img file={n.image} size={512} alt={n.page_name} /></div>
         <div>
           <h1>{n.page_name}</h1>
+          {vals(n, 'about').map((a) => <p key={a} className="quote">{t(a)}</p>)}
           <dl className="facts">
             {facts.map(([label, v, link]) => {
               if (!v || (Array.isArray(v) && !v.length)) return null;
               return (
                 <div className="fact" key={label}>
                   <dt>{label}</dt>
-                  <dd>{Array.isArray(v) ? (link ? <LinkedList values={v} resolver={resolver} /> : v.join(', ')) : v}</dd>
+                  <dd>{Array.isArray(v) ? (link ? <LinkedList values={v} resolver={resolver} label={t} /> : v.map(t).join(', ')) : v}</dd>
                 </div>
               );
             })}

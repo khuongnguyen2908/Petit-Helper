@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useJson, vals, type Row } from '../lib/data';
 import { href, go, filterHref } from '../lib/router';
 import type { Resolver } from '../lib/links';
+import { useT } from '../lib/lang';
 import type { Section } from '../sections';
 import { Img, QualityPill, CollectButton, WikiLink } from '../components/ui';
 
@@ -9,6 +10,7 @@ import { Img, QualityPill, CollectButton, WikiLink } from '../components/ui';
 export function Detail({ section, row, name, resolver, query, onClose }: {
   section: Section; row: Row | undefined; name: string; resolver: Resolver; query: URLSearchParams; onClose: () => void;
 }) {
+  const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -51,9 +53,9 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
                 <h2>{row.page_name}</h2>
                 <div className="sheet-tags">
                   <QualityPill q={row.quality} />
-                  {vals(row, 'category').map((c) => <span key={c} className="pill">{c}</span>)}
+                  {vals(row, 'category').map((c) => <span key={c} className="pill">{t(c)}</span>)}
                 </div>
-                {row.description ? <p className="quote">{String(row.description)}</p> : null}
+                {row.description ? <p className="quote">{t(String(row.description))}</p> : null}
                 <div className="sheet-actions">
                   <CollectButton section={section.id} name={row.page_name} />
                   <WikiLink title={row.page_name} />
@@ -74,7 +76,7 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
                       return (
                         <span key={v + i}>
                           {i > 0 && ', '}
-                          {to ? <a href={to} title={to.includes('?') ? `Xem mọi món có “${v}”` : undefined}>{v}</a> : v}
+                          {to ? <a href={to} title={to.includes('?') ? `Xem mọi món có “${t(v)}”` : undefined}>{t(v)}</a> : t(v)}
                         </span>
                       );
                     })}</dd>

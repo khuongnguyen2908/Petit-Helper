@@ -68,7 +68,8 @@ export function imageUrl(file: string | undefined, width?: number): string | nul
  */
 export function imageCandidates(file: string | undefined, size: number): string[] {
   if (!file) return [];
-  const widths = size <= 64 ? [60, 120] : size <= 128 ? [120, 180, 250] : size <= 256 ? [250, 300] : [];
+  // Ảnh banner lớn: wiki thường chỉ có bản 800px (ảnh gốc có thể > 1MB)
+  const widths = size <= 64 ? [60, 120] : size <= 128 ? [120, 180, 250] : size <= 256 ? [250, 300] : size >= 600 ? [800] : [];
   return [...widths.map((w) => imageUrl(file, w)!), imageUrl(file)!];
 }
 

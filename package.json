@@ -10,6 +10,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "data": "node scripts/lay-du-lieu.mjs",
+    "chua-dich": "node scripts/chu-can-dich.mjs",
     "check": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,12 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, INFO_SECTION } from '../sections';
+import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, INFO_SECTION } from '../sections';
 import { useJson, type Meta } from '../lib/data';
 import { go } from '../lib/router';
+import { useLang } from '../lib/lang';
 import { Img } from './ui';
 
 const NAV = [
   ...SECTIONS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
   NEIGHBOR_SECTION,
+  BANNER_SECTION,
   GUIDE_SECTION,
   TIPS_SECTION,
   FAQ_SECTION,
@@ -16,6 +18,7 @@ const NAV = [
 export function Layout({ current, children }: { current: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const { data: meta } = useJson<Meta>('meta.json');
+  const [mascot, setMascot] = useMascot();
   useEffect(() => setMenu(false), [current]);
 
   return (
@@ -26,6 +29,7 @@ export function Layout({ current, children }: { current: string; children: React
             <Planet />
             <span>Petit <b>Helper</b></span>
           </a>
+          <LangSwitch />
           <SearchBox />
           <button type="button" className="menu-btn" aria-expanded={menu} aria-label="Mở menu" onClick={() => setMenu(!menu)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -44,6 +48,12 @@ export function Layout({ current, children }: { current: string; children: React
         </nav>
       </header>
       <main className="main">{children}</main>
+      {mascot && (
+        <div className="mascot">
+          <img src="./anh/gardevoir.webp" alt="" aria-hidden="true" width={178} height={221} />
+          <button type="button" className="mascot-close" aria-label="Ẩn Gardevoir" title="Ẩn Gardevoir" onClick={() => setMascot(false)}>×</button>
+        </div>
+      )}
       <footer className="footer">
         <div className="footer-inner">
           <p>
@@ -52,9 +62,39 @@ export function Layout({ current, children }: { current: string; children: React
             Petit Helper là web phi thương mại do người hâm mộ làm, không liên quan tới HoYoverse.
             {' '}<a href={`#/${INFO_SECTION.id}`}>Thông tin về web</a>
           </p>
+          <p className="muted">Phần dịch tiếng Việt của dữ liệu wiki do Petit Helper làm, dùng chung giấy phép trên. Bấm EN ở trên cùng để xem nguyên văn tiếng Anh.</p>
+          {!mascot && <p className="muted"><button type="button" className="link-btn" onClick={() => setMascot(true)}>Hiện lại Gardevoir ở góc màn hình</button></p>}
           {meta && <p className="muted">Dữ liệu cập nhật lần cuối: {new Date(meta.dataUpdatedAt).toLocaleString('vi-VN')}</p>}
         </div>
       </footer>
+    </div>
+  );
+}
+
+/** Gardevoir ở góc phải dưới (ảnh người dùng chọn); bấm × để ẩn, lựa chọn lưu trong trình duyệt. */
+const MASCOT_KEY = 'petit-helper-an-gardevoir';
+function useMascot(): [boolean, (v: boolean) => void] {
+  const [show, setShow] = useState(() => {
+    try { return localStorage.getItem(MASCOT_KEY) !== '1'; } catch { return true; }
+  });
+  const set = (v: boolean) => {
+    setShow(v);
+    try { if (v) localStorage.removeItem(MASCOT_KEY); else localStorage.setItem(MASCOT_KEY, '1'); } catch { /* trình duyệt chặn lưu */ }
+  };
+  return [show, set];
+}
+
+/** Đổi ngôn ngữ chữ lấy từ wiki: VI = bản dịch, EN = nguyên văn wiki. */
+function LangSwitch() {
+  const { lang, setLang } = useLang();
+  return (
+    <div className="lang-switch" role="group" aria-label="Ngôn ngữ dữ liệu wiki">
+      {(['vi', 'en'] as const).map((l) => (
+        <button key={l} type="button" aria-pressed={lang === l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}
+          title={l === 'vi' ? 'Dữ liệu wiki: tiếng Việt' : 'Dữ liệu wiki: nguyên văn tiếng Anh'}>
+          {l.toUpperCase()}
+        </button>
+      ))}
     </div>
   );
 }

@@ -17,11 +17,15 @@ export interface Section {
   label: string;
   icon: string;         // ảnh trên wiki dùng làm biểu tượng
   blurb: string;
-  subtitle: (r: Row) => string;
+  /** Dòng phụ dưới tên trên thẻ; `t` dịch chữ wiki theo ngôn ngữ đang chọn. */
+  subtitle: (r: Row, t: (s: string) => string) => string;
   filters: Filter[];
   sorts: Sort[];
   details: Field[];
 }
+
+/** Các giá trị của một trường, đã dịch, nối bằng dấu phẩy. */
+const tv = (r: Row, key: string, t: (s: string) => string) => vals(r, key).map(t).join(', ');
 
 const byName = (a: Row, b: Row) => a.page_name.localeCompare(b.page_name);
 const byNum = (a: Row, b: Row) => (numberOf(a, 'number') ?? 1e9) - (numberOf(b, 'number') ?? 1e9) || byName(a, b);
@@ -45,7 +49,7 @@ export const SECTIONS: Section[] = [
     label: 'Sinh vật',
     icon: 'Kabuto Beetle Icon.png',
     blurb: 'Cá, côn trùng, sinh vật bờ biển: nơi sống, giờ xuất hiện, thời tiết, giá bán.',
-    subtitle: (r) => [str(r, 'habitat'), str(r, 'time')].filter(Boolean).join(' · '),
+    subtitle: (r, t) => [tv(r, 'habitat', t), tv(r, 'time', t)].filter(Boolean).join(' · '),
     filters: [Q, { key: 'category', label: 'Nhóm' }, { key: 'type', label: 'Loài' }, { key: 'habitat', label: 'Nơi sống' },
       { key: 'distribution', label: 'Khu vực' }, { key: 'time', label: 'Thời gian' }, { key: 'weather', label: 'Thời tiết' }],
     sorts: [SORT_NUM, SORT_NAME, SORT_SELL, SORT_QUALITY],
@@ -60,7 +64,7 @@ export const SECTIONS: Section[] = [
     label: 'Nội thất',
     icon: 'Hexia Meadow Rug Icon.png',
     blurb: 'Đồ trang trí nhà và đảo: bộ, kích thước, màu, chất liệu, nơi mua.',
-    subtitle: (r) => [str(r, 'type'), str(r, 'size')].filter(Boolean).join(' · '),
+    subtitle: (r, t) => [tv(r, 'type', t), str(r, 'size')].filter(Boolean).join(' · '),
     filters: [Q, { key: 'category', label: 'Phân loại' }, { key: 'type', label: 'Kiểu' }, { key: 'set', label: 'Bộ' },
       { key: 'size', label: 'Kích thước' }, { key: 'color', label: 'Màu' }, { key: 'material', label: 'Chất liệu' }, { key: 'source', label: 'Cách có' }],
     sorts: [SORT_NAME, SORT_NUM, SORT_SELL, SORT_QUALITY],
@@ -75,7 +79,7 @@ export const SECTIONS: Section[] = [
     label: 'Quần áo',
     icon: 'Hardy Craftsman Top Icon.png',
     blurb: 'Trang phục, phụ kiện, kiểu tóc: phong cách, màu, bộ đồ, nơi mua.',
-    subtitle: (r) => [str(r, 'type'), str(r, 'style')].filter(Boolean).join(' · '),
+    subtitle: (r, t) => [tv(r, 'type', t), tv(r, 'style', t)].filter(Boolean).join(' · '),
     filters: [Q, { key: 'category', label: 'Phân loại' }, { key: 'type', label: 'Kiểu' }, { key: 'style', label: 'Phong cách' },
       { key: 'color', label: 'Màu' }, { key: 'material', label: 'Chất liệu' }, { key: 'set', label: 'Bộ' }, { key: 'source', label: 'Cách có' }],
     sorts: [SORT_NAME, SORT_QUALITY, SORT_SELL],
@@ -89,7 +93,7 @@ export const SECTIONS: Section[] = [
     label: 'Món ăn',
     icon: 'Aromatic Fruit Tea Icon.png',
     blurb: 'Công thức nấu, dụng cụ, thể lực hồi lại và hiệu ứng của từng món.',
-    subtitle: (r) => [str(r, 'kitchenware'), r.strength ? `+${r.strength} thể lực` : ''].filter(Boolean).join(' · '),
+    subtitle: (r, t) => [tv(r, 'kitchenware', t), r.strength ? `+${r.strength} thể lực` : ''].filter(Boolean).join(' · '),
     filters: [Q, { key: 'category', label: 'Phân loại' }, { key: 'type', label: 'Kiểu món' }, { key: 'kitchenware', label: 'Dụng cụ nấu' },
       { key: 'cuisine', label: 'Ẩm thực' }, { key: 'effect', label: 'Hiệu ứng' },
       { key: 'ingredient', label: 'Nguyên liệu', get: (r) => ingredientsOf(r).flat() }],
@@ -106,7 +110,7 @@ export const SECTIONS: Section[] = [
     label: 'Vật phẩm',
     icon: 'Plum Icon.png',
     blurb: 'Cây trồng, hoa, hạt giống, nguyên liệu, tiền tệ và vật phẩm khác.',
-    subtitle: (r) => [str(r, 'category'), str(r, 'type')].filter(Boolean).join(' · '),
+    subtitle: (r, t) => [tv(r, 'category', t), tv(r, 'type', t)].filter(Boolean).join(' · '),
     filters: [Q, { key: 'category', label: 'Phân loại' }, { key: 'type', label: 'Kiểu' }, { key: 'source', label: 'Cách có' }],
     sorts: [SORT_NAME, SORT_NUM, SORT_QUALITY],
     details: [NUMBER, { label: 'Phân loại', key: 'category' }, { label: 'Kiểu', key: 'type' },
@@ -118,7 +122,7 @@ export const SECTIONS: Section[] = [
     label: 'Bộ sưu tập',
     icon: 'Cloudherder Furniture Set.png',
     blurb: 'Bộ nội thất, bộ trang phục, bộ sinh vật: gồm những món nào, thưởng gì.',
-    subtitle: (r) => [str(r, 'type'), r.reward ? `Thưởng ${r.reward_amount ?? ''} ${r.reward}`.replace('  ', ' ') : ''].filter(Boolean).join(' · '),
+    subtitle: (r, t) => [tv(r, 'type', t), r.reward ? `Thưởng ${r.reward_amount ?? ''} ${r.reward}`.replace('  ', ' ') : ''].filter(Boolean).join(' · '),
     filters: [{ key: 'type', label: 'Loại bộ' }, Q, { key: 'reward', label: 'Phần thưởng' }, { key: 'source', label: 'Cách có' }],
     sorts: [SORT_NAME, SORT_QUALITY],
     details: [{ label: 'Loại bộ', key: 'type' }, { label: 'Phần thưởng', get: (r) => (r.reward ? `${r.reward_amount ?? ''} ${r.reward}`.trim() : '') }, SOURCE],
@@ -126,6 +130,7 @@ export const SECTIONS: Section[] = [
 ];
 
 export const NEIGHBOR_SECTION = { id: 'hang-xom', file: 'neighbors', label: 'Hàng xóm', icon: 'Glenn Icon.png' };
+export const BANNER_SECTION = { id: 'banner', label: 'Banner', icon: 'Curio Sea Whistle Icon.png' };
 export const GUIDE_SECTION = { id: 'huong-dan', label: 'Hướng dẫn', icon: 'DIY Bench Icon.png' };
 export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' };
 export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Loomi Icon.png' };

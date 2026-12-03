@@ -47,7 +47,7 @@ export function CollectButton({ section, name, compact }: { section: string; nam
 }
 
 /** Một danh sách tên, tên nào web có trang thì thành liên kết. */
-export function LinkedList({ values, resolver }: { values: string[]; resolver: Resolver }) {
+export function LinkedList({ values, resolver, label = (v) => v }: { values: string[]; resolver: Resolver; label?: (v: string) => string }) {
   return (
     <>
       {values.map((v, i) => {
@@ -55,7 +55,7 @@ export function LinkedList({ values, resolver }: { values: string[]; resolver: R
         return (
           <span key={v + i}>
             {i > 0 && ', '}
-            {to ? <a href={to}>{v}</a> : v}
+            {to ? <a href={to}>{label(v)}</a> : label(v)}
           </span>
         );
       })}

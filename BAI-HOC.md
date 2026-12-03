@@ -6,12 +6,13 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 
 ## Luôn nhớ
 - Trình duyệt của app không tải được ảnh / trang của petitplanet.wiki (chặn chữ "Claude") — không lách; thử link ảnh web sinh ra bằng `fetch` UA Chrome, rồi nhờ người dùng xem.
+  (03/12/2026 làm Banner: lần đầu ảnh lỗi hết, tải lại trang thì ảnh wiki hiện bình thường — có lúc chặn có lúc không; ảnh lỗi thì kiểm bằng curl trước khi kết luận.)
 - Sau khi sửa script lấy dữ liệu: xem số dòng từng bảng in ra, so với lần trước; tụt mạnh là lỗi script, không phải wiki.
 
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới | Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng | Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
@@ -26,6 +27,14 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Số liệu viết tay theo trí nhớ / bản tóm tắt bị hiểu sai
+- Ngày: 03/12/2026
+- Chuyện gì xảy ra: trang Banner ghi Stellar "0.7109%, 1.0208% nếu tính cả bảo hiểm" và Seasonal Goods tốn "Curio Sea Whistle".
+- Nguyên nhân: viết `src/noi-dung/banner.ts` theo ghi chú tóm tắt cũ. Trang wiki "Starsea Call" ghi "0.7109% -> 1.0208%" là tỉ lệ từng món
+  (món Stellar khác nhau có tỉ lệ khác nhau — khớp số trong `banners.json`), và Seasonal Goods dùng **Sea Whistle**.
+- Đã sửa thế nào: đọc lại wikitext trang qua API, sửa thành "0.7109% – 1.0208% (tuỳ món)", "1 Sea Whistle", đề bảng "Tỉ lệ ra mỗi món".
+- Lần sau tránh bằng cách: số liệu viết tay (giá, tỉ lệ, tên tiền tệ) → đọc lại trang gốc ngay lúc viết, đối chiếu với dữ liệu script lấy được.
 
 ### Bảng dữ liệu của wiki thiếu nhiều món so với trang
 - Ngày: 03/12/2026

@@ -11,7 +11,7 @@
   (Trang chủ có đếm ngược + sinh nhật hàng xóm, Sinh vật, Nội thất, Quần áo, Món ăn, Vật phẩm, Bộ sưu tập, Hàng xóm, Hướng dẫn, Tìm kiếm);
   nút "Đã có" lưu localStorage; workflow `.github/workflows/cap-nhat.yml` (6:00 sáng VN mỗi ngày); README có phần hướng dẫn dùng.
   Đã lên GitHub Pages (03/12/2026), build + deploy xanh, web thật mở được.
-- Xong đợt rà soát (03/12/2026, chưa commit lúc ghi): script lấy thêm món có trang riêng mà bảng wiki chưa có (Quần áo 697, Nội thất 1055,
+- Xong đợt rà soát (03/12/2026): script lấy thêm món có trang riêng mà bảng wiki chưa có (Quần áo 697, Nội thất 1055,
   Vật phẩm 398, Bộ sưu tập 110); giải mã đủ ký tự `&mdash;` `&shy;`…, bỏ "citation needed"; tự lấy trang mà Trang chủ wiki trỏ tới;
   bỏ trang tổng Furniture, Dish (nặng, trùng mục web — liên kết tới chúng chuyển sang mục Nội thất / Món ăn).
   Web: bộ lọc nằm trên đường dẫn (Back giữ lọc, gửi link được); giá trị trong chi tiết (bộ, màu, nguồn…) bấm ra danh sách lọc sẵn;
@@ -21,16 +21,33 @@
 - Mục Mẹo (`#/meo`) + Hỏi đáp (`#/hoi-dap`) (03/12/2026, đã gộp vào `main` và lên web): nội dung viết tay ở `src/noi-dung/meo.ts`, `hoi-dap.ts`
   (cú pháp `[[Tên]]`, `**đậm**`, xuống dòng = đoạn mới — `src/components/RichText.tsx`). 16 mẹo AI soạn từ wiki, người dùng đã duyệt; bảng "Tiền và vé quay so với game HoYoverse khác" (từ ảnh EnjoyGM người dùng gửi —
   người dùng chọn đăng cả ảnh, biết là có logo EnjoyGM, ở `public/anh/tien-te-hoyoverse.webp`; dùng tên wiki **Starberry** thay "Starryberry" trong ảnh; Planet Nurturing Pass, Travel Pass chưa đối chiếu wiki — kiểm khi mạng tới wiki mở).
-  Nhóm "24 sai lầm người mới nên tránh" (03/12/2026, chưa commit lúc ghi): tóm từ video YouTube HydraTV (đọc phụ đề trong trang, không tải video);
+  Nhóm "24 sai lầm người mới nên tránh" (03/12/2026): tóm từ video YouTube HydraTV (đọc phụ đề trong trang, không tải video);
   nhóm có `nguon` / `tenNguon` → dòng "Nguồn:" có link. Mục ghi "theo video" chưa đối chiếu wiki; chưa rõ tên tiếng Anh: góc phố, không gian sống,
   đơn giao đồ ăn, cây trồng dị thường / tươi tốt, máy đổi quần áo ở shop Glenn — sửa lại khi biết tên trong game.
   Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
-  Hỏi đáp (03/12/2026, chưa commit lúc ghi): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
+  Hỏi đáp (03/12/2026): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
   câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.
-- Trang Thông tin `#/thong-tin` (03/12/2026, chưa commit lúc ghi): người làm web Khương Nguyễn (Flynt), avatar `public/anh/avatar-flynt.webp`
+- Trang Thông tin `#/thong-tin` (03/12/2026): người làm web Khương Nguyễn (Flynt), avatar `public/anh/avatar-flynt.webp`
   (cắt từ ảnh người dùng gửi, ảnh đủ `flynt.webp`), Facebook, giới thiệu web phi thương mại + nguồn dữ liệu. Chữ viết ngay trong `src/pages/About.tsx`.
   Chân trang có link "Thông tin về web" (dòng ghi nguồn giữ nguyên).
-  Đề xuất: có đợt câu hỏi đầu rồi mới đưa lên web.
+- Dịch dữ liệu wiki sang tiếng Việt (03/12/2026): từ điển `public/dich/vi-ngan.json` (545 chữ ngắn: nơi sống, màu, kiểu, nguồn có…)
+  và `vi-dai.json` (1.639 câu mô tả / lời hàng xóm), AI dịch theo `scripts/huong-dan-dich.md`. Tên riêng giữ tiếng Anh (khoá để `""`).
+  Nút VI / EN cạnh tên web (`src/lib/lang.tsx`, lưu localStorage) — chỉ đổi chữ wiki; giao diện, Mẹo, Hỏi đáp luôn tiếng Việt.
+  Bộ lọc vẫn dùng chữ gốc trên đường dẫn (`?material=Metal`), chỉ chữ hiện ra được dịch. Trường được dịch: `FIELDS` trong `scripts/chu-can-dich.mjs`.
+  Chữ mới từ wiki chưa dịch thì web hiện tiếng Anh; script lấy dữ liệu in "Chưa dịch: N…" → chạy `npm run chua-dich`, dịch file `dich-tam/chua-dich.json`, gộp vào từ điển.
+  Chưa dịch: 55 trang Hướng dẫn (đợt 2). Còn lệch nhẹ: tên hoa trong câu mô tả có câu giữ tiếng Anh, có câu dịch (cúc, hướng dương).
+- Banner (03/12/2026): script lấy các trang dùng `Template:Starsea Call Infobox` → `public/data/banners.json`
+  (giờ bắt đầu / kết thúc kèm múi giờ, món + tỉ lệ từng món, luật, cửa hàng đổi, banner chạy cùng). Chủ đề đồ mặc / nội thất đoán từ tên món.
+  Web: mục `#/banner` (Đang chạy / Sắp tới / Đã kết thúc), chi tiết `#/banner/<tên trang>` (đếm ngược, giờ VN, món bấm sang trang món,
+  bảng tỉ lệ theo độ hiếm + đổi đồ trùng + Starsea's Grace, cửa hàng đổi); Trang chủ có ô "Banner đang chạy và sắp tới" + ô mục Banner.
+  Thông tin chung (giá mỗi lượt, tỉ lệ theo độ hiếm) viết tay ở `src/noi-dung/banner.ts` theo trang wiki "Starsea Call" — số liệu bản Final Beta Test,
+  wiki sửa thì sửa theo. Quote / luật banner dịch qua từ điển `vi-dai.json` (`banners` trong `FIELDS`).
+  Ảnh banner lớn: máy chủ ảnh chỉ có bản 800px (Floradise ~600KB) → `imageCandidates` thử 800px khi cỡ ≥ 600.
+  Lúc ghi: Floradise (bắt đầu 08:00 04/12/2026 giờ VN) sắp tới; Galactic / Astral Dreamseeker 04/12 chưa có trang wiki riêng.
+- Gardevoir góc phải dưới (03/12/2026): GIF người dùng gửi, đã tách nền trắng bên ngoài (giữ váy trắng) →
+  WebP động lặp mãi `public/anh/gardevoir.webp` (78KB). Người dùng biết là nhân vật Pokémon (bản quyền Nintendo / Game Freak / TPC), vẫn chọn đăng.
+  `Layout.tsx` (`useMascot`): cao 140px, điện thoại 90px, không chặn bấm (pointer-events none), nút × ẩn → lưu localStorage
+  `petit-helper-an-gardevoir`; chân trang có nút "Hiện lại Gardevoir ở góc màn hình".
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
@@ -39,7 +56,8 @@
 ## Công cụ
 - Kho quy trình: `D:\Game\Claude Project\_Kho quy trinh`; loại: Khác — chỉ dùng chung (`chung\`). Không có file khung riêng.
 - Node 22+ (máy hiện có Node 24), Vite 7, React 19, TypeScript 5.9. Không có công cụ ngoài giữ file — AI sửa thẳng mọi file.
-- `public/data/` do script sinh ra — không sửa tay, chạy `npm run data`.
+- `public/data/` do script sinh ra — không sửa tay, chạy `npm run data`. `public/dich/` (từ điển dịch) viết tay — script không ghi đè.
+- Lệnh tìm chữ chưa dịch: `npm run chua-dich` → `dich-tam/chua-dich.json` (thư mục `dich-tam/` không commit).
 - Lệnh kiểm tra: `npm run check` (tsc). Build: `npm run build` (ra `dist/`, đã có trong `.gitignore`).
 - Cách AI tự chạy thử: `preview_start` tên `petit-helper-ai-test` (`.claude/launch.json`, cổng 5291); thử xong `preview_stop`.
   **Trình duyệt của app không tải được ảnh** (`cdn.petitplanet.wiki` chặn trình duyệt có chữ "Claude" — 403); ảnh hiện ô chữ cái thay thế.
@@ -60,4 +78,4 @@
 - Giấy phép CC BY-NC-SA 4.0 của wiki: luôn giữ dòng ghi nguồn ở chân trang (nguyên văn trong `src/components/Layout.tsx`),
   không thêm quảng cáo / thu phí / tính năng thương mại.
 - Lịch sự với wiki: giữ độ trễ giữa các yêu cầu (~0,8 giây), không tải ảnh hàng loạt, không lách bộ chặn của wiki.
-- Giao diện tiếng Việt; tên đồ, độ hiếm, tên nơi chốn giữ tiếng Anh như trong game.
+- Giao diện tiếng Việt; tên đồ, độ hiếm, tên nơi chốn, tên cửa hàng / tính năng giữ tiếng Anh như trong game (cả trong bản dịch).

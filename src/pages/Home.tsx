@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useJson, fmt, type Meta, type Row, type Countdown } from '../lib/data';
 import { href } from '../lib/router';
 import { useCollected } from '../lib/collected';
-import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
+import { SECTIONS, BANNER_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
 import { Img } from '../components/ui';
 import { Planet } from '../components/Layout';
+import { BannerCard, bannerStatus, useNow, type Banner } from './Banners';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -24,6 +25,11 @@ export function daysUntilBirthday(b: string, now = new Date()): { days: number; 
 export function Home() {
   const { data: meta } = useJson<Meta>('meta.json');
   const { data: neighbors } = useJson<Row[]>('neighbors.json');
+  const { data: banners } = useJson<Banner[]>('banners.json');
+  const now = useNow();
+  const liveBanners = (banners ?? [])
+    .filter((b) => bannerStatus(b, now) !== 'ket-thuc')
+    .sort((a, b) => Date.parse(a.start ?? '') - Date.parse(b.start ?? ''));
   const collected = useCollected();
   const haveBy = (id: string) => [...collected].filter((k) => k.startsWith(id + ':')).length;
 
@@ -45,6 +51,18 @@ export function Home() {
           {meta?.countdowns.filter(stillShown).map((c) => <CountdownCard key={c.title} c={c} />)}
         </div>
       </section>
+
+      {liveBanners.length > 0 && (
+        <section className="panel home-banners">
+          <div className="panel-head">
+            <h2>Banner đang chạy và sắp tới</h2>
+            <a href={href(BANNER_SECTION.id)}>Xem tất cả →</a>
+          </div>
+          <ul className="banner-grid">
+            {liveBanners.map((b) => <li key={b.page_name}><BannerCard b={b} now={now} /></li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="tiles" aria-label="Các mục">
         {SECTIONS.map((s) => (
@@ -69,6 +87,14 @@ export function Home() {
             {meta && <div className="tile-count">{meta.counts.neighbors} người</div>}
           </div>
         </a>
+        <a className="tile" href={href(BANNER_SECTION.id)}>
+          <Img file={BANNER_SECTION.icon} size={64} alt="" className="tile-icon" />
+          <div>
+            <div className="tile-title">{BANNER_SECTION.label}</div>
+            <div className="tile-sub">Banner đang chạy, sắp tới, món trong banner, tỉ lệ và giá quay.</div>
+            {banners && <div className="tile-count">{banners.length} banner</div>}
+          </div>
+        </a>
         <a className="tile" href={href(GUIDE_SECTION.id)}>
           <Img file={GUIDE_SECTION.icon} size={64} alt="" className="tile-icon" />
           <div>
@@ -80,7 +106,7 @@ export function Home() {
           <Img file={TIPS_SECTION.icon} size={64} alt="" className="tile-icon" />
           <div>
             <div className="tile-title">{TIPS_SECTION.label}</div>
-            <div className="tile-sub">Mẹo khởi đầu, mẹo nên biết, hướng dẫn cho người mới.</div>
+            <div className="tile-sub">Mẹo khởi đầu, mẹo nên biết, 24 sai lầm người mới nên tránh.</div>
           </div>
         </a>
         <a className="tile" href={href(FAQ_SECTION.id)}>

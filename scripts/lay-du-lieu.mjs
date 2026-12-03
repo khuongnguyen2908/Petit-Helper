@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { missing as untranslated } from './chu-can-dich.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -146,6 +147,21 @@ async function fetchWikitext(titles) {
 
 /** Đọc tham số của {{Tên khung ...}} trong wikitext (bỏ qua | nằm trong [[ ]] hay {{ }} con). */
 export function parseTemplate(text, name) {
+  const parts = templateParts(text, name);
+  if (!parts) return null;
+  const params = {};
+  for (const p of parts) {
+    const eq = p.indexOf('=');
+    if (eq < 0) continue;
+    const k = p.slice(0, eq).trim().toLowerCase();
+    const v = p.slice(eq + 1).replace(/<!--[\s\S]*?-->/g, '').trim();
+    if (k && v) params[k] = v;
+  }
+  return params;
+}
+
+/** Các phần (tách bằng | ngoài cùng) của {{Tên khung ...}} đầu tiên, giữ nguyên chữ. null nếu không có khung. */
+export function templateParts(text, name) {
   const m = new RegExp('\\{\\{\\s*' + name.replace(/ /g, '[ _]') + '\\s*(?=[|}])', 'i').exec(text);
   if (!m) return null;
   const parts = [];
@@ -160,15 +176,76 @@ export function parseTemplate(text, name) {
     if (text[i] === '|' && depth === 0) { parts.push(cur); cur = ''; continue; }
     cur += text[i];
   }
-  const params = {};
-  for (const p of parts) {
-    const eq = p.indexOf('=');
-    if (eq < 0) continue;
-    const k = p.slice(0, eq).trim().toLowerCase();
-    const v = p.slice(eq + 1).replace(/<!--[\s\S]*?-->/g, '').trim();
-    if (k && v) params[k] = v;
+  return parts.slice(1); // phần đầu là chữ giữa tên khung và dấu | đầu tiên (rỗng)
+}
+
+// ---------- Banner (Starsea Call) ----------
+/** "2026-12-04 09:00" + "UTC+8" → "2026-12-04T09:00:00+08:00" (null nếu không đọc được). */
+function bannerTime(t, offset) {
+  const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(t ?? '');
+  if (!m) return null;
+  const o = /([+-])(\d{1,2})(?::?(\d{2}))?/.exec(offset ?? '') ?? ['', '+', '8', '00'];
+  const pad = (n) => String(n ?? 0).padStart(2, '0');
+  return `${m[1]}T${pad(m[2])}:${m[3]}:${pad(m[4])}${o[1]}${pad(o[2])}:${pad(o[3])}`;
+}
+
+/** Một dòng kiểu "Tên ;; x{{=}}100 ;; note{{=}}{{Color|Stellar|2.000%}}" → { name, x, rate, quality }. */
+function dropEntry(part) {
+  const [name, ...rest] = part.split(';;').map((s) => s.trim());
+  if (!name || name.includes('=')) return null;
+  const e = { name: cleanWiki(name) };
+  for (const kv of rest) {
+    const [k, v = ''] = kv.replace(/\{\{=\}\}/g, '=').split(/=(.*)/s);
+    if (k.trim() === 'x') e.x = Number(v) || v.trim();
+    if (k.trim() === 'note') {
+      const rate = /([\d.]+)\s*%/.exec(v);
+      const q = /\{\{\s*Color\s*\|\s*([^|}]+)\|/i.exec(v);
+      if (rate) e.rate = rate[1] + '%';
+      if (q) e.quality = q[1].trim();
+    }
   }
-  return params;
+  return e;
+}
+
+/** Đọc trang banner thành một dòng dữ liệu. `categoryItems(cat)` lấy món của bảng "… by Category Table|<nhóm>". */
+async function bannerFromPage(title, text, categoryItems) {
+  const box = parseTemplate(text, 'Starsea Call Infobox') ?? {};
+  const section = (head) => {
+    const m = new RegExp('=+\\s*' + head + '\\s*=+\\n([\\s\\S]*?)(?=\\n=+[^=\\n]+=+\\s*\\n|$)').exec(text);
+    return m ? m[1] : '';
+  };
+  const rules = section('Starsea Call Rules').split('\n')
+    .map((l) => cleanWiki(l.replace(/^[*#:]+\s*/, '')))
+    .filter((l) => l && !/^TBA$/i.test(l));
+  const quoteParts = templateParts(text, 'quote');
+  const drops = (templateParts(text, 'Drop Tables') ?? []).map(dropEntry).filter(Boolean);
+  const cat = /\{\{\s*\w+ by Category Table\s*\|\s*([^|}]+)/i.exec(text);
+  if (cat) {
+    const have = new Set(drops.map((d) => d.name));
+    for (const n of await categoryItems(cat[1].trim())) if (!have.has(n)) drops.push({ name: n });
+  }
+  const shopParts = templateParts(text, 'Shop') ?? [];
+  const currency = shopParts.map((p) => /^\s*currency\s*=\s*(.+)/i.exec(p)?.[1].trim()).find(Boolean) ?? null;
+  const shop = shopParts.filter((p) => p.includes(';;')).map((p) => {
+    const [name, price, limit] = p.split(';;').map((s) => s.trim());
+    return { name: cleanWiki(name), price: Number(price) || null, limit: Number(limit) || null };
+  });
+  const alongside = ['alongside', 'alongside2', 'alongside3'].map((k) => box[k]).filter(Boolean);
+  return {
+    page_name: title,
+    name: cleanWiki(box.name ?? title).replace(/\s+\d{4}-\d{2}-\d{2}$/, ''),
+    image: box.image ? box.image.replace(/_/g, ' ') : null,
+    type: box.type ?? null, // New Curios (banner giới hạn) | Seasonal Goods (banner thường)
+    start: bannerTime(box.time_start, box.time_start_offset),
+    end: bannerTime(box.time_end, box.time_end_offset),
+    alongside,
+    announcement: box.announcement?.startsWith('http') ? box.announcement : null,
+    quote: quoteParts?.[0] ? cleanWiki(quoteParts[0]) : null,
+    rules,
+    drops,
+    currency,
+    shop,
+  };
 }
 
 /** Biến tham số khung thông tin thành một dòng giống dòng của bảng Bucket. */
@@ -452,6 +529,30 @@ async function main() {
     }
   }
 
+  // 4b. Banner (Starsea Call): mọi trang dùng khung "Starsea Call Infobox"
+  try {
+    const list = await api({ action: 'query', list: 'embeddedin', eititle: 'Template:Starsea Call Infobox', einamespace: 0, eilimit: 500 });
+    const titles = list.query.embeddedin.map((p) => p.title);
+    const texts = await fetchWikitext(titles);
+    const furniture = new Set((data.furniture ?? []).map((r) => r.page_name));
+    const clothing = new Set((data.clothing ?? []).map((r) => r.page_name));
+    const banners = [];
+    for (const t of titles) {
+      if (!texts[t]) continue;
+      const b = await bannerFromPage(t, texts[t], fetchCategoryMembers);
+      // Banner nội thất hay trang phục: theo món rơi ra / tiền đổi đồ
+      const f = b.drops.filter((d) => furniture.has(d.name)).length, c = b.drops.filter((d) => clothing.has(d.name)).length;
+      b.theme = f > c || /block/i.test(b.currency ?? '') ? 'furniture' : c > f || /yarn|cloth/i.test(b.currency ?? '') ? 'outfit' : null;
+      banners.push(b);
+    }
+    banners.sort((a, b) => String(b.start).localeCompare(String(a.start)));
+    counts.banners = banners.length;
+    console.log(`banners: ${banners.length} banner`);
+    if (writeJson(path.join(OUT, 'banners.json'), banners)) changed.push('banners');
+  } catch (e) {
+    warnings.push(`banner: lỗi ${e.message} — giữ bản cũ`);
+  }
+
   // 5. Đếm ngược
   let countdowns = oldMeta.countdowns ?? [];
   if (mainSrc) {
@@ -474,6 +575,12 @@ async function main() {
   console.log(`\nXong sau ${((Date.now() - started) / 1000).toFixed(0)} giây, ${requestCount} yêu cầu tới wiki.`);
   console.log(changed.length ? `Có thay đổi: ${changed.join(', ')}` : 'Không có gì thay đổi.');
   if (warnings.length) console.log('Cảnh báo:\n- ' + warnings.join('\n- '));
+  // Chữ mới từ wiki chưa có trong từ điển dịch (public/dich/) — web tạm hiện tiếng Anh; `npm run chua-dich` để lấy danh sách
+  try {
+    const miss = untranslated();
+    const n = Object.keys(miss.ngan).length, d = Object.keys(miss.dai).length;
+    console.log(n + d ? `Chưa dịch: ${n} chữ ngắn, ${d} câu dài (web tạm hiện tiếng Anh).` : 'Bản dịch: đủ.');
+  } catch (e) { console.log('Không kiểm được bản dịch: ' + e.message); }
   // Lỗi toàn bộ (không lấy được bảng nào) thì báo lỗi để GitHub Actions dừng, không đăng bản hỏng
   if (Object.values(counts).every((c) => c === 0)) process.exit(1);
 }

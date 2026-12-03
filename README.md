@@ -17,9 +17,16 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Nút ✓ / Đã có**: đánh dấu đồ đã sưu tầm; thanh tiến độ ở đầu mỗi mục đếm số đã có. Dữ liệu này chỉ lưu trong trình duyệt của bạn
   (đổi máy / xoá dữ liệu trình duyệt thì mất).
 - **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
+- **Banner**: các đợt quay Starsea Call đang chạy, sắp tới và đã kết thúc; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
+  Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
-- **Mẹo**: mẹo khởi đầu, mẹo nên biết, hướng dẫn cho người mới (viết tiếng Việt), có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ. Tên đồ trong mẹo bấm được.
-- **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm, bấm vào câu hỏi để xem trả lời; ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
+- **Mẹo**: mẹo khởi đầu, mẹo nên biết, 24 sai lầm người mới nên tránh; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
+- **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ), bấm vào câu hỏi để xem trả lời;
+  ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
+- **Thông tin**: người làm web, giới thiệu web và nguồn dữ liệu.
+- **Gardevoir** ở góc phải dưới: chỉ để trang trí, bấm × để ẩn (web nhớ lựa chọn), hiện lại bằng nút ở chân trang.
+- **Nút VI / EN** cạnh tên web: VI hiện bản dịch tiếng Việt của dữ liệu wiki (nơi sống, màu, kiểu, nguồn có, câu mô tả, lời hàng xóm…),
+  EN hiện nguyên văn tiếng Anh. Tên đồ và tên riêng trong game luôn giữ tiếng Anh. Trang Hướng dẫn hiện vẫn là tiếng Anh.
 
 Dữ liệu lấy từ [The Petit Planet Wiki](https://petitplanet.wiki) qua API chính thức của wiki, tự cập nhật mỗi ngày.
 Nội dung wiki theo giấy phép [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): web này **phi thương mại**,
@@ -51,6 +58,7 @@ Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
 | File | Nội dung |
 |---|---|
 | `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch; món có trang riêng mà bảng chưa có thì lấy từ khung thông tin trên trang |
+| `banners.json` | Các banner (Starsea Call): giờ bắt đầu / kết thúc, món và tỉ lệ, luật, cửa hàng đổi |
 | `search.json` | Chỉ mục tìm kiếm gọn: tên, bảng, ảnh, độ hiếm |
 | `pages/*.json`, `pages/index.json` | Nội dung các trang hướng dẫn (kèm trang mà Trang chủ wiki đang trỏ tới), trang hàng xóm, trang nhóm sinh vật (HTML của wiki, web lọc lại khi hiển thị) |
 | `meta.json` | Ngày cập nhật, số lượng, đếm ngược sự kiện, nguồn và giấy phép |
@@ -66,6 +74,7 @@ Hai mục này viết tay, script lấy dữ liệu không đụng tới:
 |---|---|
 | `src/noi-dung/meo.ts` | Các nhóm mẹo, mỗi mẹo có tiêu đề + nội dung |
 | `src/noi-dung/hoi-dap.ts` | Các nhóm câu hỏi: câu hỏi, câu trả lời, link nguồn (không bắt buộc) |
+| `src/noi-dung/banner.ts` | Thông tin chung về quay banner: giá mỗi lượt, tỉ lệ theo độ hiếm, đổi đồ trùng (theo trang Starsea Call của wiki) |
 
 Trong nội dung: xuống dòng là đoạn mới, `**chữ**` là chữ đậm, `[[Tên món]]` là liên kết tới món đó trên web,
 `[[Tên món|chữ hiện]]` hiện chữ khác, `[[#/sinh-vat|mục Sinh vật]]` liên kết tới một mục.
@@ -92,5 +101,6 @@ Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Bui
 | `src/sections.ts` | Cấu hình từng mục: bộ lọc, cách sắp xếp, các ô thông tin chi tiết |
 | `src/pages/` | Màn hình: trang chủ, danh sách + chi tiết, hàng xóm, hướng dẫn, mẹo, hỏi đáp, tìm kiếm |
 | `src/noi-dung/` | Nội dung viết tay của mục Mẹo và Hỏi đáp |
+| `public/dich/` | Từ điển dịch dữ liệu wiki sang tiếng Việt (`vi-ngan.json` chữ ngắn, `vi-dai.json` câu dài); quy tắc dịch ở `scripts/huong-dan-dich.md`, tìm chữ chưa dịch bằng `npm run chua-dich` |
 | `src/components/WikiHtml.tsx` | Lọc HTML của wiki (chỉ giữ thẻ an toàn, đổi liên kết sang trang trong web) |
 | `src/lib/` | Tải dữ liệu, định tuyến bằng `#`, lưu "Đã có" |

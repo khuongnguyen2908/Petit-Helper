@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from '../sections';
+import { SECTIONS, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, INFO_SECTION } from '../sections';
 import { useJson, type Meta } from '../lib/data';
 import { go } from '../lib/router';
 import { Img } from './ui';
@@ -10,6 +10,7 @@ const NAV = [
   GUIDE_SECTION,
   TIPS_SECTION,
   FAQ_SECTION,
+  INFO_SECTION,
 ];
 
 export function Layout({ current, children }: { current: string; children: ReactNode }) {
@@ -49,6 +50,7 @@ export function Layout({ current, children }: { current: string; children: React
             Dữ liệu từ <a href="https://petitplanet.wiki" target="_blank" rel="noopener noreferrer">The Petit Planet Wiki</a> (petitplanet.wiki),
             giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>.
             Petit Helper là web phi thương mại do người hâm mộ làm, không liên quan tới HoYoverse.
+            {' '}<a href={`#/${INFO_SECTION.id}`}>Thông tin về web</a>
           </p>
           {meta && <p className="muted">Dữ liệu cập nhật lần cuối: {new Date(meta.dataUpdatedAt).toLocaleString('vi-VN')}</p>}
         </div>

@@ -5,7 +5,7 @@ import { useResolver } from '../lib/links';
 import { FAQ_SECTION } from '../sections';
 import { FAQ_GROUPS, type FaqItem } from '../noi-dung/hoi-dap';
 import { Img } from '../components/ui';
-import { RichText, plainText } from '../components/RichText';
+import { RichText, RichTable, RichImage, plainText } from '../components/RichText';
 
 /** Chữ lọc nằm trên đường dẫn (#/hoi-dap?q=…) để Back / gửi link vẫn giữ. */
 export function Faq({ query }: { query: URLSearchParams }) {
@@ -23,7 +23,11 @@ export function Faq({ query }: { query: URLSearchParams }) {
   const groups = useMemo(() => {
     const needle = fold(q.trim());
     if (!needle) return FAQ_GROUPS;
-    const hit = (it: FaqItem) => fold(`${it.q} ${plainText(it.a)}`).includes(needle);
+    const hit = (it: FaqItem) => fold([
+      it.q, plainText(it.a),
+      ...(it.table ? [...it.table.head, ...it.table.rows.flat()].map(plainText) : []),
+      it.after ? plainText(it.after) : '',
+    ].join(' ')).includes(needle);
     return FAQ_GROUPS.map((g) => ({ ...g, items: g.items.filter(hit) })).filter((g) => g.items.length);
   }, [q]);
   const shown = groups.reduce((n, g) => n + g.items.length, 0);
@@ -60,6 +64,9 @@ export function Faq({ query }: { query: URLSearchParams }) {
                     <summary>{it.q}</summary>
                     <div className="faq-answer">
                       <RichText text={it.a} resolver={resolver} />
+                      {it.table && <RichTable table={it.table} resolver={resolver} />}
+                      {it.after && <div className="tip-after"><RichText text={it.after} resolver={resolver} /></div>}
+                      {it.anh && <RichImage anh={it.anh} />}
                       {it.nguon && (
                         <p className="faq-source">
                           Nguồn: <a href={it.nguon} target="_blank" rel="noopener noreferrer">{it.tenNguon ?? hostOf(it.nguon)}</a>

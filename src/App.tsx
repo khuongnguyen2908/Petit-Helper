@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useRoute, href } from './lib/router';
-import { sectionById, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION } from './sections';
+import { sectionById, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, INFO_SECTION } from './sections';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Collection } from './pages/Collection';
@@ -9,6 +9,7 @@ import { Guides, WikiPageView } from './pages/Guides';
 import { Search } from './pages/Search';
 import { Tips } from './pages/Tips';
 import { Faq } from './pages/Faq';
+import { About } from './pages/About';
 
 export function App() {
   const { parts, query } = useRoute();
@@ -25,13 +26,14 @@ export function App() {
   else if (head === NEIGHBOR_SECTION.id) page = sub ? <NeighborDetail name={rest} /> : <Neighbors />;
   else if (head === GUIDE_SECTION.id) page = sub ? <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} /> : <Guides />;
   else if (head === 'trang' && sub) page = <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} />;
-  else if (head === TIPS_SECTION.id) page = <Tips />;
+  else if (head === TIPS_SECTION.id) page = <Tips query={query} />;
   else if (head === FAQ_SECTION.id) page = <Faq query={query} />;
+  else if (head === INFO_SECTION.id) page = <About />;
   else if (head === 'tim') page = <Search q={query.get('q') ?? ''} />;
   else page = <Home />;
 
   useEffect(() => {
-    const titles: Record<string, string> = { [NEIGHBOR_SECTION.id]: 'Hàng xóm', [GUIDE_SECTION.id]: 'Hướng dẫn', [TIPS_SECTION.id]: 'Mẹo chơi', [FAQ_SECTION.id]: 'Câu hỏi thường gặp', tim: 'Tìm kiếm' };
+    const titles: Record<string, string> = { [NEIGHBOR_SECTION.id]: 'Hàng xóm', [GUIDE_SECTION.id]: 'Hướng dẫn', [TIPS_SECTION.id]: 'Mẹo chơi', [FAQ_SECTION.id]: 'Câu hỏi thường gặp', [INFO_SECTION.id]: 'Thông tin', tim: 'Tìm kiếm' };
     const t = sub ? rest : section?.label ?? titles[head];
     document.title = t ? `${t} — Petit Helper` : 'Petit Helper — Tra cứu Petit Planet';
   }, [head, sub, rest, section]);

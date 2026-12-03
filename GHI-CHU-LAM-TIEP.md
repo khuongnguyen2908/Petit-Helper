@@ -18,10 +18,18 @@
   × đóng như Back; bảng hướng dẫn không chặt chữ; đếm ngược ẩn sau 7 ngày.
 - Sửa ảnh không hiện (03/12/2026): máy chủ ảnh wiki chỉ có sẵn vài cỡ thu nhỏ → web thử lần lượt nhiều cỡ rồi ảnh gốc
   (`imageCandidates`); script đổi tên ảnh đã chuyển hướng, bỏ ảnh wiki chưa có. Thử 150 ảnh mẫu bằng fetch UA Chrome: 150/150 tải được.
-- Mục Mẹo (`#/meo`) + Hỏi đáp (`#/hoi-dap`) (03/12/2026, ở nhánh `claude/elegant-gates-yfcblq`, có pull request chờ gộp vào `main`): nội dung viết tay ở `src/noi-dung/meo.ts`, `hoi-dap.ts`
-  (cú pháp `[[Tên]]`, `**đậm**`, xuống dòng = đoạn mới — `src/components/RichText.tsx`). 16 mẹo AI soạn từ wiki, người dùng đã duyệt; thêm mẹo thứ 17 "Tiền và vé quay so với game HoYoverse khác" (bảng, từ ảnh EnjoyGM người dùng gửi —
-  không đưa ảnh lên web; dùng tên wiki **Starberry** thay "Starryberry" trong ảnh; Planet Nurturing Pass, Travel Pass chưa đối chiếu wiki — kiểm khi mạng tới wiki mở).
-  Hỏi đáp đang trống — chờ người dùng gửi câu hỏi (tổng hợp từ YouTube/Google; viết lại bằng lời mình, ghi `nguon` nếu có link).
+- Mục Mẹo (`#/meo`) + Hỏi đáp (`#/hoi-dap`) (03/12/2026, đã gộp vào `main` và lên web): nội dung viết tay ở `src/noi-dung/meo.ts`, `hoi-dap.ts`
+  (cú pháp `[[Tên]]`, `**đậm**`, xuống dòng = đoạn mới — `src/components/RichText.tsx`). 16 mẹo AI soạn từ wiki, người dùng đã duyệt; bảng "Tiền và vé quay so với game HoYoverse khác" (từ ảnh EnjoyGM người dùng gửi —
+  người dùng chọn đăng cả ảnh, biết là có logo EnjoyGM, ở `public/anh/tien-te-hoyoverse.webp`; dùng tên wiki **Starberry** thay "Starryberry" trong ảnh; Planet Nurturing Pass, Travel Pass chưa đối chiếu wiki — kiểm khi mạng tới wiki mở).
+  Nhóm "24 sai lầm người mới nên tránh" (03/12/2026, chưa commit lúc ghi): tóm từ video YouTube HydraTV (đọc phụ đề trong trang, không tải video);
+  nhóm có `nguon` / `tenNguon` → dòng "Nguồn:" có link. Mục ghi "theo video" chưa đối chiếu wiki; chưa rõ tên tiếng Anh: góc phố, không gian sống,
+  đơn giao đồ ăn, cây trồng dị thường / tươi tốt, máy đổi quần áo ở shop Glenn — sửa lại khi biết tên trong game.
+  Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
+  Hỏi đáp (03/12/2026, chưa commit lúc ghi): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
+  câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.
+- Trang Thông tin `#/thong-tin` (03/12/2026, chưa commit lúc ghi): người làm web Khương Nguyễn (Flynt), avatar `public/anh/avatar-flynt.webp`
+  (cắt từ ảnh người dùng gửi, ảnh đủ `flynt.webp`), Facebook, giới thiệu web phi thương mại + nguồn dữ liệu. Chữ viết ngay trong `src/pages/About.tsx`.
+  Chân trang có link "Thông tin về web" (dòng ghi nguồn giữ nguyên).
   Đề xuất: có đợt câu hỏi đầu rồi mới đưa lên web.
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món); nút liên kết từ bộ sinh vật sang trang nhóm (`#/trang/<tên>`).

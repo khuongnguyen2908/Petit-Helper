@@ -287,11 +287,19 @@ svg { flex: none; }
 
 /* ---------- Mẹo + Hỏi đáp ---------- */
 .group-blurb { margin: -6px 0 12px; }
-.tip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: tip; }
-.tip { position: relative; min-width: 0; padding: 12px 14px 12px 52px; border-radius: 14px; background: #faf8ff; border: 1px solid var(--line); counter-increment: tip; }
-.tip::before { content: counter(tip); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+.tip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tip { position: relative; min-width: 0; border-radius: 14px; background: #faf8ff; border: 1px solid var(--line); }
+.tip:has(details[open]) { border-color: var(--primary-2); background: var(--card); }
+.tip summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 14px 10px 52px; }
+.tip summary::-webkit-details-marker { display: none; }
+.tip summary::after { content: ''; flex: none; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-3px); transition: transform .15s; }
+.tip details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.tip-body { padding: 0 14px 12px 52px; }
+@media (max-width: 480px) { .tip-body { padding-left: 14px; } }
+.tip::before { content: attr(data-n); pointer-events: none; position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
   background: var(--primary); color: #fff; font-weight: 800; font-size: .85rem; }
-.tip h3 { margin: 2px 0 4px; font-size: 1.02rem; }
+.tip h3 { margin: 0; font-size: 1.02rem; }
 .tip p, .faq-answer p { margin: 4px 0 0; line-height: 1.55; }
 .tip-table { overflow-x: auto; margin-top: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
 .tip-table table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .9rem; }
@@ -302,7 +310,7 @@ svg { flex: none; }
 .tip-table tbody th { font-weight: 700; color: var(--muted); white-space: nowrap; }
 .tip-after { font-size: .88rem; color: var(--muted); margin-top: 6px; }
 .faq-list { display: grid; gap: 8px; }
-.faq { border-radius: 14px; background: #faf8ff; border: 1px solid var(--line); }
+.faq { min-width: 0; border-radius: 14px; background: #faf8ff; border: 1px solid var(--line); }
 .faq[open] { border-color: var(--primary-2); background: var(--card); }
 .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-weight: 700; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -310,7 +318,10 @@ svg { flex: none; }
   transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
 .faq[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
 .faq-answer { padding: 0 14px 14px; }
-.faq-source { font-size: .85rem; color: var(--muted); }
+.faq-source, .tip-source { font-size: .85rem; color: var(--muted); }
+.rich-figure { margin: 12px 0 0; }
+.rich-figure img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.rich-figure figcaption { margin-top: 6px; font-size: .85rem; color: var(--muted); }
 
 /* ---------- Điện thoại / máy tính bảng ---------- */
 @media (max-width: 900px) {
@@ -357,3 +368,17 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Thông tin ---------- */
+.author-card { display: flex; gap: 22px; align-items: flex-start; }
+.author-avatar { flex: none; }
+.author-avatar img { display: block; width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--card);
+  box-shadow: 0 0 0 3px var(--primary-2), 0 8px 24px rgba(80, 60, 160, .18); }
+.author-text { min-width: 0; }
+.author-text h2 { margin: 0 0 8px; }
+.author-text p { line-height: 1.6; margin: 0 0 10px; }
+.author-role { margin: 0 0 2px !important; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); }
+.author-nick { color: var(--muted); font-weight: 700; }
+.fb-icon { width: 18px; height: 18px; fill: currentColor; }
+.about-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.6; }
+@media (max-width: 600px) { .author-card { flex-direction: column; align-items: center; text-align: center; } .author-text .btn { margin: 0 auto; } }

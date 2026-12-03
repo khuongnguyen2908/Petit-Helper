@@ -39,3 +39,38 @@ function inline(s: string, resolver: Resolver): ReactNode[] {
 export function plainText(s: string): string {
   return s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => `${b ?? a} ${a}`).replace(/\*\*/g, '');
 }
+
+/** Bảng trong Mẹo / Hỏi đáp: hàng đầu `head`, các hàng `rows`; cột đầu là tên hàng; ô viết được [[Tên]] và **đậm**. */
+export interface RichTableData { head: string[]; rows: string[][] }
+
+export function RichTable({ table, resolver }: { table: RichTableData; resolver: Resolver }) {
+  return (
+    <div className="tip-table">
+      <table>
+        <thead><tr>{table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {table.rows.map((r) => (
+            <tr key={r[0]}>
+              {r.map((c, i) => (i === 0
+                ? <th key={i} scope="row">{c}</th>
+                : <td key={i}><RichInline text={c} resolver={resolver} /></td>))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Ảnh tự thêm (file nằm ở public/anh/). Bấm vào mở ảnh cỡ thật ở tab mới. */
+export interface RichImageData { file: string; alt: string; ghiChu?: string }
+
+export function RichImage({ anh }: { anh: RichImageData }) {
+  const src = `./anh/${anh.file}`;
+  return (
+    <figure className="rich-figure">
+      <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={anh.alt} loading="lazy" /></a>
+      {anh.ghiChu && <figcaption>{anh.ghiChu}</figcaption>}
+    </figure>
+  );
+}

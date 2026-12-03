@@ -59,6 +59,8 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Đã sửa thế nào: `.tip { min-width: 0; }` trong `src/styles.css`.
 - Lần sau tránh bằng cách: khung cuộn ngang nằm trong grid / flex thì đặt `min-width: 0` cho phần tử con chứa nó; thử ở màn 390px,
   kiểm `document.documentElement.scrollWidth > innerWidth` phải ra false.
+- Bị lại (03/12/2026): chuyển bảng sang Hỏi đáp, ô `.faq` (con của grid `.faq-list`) chưa có `min-width: 0` → tràn lại. Đưa bảng / ảnh
+  vào khung mới nào thì thêm `min-width: 0` cho khung đó luôn và đo lại scrollWidth.
 
 ### Ảnh không hiện trên web thật: xin cỡ ảnh mà máy chủ không có
 - Ngày: 03/12/2026

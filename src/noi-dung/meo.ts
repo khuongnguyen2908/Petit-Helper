@@ -7,11 +7,14 @@
  * - [[Tên món]] → liên kết tới món đó trên web (tên tiếng Anh như trong game). Web chưa có món đó thì hiện chữ thường.
  * - [[Tên món|chữ hiện ra]] → liên kết nhưng hiện chữ khác.
  * - [[#/sinh-vat|mục Sinh vật]] → liên kết tới một mục của web.
+ * Nhóm lấy từ video / bài viết: thêm `nguon` (link) và `tenNguon` (chữ hiện ra) → hiện dòng "Nguồn: …" dưới tên nhóm.
  * Mẹo có thể kèm bảng: `table` (hàng đầu `head`, các hàng `rows`; ô viết được [[Tên]] và **đậm**) và `after` (chữ dưới bảng).
  */
 
-export interface Tip { title: string; text: string; table?: { head: string[]; rows: string[][] }; after?: string }
-export interface TipGroup { title: string; blurb?: string; tips: Tip[] }
+import type { RichTableData } from '../components/RichText';
+
+export interface Tip { title: string; text: string; table?: RichTableData; after?: string }
+export interface TipGroup { title: string; blurb?: string; nguon?: string; tenNguon?: string; tips: Tip[] }
 
 export const TIP_GROUPS: TipGroup[] = [
   {
@@ -75,40 +78,106 @@ export const TIP_GROUPS: TipGroup[] = [
     ],
   },
   {
-    title: 'Hướng dẫn cho người mới',
-    blurb: 'Bắt đầu chơi và cách dùng Petit Helper.',
+    title: '24 sai lầm người mới nên tránh',
+    blurb: 'Tóm tắt lại từ video của HydraTV, người làm video rút ra khi chơi bản thử nghiệm. Mục có ghi "theo video" là chưa đối chiếu được với wiki.',
+    nguon: 'https://www.youtube.com/watch?v=vfPiYb18o0M',
+    tenNguon: 'HydraTV — Đừng mắc 25 sai lầm này khi chơi Petit Planet (YouTube)',
     tips: [
       {
-        title: 'Máy cấu hình tối thiểu',
-        text: 'Theo wiki: **Android** 9 trở lên, RAM 6 GB, cần khoảng 12 GB trống. **iPhone** XS / iOS 15 trở lên, cần khoảng 10 GB. **PC** Windows, RAM 8 GB, cần khoảng 18 GB.\nChi tiết: [[Petit Planet|Hướng dẫn → Giới thiệu game]].',
+        title: 'Bỏ bê hàng xóm',
+        text: 'Hàng xóm gần như là nhân vật chính của game. Nói chuyện, tặng quà, chơi cùng họ càng sớm thì càng sớm mở tính năng quan trọng và tăng thân thiết.\nNên bắt đầu với [[Yunguo]]: cô ấy lo Crop Garden và tưới cây trồng khắp hành tinh.',
       },
       {
-        title: 'Tìm đồ bằng tên tiếng Anh',
-        text: 'Tên đồ trên web giữ tiếng Anh như trong game. Gõ vào ô tìm kiếm trên cùng, ví dụ "Kabuto" hay "Rug".',
+        title: 'Tiêu sạch Footprint',
+        text: 'Footprint kiếm dễ nhưng cũng tiêu rất nhanh ở Loomix Mart. Mỗi ngày nên giữ lại khoảng **500** để mua [[Star Anchor]] đi Starsea Voyage. Hết rồi thì kiếm lại khá lâu.',
       },
       {
-        title: 'Đánh dấu món đã có',
-        text: 'Mỗi món có nút **Chưa có / Đã có**. Bấm để đánh dấu, rồi chọn **Chưa có** ở đầu danh sách để chỉ xem món còn thiếu.\nĐánh dấu chỉ lưu trên máy và trình duyệt đang dùng.',
+        title: 'Không xem tới cuối Loomix Mart',
+        text: 'Cuối danh sách Loomix Mart có bán công thức chế đồ, ví dụ các loại cầu để trang trí. Cửa hàng làm mới mỗi ngày, lỡ món mình muốn thì có khi chờ rất lâu mới gặp lại.',
       },
       {
-        title: 'Xem sinh nhật và món hàng xóm thích',
-        text: 'Trang chủ hiện các sinh nhật hàng xóm sắp tới. Trang của từng người trong [[#/hang-xom|mục Hàng xóm]] ghi món họ **Rất thích**, **Thích** và **Không thích**.',
+        title: 'Không ghé hành tinh bạn bè',
+        text: 'Cửa hàng ở hành tinh bạn bè bán cả đồ riêng của thiên hà khác (Hexia, Taffeh) mà hành tinh mình không có. Lượt mua có giới hạn, nên kết bạn sớm và ghé mỗi ngày.',
       },
       {
-        title: 'Tiền và vé quay so với game HoYoverse khác',
-        text: 'Ai đã chơi Genshin Impact, Honkai: Star Rail hay Zenless Zone Zero có thể so nhanh theo bảng dưới. Ví dụ [[Lucasprout]] giống Primogem, [[Curio Sea Whistle]] giống Intertwined Fate.',
-        table: {
-          head: ['Loại', 'Petit Planet', 'Genshin Impact', 'Honkai: Star Rail', 'Zenless Zone Zero'],
-          rows: [
-            ['Tiền quay gacha', '[[Lucasprout]]', 'Primogem', 'Stellar Jade', 'Polychrome'],
-            ['Vé quay thường', '[[Sea Whistle]]', 'Acquaint Fate', 'Star Rail Pass', 'Master Tape'],
-            ['Vé quay giới hạn', '[[Curio Sea Whistle]]', 'Intertwined Fate', 'Star Rail Special Pass', 'Encrypted Master Tape'],
-            ['Tiền nạp', '[[Starberry]]', 'Genesis Crystals', 'Oneiric Shard', 'Monochrome Film'],
-            ['Thẻ tháng', 'Planet Nurturing Pass', 'Blessing of the Welkin Moon', 'Express Supply Pass', 'Inter-Knot Membership'],
-            ['Battle pass', 'Travel Pass', 'Gnostic Hymn', 'Nameless Honor', 'New Eridu City Fund'],
-          ],
-        },
-        after: '[[Lucasprout]] còn dùng để nâng cây [[Luca Arbor]].\nTheo bảng tổng hợp của EnjoyGM. Thẻ tháng và Battle pass lấy theo ảnh, chưa đối chiếu với wiki.',
+        title: 'Trang trí quá sớm',
+        text: 'Mấy ngày đầu chưa mở đủ công cụ trang trí, đồ cũng còn ít, sửa đi sửa lại rất mất công. Lúc đầu nên lo thu thập vật liệu và làm quen tính năng. Mở đủ công cụ rồi trang trí cũng chưa muộn.',
+      },
+      {
+        title: 'Đặt căn nhà đầu tiên bị chắn cửa',
+        text: 'Khi được giao gói xây nhà đầu tiên, nên đặt nhà **lùi hẳn về phía sau** hoặc chỗ thật thoáng. Người làm video đặt nhà ở góc sân, hôm sau Mobai đặt một thùng lớn ngay trước cửa, trên sân chung, không dời được.\n(Theo video, chưa đối chiếu wiki.)',
+      },
+      {
+        title: 'Bấm F liên tục để nhặt đồ',
+        text: 'Trên máy tính, **giữ** phím F sẽ gom nhanh đồ dưới chân, nhanh hơn bấm từng lần. Bản chính thức giữ F còn hái được hoa.\n(Theo video.)',
+      },
+      {
+        title: 'Để cây, hoa trong túi mà không trồng',
+        text: 'Cây và hoa cần thời gian để lớn. Để trong túi là phí thời gian đó. Có gì trồng nấy, kể cả khi chưa cần, để lúc nhiệm vụ đòi thì đã có sẵn, không phải chờ thêm mấy ngày.',
+      },
+      {
+        title: 'Trồng cây sát nhau',
+        text: 'Trồng cây dính sát nhau cho đỡ tốn chỗ thì cây không lớn được. Mỗi cây nên cách nhau **1–2 ô**.',
+      },
+      {
+        title: 'Thiếu tiền là bán sạch túi đồ',
+        text: 'Tài nguyên kiếm lại nhanh, nhưng đúng món mình cần thì không. Ví dụ vừa bán hết thì hàng xóm đòi một con côn trùng, đi tìm cả tiếng không thấy. Mỗi thứ nên giữ lại vài cái.\nCần tiền thì đem quả và hoa nấu thành món ăn rồi bán.',
+      },
+      {
+        title: 'Bỏ qua nhiệm vụ',
+        text: 'Nhiều nhiệm vụ cần thời gian thật mới xong. Làm hết trong ngày thì hôm sau mở truyện và tính năng mới sớm hơn. Chơi thong thả cũng được, nhưng bỏ nhiệm vụ thì mở tính năng chậm.',
+      },
+      {
+        title: 'Quên đơn giao đồ ăn mỗi ngày',
+        text: 'Đơn giao hàng (video gọi là "đơn hàng sao"): nhận đơn, nấu món, đem giao trên hành tinh mình hoặc hành tinh người khác. Rất đơn giản mà được nhiều xu. Bỏ quên thì dễ thiếu xu rồi phải bán đồ.\n(Theo video, chưa rõ tên tiếng Anh.)',
+      },
+      {
+        title: 'Thu hoạch hết cây trồng lạ và cây tươi tốt',
+        text: 'Cây trồng có nhiều dạng. Dạng lạ (dị thường) và dạng tươi tốt nên giữ lại một ít, vì chúng dùng để làm cây khổng lồ Dreamcrown (ví dụ [[Dreamcrown Carrot]]). Theo video, cấp trồng trọt 12 mới làm được Dreamcrown. Trước đó cứ thu hoạch, nhưng nhớ chừa lại.\n(Theo video, chưa đối chiếu wiki.)',
+      },
+      {
+        title: 'Bán quần áo trùng',
+        text: 'Quần áo mở ra bị trùng thì đừng bán vội. Ở cửa hàng của [[Glenn]] có máy đổi quần áo thừa thành xu riêng, dùng mua trang phục cho hàng xóm.\n(Theo video, chưa rõ tên tiếng Anh của máy.)',
+      },
+      {
+        title: 'Không ghé Bazaar vì ngại chơi chung',
+        text: 'Bazaar là khu gặp người chơi khác. Không thích chơi chung vẫn nên ghé làm nhiệm vụ để lấy [[Bazaar Jelly]], rồi đổi biểu cảm và đồ trang trí ở Prize Kiosk.',
+      },
+      {
+        title: 'Bỏ quên lai tạo hoa',
+        text: 'Hoa màu mới giúp hoàn thành bộ sưu tập, có thưởng [[Lucasprout]]. Cách làm: trồng hoa **cùng loài khác màu** cạnh nhau, **cách 1 ô** để hoa mới có chỗ mọc, và tưới mỗi ngày. Mình, hàng xóm hay bạn bè tưới đều được.',
+      },
+      {
+        title: 'Lười chặt cây',
+        text: 'Rảnh thì đi một vòng chặt cây. Ngoài gỗ còn ra [[Tree Sap]] (bán được giá, cần cho chế đồ và nhiệm vụ) và cả công thức chế đồ.',
+      },
+      {
+        title: 'Dùng Lucasprout ở banner thường',
+        text: '[[Lucasprout]] nên để dành cho banner giới hạn (trang phục, nội thất giới hạn). Theo video, mỗi lượt quay tốn 80 Lucasprout. Các banner khác nên quay bằng [[Sea Whistle]] cho đỡ phí.',
+      },
+      {
+        title: 'Để nguyên liệu nằm yên trong túi',
+        text: 'Đem nguyên liệu đi nấu để mở công thức mới. Nấu nhiều thì lên cấp nấu ăn, làm được món hồi nhiều thể lực hơn, món thừa đem bán lấy xu. Công thức xem ở [[#/mon-an|mục Món ăn]].',
+      },
+      {
+        title: 'Bỏ qua "góc phố"',
+        text: 'Góc phố là mạng xã hội nhỏ trong game. Người chơi chia sẻ ý tưởng và bản vẽ: bản vẽ trang trí, bản vẽ xếp hoa để lai tạo, bản vẽ trồng cây cho nhanh. Lấy bản vẽ của người khác về dùng rất tiện.\n(Theo video, chưa rõ tên tiếng Anh.)',
+      },
+      {
+        title: 'Bỏ qua "không gian sống"',
+        text: 'Trong menu có mục không gian sống với các mẫu trang trí game gợi ý. Làm sớm thì lên cấp, mở thêm sinh vật và có thêm Footprint. Ví dụ chỉ cần 4 bụi cây cạnh hồ nước là có thêm một loài cá mới.\n(Theo video, chưa rõ tên tiếng Anh.)',
+      },
+      {
+        title: 'Quên bộ sưu tập và quên tưới Luca Arbor',
+        text: 'Bộ sưu tập là việc lâu dài nhất của game, hoàn thành được nhiều [[Lucasprout]]. Song song đó, luôn giữ đủ [[Luca]] để tưới [[Luca Arbor]]. Cây lên cấp càng sớm thì mở tính năng quan trọng càng sớm.',
+      },
+      {
+        title: 'Vội rời đảo khi đi Starsea Voyage',
+        text: 'Đi thong thả, mở hết rương trên đảo rồi hãy đi. Người làm video bỏ lỡ một rương xịn và không lấy lại được.\nTheo wiki, đảo thường vẫn quay lại được sau. Riêng đảo có hàng xóm thì rời là biến mất.',
+      },
+      {
+        title: 'Câu cá theo đúng cách game dạy',
+        text: 'Cá khó sẽ phải kéo co. Game dạy gặp dây đỏ thì buông tay, làm vậy đúng nhưng rất lâu. Gặp dây đỏ mà **bấm liên tục** thay vì buông thì kéo lên nhanh hơn nhiều.\n(Theo video.)',
       },
     ],
   },

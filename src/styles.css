@@ -562,3 +562,25 @@ svg { flex: none; }
 .home-code-list .code-text { font-size: 1.1rem; background: var(--card); }
 .home-code-list .code-rewards img, .home-code-list .code-rewards .img-fallback { width: 32px; height: 32px; }
 .home-code-list .code-rewards li > a, .home-code-list .code-rewards li > span { background: var(--card); }
+
+/* Món wiki chưa có ảnh: Gardevoir "…" thay cho chữ cái (Img missing="gardevoir") */
+.card-img img.img-missing, .sheet-img img.img-missing { width: 72%; height: 72%; opacity: .85; }
+img.img-missing.list-img { opacity: .85; }
+
+/* Code game: code ghi tay, chế độ quản lý */
+.code-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pill.code-unverified { background: #fff1cc; color: #8a5a00; }
+.code-warn { color: #a5400f; font-weight: 700; }
+.code-card.is-hidden { opacity: .55; border: 1px dashed var(--line); box-shadow: none; }
+.code-admin { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px dashed var(--line); }
+.code-admin .btn { padding: 6px 12px; }
+.btn.danger { color: #c23b3b; }
+.btn.danger:hover { border-color: #c23b3b; }
+.code-add { margin: 0 0 22px; }
+.code-add h2 { margin-top: 0; }
+.code-form { display: grid; gap: 12px; }
+.code-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; }
+.home-code-list .pill.code-unverified { align-self: center; }
+.code-top { flex-wrap: wrap; }
+.code-values { flex: 1 1 auto; }
+.code-tags { flex: 0 1 auto; margin-left: auto; }

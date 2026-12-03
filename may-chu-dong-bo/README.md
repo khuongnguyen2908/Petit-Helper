@@ -9,8 +9,10 @@ Web gọi tới: https://petit-helper-dong-bo.khuongnguyen2908.workers.dev (ghi 
 - Bảng `ma` (`schema.sql`): mã, danh sách món (JSON), giờ sửa, giờ tạo.
 - **Góp ý** (trang `#/gop-y`): `GET / POST /v1/gop-y`, quản lý `PATCH /v1/gop-y/:id` — mô tả ở đầu `src/gop-y.js`.
   Bảng `gop_y`: tên, loại, nội dung, món liên quan, giờ gửi, đã ẩn, trả lời. Không lưu IP thật (chỉ mã băm để đếm 5 lần / giờ).
+- **Code game ghi tay** (trang `#/code`): `GET /v1/code` (ai cũng đọc), thêm / sửa / xoá / ẩn code wiki cần mật khẩu quản lý — mô tả ở đầu `src/code-tay.js`.
+  Bảng `code_tay` (code, quà, máy chủ, hạn, nguồn, ghi chú, chưa xác thực, đã báo hết hạn) và `code_an` (code wiki bị ẩn).
 
-## Mật khẩu quản lý góp ý
+## Mật khẩu quản lý (Góp ý, Code game)
 
 Đặt (hoặc đổi) mật khẩu — lệnh hỏi mật khẩu, bạn tự gõ, không cần đăng lại máy chủ:
 

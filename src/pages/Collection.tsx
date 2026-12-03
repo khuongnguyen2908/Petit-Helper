@@ -219,7 +219,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
               {rows.slice(0, limit).map((r) => (
                 <li key={r.page_name} className="card-wrap">
                   <a className={`card tone-${qualityTone(r.quality)}`} href={withQuery(href(section.id, r.page_name), query)}>
-                    <div className="card-img"><Img file={r.image} size={128} alt={r.page_name} /></div>
+                    <div className="card-img"><Img file={r.image} size={128} alt={r.page_name} missing="gardevoir" /></div>
                     <div className="card-body">
                       <div className="card-title">{r.page_name}</div>
                       <div className="card-sub">{section.subtitle(r, t)}</div>

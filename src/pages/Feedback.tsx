@@ -224,7 +224,8 @@ function FeedbackCard({ it, admin, onChange }: { it: FeedbackItem; admin: string
   );
 }
 
-function AdminBox({ admin, onChange }: { admin: string | null; onChange: (k: string | null) => void }) {
+/** Nút "Quản lý" + ô mật khẩu (dùng chung cho Góp ý và Code game). what: quản lý làm được gì ở trang này. */
+export function AdminBox({ admin, onChange, what = 'ẩn / trả lời góp ý' }: { admin: string | null; onChange: (k: string | null) => void; what?: string }) {
   const [open, setOpen] = useState(false);
   const [key, setKey] = useState('');
   const [busy, setBusy] = useState(false);
@@ -233,7 +234,7 @@ function AdminBox({ admin, onChange }: { admin: string | null; onChange: (k: str
   if (admin) {
     return (
       <p className="fb-admin-bar muted small">
-        Đang ở chế độ quản lý (có thể ẩn / trả lời góp ý).{' '}
+        Đang ở chế độ quản lý (có thể {what}).{' '}
         <button type="button" className="link-btn" onClick={() => { setAdminKey(null); onChange(null); }}>Thoát quản lý</button>
       </p>
     );

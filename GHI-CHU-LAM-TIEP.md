@@ -75,6 +75,8 @@
 - Ô đang tải / lỗi / trống (03/12/2026): `StateBox` trong `src/components/ui.tsx` (Loading, ErrorBox dùng nó) — ảnh Gardevoir bong bóng "…"
   người dùng gửi, 96px. `public/anh/gardevoir-cho.webp` (192px), `gardevoir-cho-trong.webp` (đã xoá 3 chấm; lúc đang tải 3 chấm vẽ bằng CSS
   `.state-pic i`, nhún lệch nhịp). Ô mới thì dùng `<StateBox kind=…>`, không viết `<div className="state">`.
+  Món thiếu ảnh (wiki không có / tải lỗi hết cỡ): `<Img missing="gardevoir">` hiện `gardevoir-cho.webp` (đứng yên, title "Wiki chưa có ảnh") —
+  chỉ dùng ở ô món (Collection), bảng chi tiết (Detail), danh sách Tìm kiếm (người dùng chọn); chỗ khác vẫn ô chữ cái.
   Gửi góp ý xong: GIF "even faster" (Tenor, tải về với sự đồng ý, WebP động 200×198, 34KB) `public/anh/gardevoir-even-faster.webp`,
   hiện dưới nút Gửi tới khi gõ góp ý mới.
 - Ảnh thiếu (03/12/2026): 77 món không ảnh. 28 là món wiki đã đổi tên (bảng Bucket còn dòng tên cũ, trang cũ chuyển hướng)
@@ -106,6 +108,10 @@
   có đổi mới commit + build + deploy; workflow hằng ngày cũng chạy script này. Hạn chỉ có ngày → hết hạn 23:59:59 UTC ngày đó;
   web tự xếp "Còn dùng được" / "Đã hết hạn" theo giờ máy người xem. Trang chủ có ô `HomeCodes` (ẩn khi không còn code). Trình duyệt người xem
   không gọi thẳng wiki được (Cloudflare chặn yêu cầu có Origin) → phải đi qua GitHub. Nút Chép dùng `navigator.clipboard`, có cách dự phòng.
+  Code ghi tay (03/12/2026, đã đưa máy chủ lên): bảng `code_tay` + `code_an` (code wiki bị ẩn) trên D1, API `/v1/code` (`may-chu-dong-bo/src/code-tay.js`),
+  web `src/lib/code-tay.ts` + `Codes.tsx` gộp với code wiki. Quản lý = mật khẩu Góp ý (`AdminBox` dùng chung, khoá lưu chung trong trình duyệt):
+  thêm / sửa / báo hết hạn / xoá code ghi tay, ẩn / hiện code wiki. Hạn ghi tay = 23:59 giờ VN. Trùng code wiki đang hiện → người xem chỉ thấy bản wiki.
+  Đã thêm 4 code từ ảnh @PetitPlanet_G8 (PetitPlanetopen, PetitPlanetNew, PetitPlanetChristmas, PetitPlanet0412): chưa xác thực, quà / hạn / máy chủ chưa rõ.
 - API wiki: `https://petitplanet.wiki/api.php`. Truy vấn Bucket: `action=bucket&query=bucket('<tên>').select(...).limit(..).run()`.
   Dùng `formatversion=2` (trường BOOLEAN ra true/false). Bộ chặn của wiki từng chặn URL có ký tự `|` chưa mã hoá — luôn mã hoá tham số.
 - `gh` (GitHub CLI) chưa cài trên máy này (máy Windows của người dùng).

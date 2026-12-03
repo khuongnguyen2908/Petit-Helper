@@ -57,7 +57,8 @@ const ERRORS: Record<string, string> = {
 };
 export class FeedbackError extends Error {}
 
-async function call<T>(method: string, path: string, body?: unknown, admin?: string | null): Promise<T> {
+/** Gọi máy chủ (Góp ý, Code game ghi tay). errors: chữ báo lỗi riêng, đè lên ERRORS. */
+export async function call<T>(method: string, path: string, body?: unknown, admin?: string | null, errors?: Record<string, string>): Promise<T> {
   let r: Response;
   try {
     r = await fetch(SYNC_URL + path, {
@@ -69,7 +70,7 @@ async function call<T>(method: string, path: string, body?: unknown, admin?: str
     throw new FeedbackError('Không kết nối được máy chủ — kiểm tra mạng rồi thử lại.');
   }
   const j = await r.json().catch(() => null);
-  if (!r.ok) throw new FeedbackError(ERRORS[j?.error] ?? `Máy chủ báo lỗi (${r.status}). Thử lại sau.`);
+  if (!r.ok) throw new FeedbackError(errors?.[j?.error] ?? ERRORS[j?.error] ?? `Máy chủ báo lỗi (${r.status}). Thử lại sau.`);
   return j as T;
 }
 

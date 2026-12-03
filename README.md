@@ -24,6 +24,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Banner**: các đợt quay Starsea Call đang chạy, sắp tới, đã kết thúc và của bản thử nghiệm; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
   Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
 - **Code game**: code đổi quà còn dùng được (nút **Chép** để chép nhanh, quà, máy chủ, hạn còn bao nhiêu ngày) và code đã hết hạn.
+  Code có nhãn **Chưa xác thực** là code người làm web ghi tay (chưa có trên wiki). Người làm web bấm **Quản lý** cuối trang (mật khẩu như Góp ý)
+  để thêm / sửa / xoá / báo hết hạn code ghi tay, hoặc ẩn code wiki ghi sai.
   Web kiểm tra trang Redemption Code của wiki mỗi giờ; tới hạn là code tự chuyển xuống nhóm "Đã hết hạn". Trang chủ cũng có ô code đang dùng được.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
 - **Mẹo**: mẹo khởi đầu, mẹo ngày ra mắt, mẹo nên biết, 24 sai lầm người mới nên tránh; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
@@ -32,6 +34,7 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Thông tin**: người làm web, giới thiệu web và nguồn dữ liệu.
 - **Gardevoir** ở góc phải dưới: chỉ để trang trí, bấm × để ẩn (web nhớ lựa chọn), hiện lại bằng nút ở chân trang.
   Lúc đang tải, lỗi hoặc không có gì để hiện, ô thông báo có ảnh Gardevoir với bong bóng "…" (ba chấm nhún khi đang tải).
+  Món wiki chưa có ảnh cũng hiện Gardevoir "…" ở ô món, bảng chi tiết và kết quả tìm kiếm.
 - **Nút VI / EN** cạnh tên web: VI hiện bản dịch tiếng Việt của dữ liệu wiki (nơi sống, màu, kiểu, nguồn có, câu mô tả, lời hàng xóm…),
   EN hiện nguyên văn tiếng Anh. Tên đồ và tên riêng trong game luôn giữ tiếng Anh. Trang Hướng dẫn hiện vẫn là tiếng Anh.
 

@@ -94,17 +94,17 @@ function out(r) {
   };
 }
 
-const len = (s) => [...s].length;
+export const len = (s) => [...s].length;
 
 /** Bỏ ký tự điều khiển; oneLine: gộp khoảng trắng thành một dòng; còn lại giữ xuống dòng (tối đa 1 dòng trống liền nhau). */
-function clean(v, oneLine) {
+export function clean(v, oneLine) {
   if (typeof v !== 'string') return '';
   let s = v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F\u007F​-‏‪-‮⁦-⁩]/g, '');
   s = oneLine ? s.replace(/\s+/g, ' ') : s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
   return s.trim();
 }
 
-async function readJson(req) {
+export async function readJson(req) {
   if (Number(req.headers.get('Content-Length') ?? 0) > MAX_REQ) return null;
   const text = await req.text();
   if (text.length > MAX_REQ) return null;
@@ -119,7 +119,7 @@ async function sha256(s) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
-async function isAdmin(req, env) {
+export async function isAdmin(req, env) {
   const key = env.ADMIN_KEY;
   const m = /^Bearer (.+)$/.exec(req.headers.get('Authorization') ?? '');
   if (!key || !m) return false;

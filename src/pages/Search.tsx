@@ -55,7 +55,7 @@ export function Search({ q: initial }: { q: string }) {
                 {g.hits.slice(0, 50).map(([name, file, image, quality]) => (
                   <li key={file + name}>
                     <a href={routeForFile(file, name)}>
-                      <Img file={image} size={64} alt={name} className="list-img" />
+                      <Img file={image} size={64} alt={name} className="list-img" missing="gardevoir" />
                       <span className="list-name">{name}</span>
                       <QualityPill q={quality} />
                     </a>

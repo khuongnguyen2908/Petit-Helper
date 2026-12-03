@@ -49,7 +49,7 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
         ) : (
           <>
             <div className="sheet-hero">
-              <div className="sheet-img"><Img file={row.image} size={256} alt={row.page_name} /></div>
+              <div className="sheet-img"><Img file={row.image} size={256} alt={row.page_name} missing="gardevoir" /></div>
               <div className="sheet-title">
                 <h2>{row.page_name}</h2>
                 <div className="sheet-tags">

@@ -3,13 +3,19 @@ import { imageCandidates, qualityTone, wikiUrl } from '../lib/data';
 import { toggleCollected, useCollected, keyOf } from '../lib/collected';
 import type { Resolver } from '../lib/links';
 
-/** Ảnh từ máy chủ ảnh của wiki; lỗi thì hiện ô trống có chữ cái đầu. */
-export function Img({ file, size, alt, className }: { file?: string; size: number; alt: string; className?: string }) {
-  // Thử lần lượt các cỡ ảnh (xem imageCandidates); hết cách thì hiện ô chữ cái
+/**
+ * Ảnh từ máy chủ ảnh của wiki; wiki không có ảnh / tải lỗi thì hiện ô chữ cái đầu,
+ * hoặc ảnh Gardevoir "…" nếu `missing="gardevoir"` (ô món, danh sách, bảng chi tiết món).
+ */
+export function Img({ file, size, alt, className, missing = 'letter' }: { file?: string; size: number; alt: string; className?: string; missing?: 'letter' | 'gardevoir' }) {
+  // Thử lần lượt các cỡ ảnh (xem imageCandidates); hết cách thì hiện ô thay thế
   const [tried, setTried] = useState({ file, step: 0 });
   const step = tried.file === file ? tried.step : 0;
   const src = imageCandidates(file, size)[step];
   if (!src) {
+    if (missing === 'gardevoir') {
+      return <img className={`img-missing ${className ?? ''}`} src="./anh/gardevoir-cho.webp" alt={alt} title="Wiki chưa có ảnh" width={96} height={96} />;
+    }
     return <span className={`img-fallback ${className ?? ''}`} aria-hidden="true">{alt.slice(0, 1)}</span>;
   }
   return (

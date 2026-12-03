@@ -10,9 +10,10 @@
  *
  * items: khoá món đã có, dạng "noi-that:Floradise Arch" (xem src/lib/collected.ts).
  *
- * Góp ý công khai: /v1/gop-y — xem src/gop-y.js.
+ * Góp ý công khai: /v1/gop-y — xem src/gop-y.js. Code game ghi tay: /v1/code — xem src/code-tay.js.
  */
 import { handleFeedback } from './gop-y.js';
+import { handleCodes } from './code-tay.js';
 
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // bỏ 0/O, 1/I/L cho dễ đọc
 const CODE_LEN = 12;
@@ -32,6 +33,15 @@ export default {
     if (fb) {
       try {
         return await handleFeedback(req, env, fb[1], url, (data, status) => json(data, status, cors));
+      } catch (e) {
+        console.error(e);
+        return json({ error: 'server' }, 500, cors);
+      }
+    }
+    const cm = /^\/v1\/code(?:\/(.+?))?\/?$/.exec(url.pathname);
+    if (cm) {
+      try {
+        return await handleCodes(req, env, cm[1], (data, status) => json(data, status, cors));
       } catch (e) {
         console.error(e);
         return json({ error: 'server' }, 500, cors);
@@ -118,7 +128,7 @@ function corsHeaders(origin, env) {
   const allowed = (env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   const ok = allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   const h = {
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',

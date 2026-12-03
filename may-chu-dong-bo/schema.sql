@@ -20,3 +20,23 @@ CREATE TABLE IF NOT EXISTS gop_y (
   reply_at   INTEGER
 );
 CREATE INDEX IF NOT EXISTS gop_y_ip ON gop_y (ip_hash, created_at);
+
+-- Code game ghi tay (trang #/code) — người làm web thêm bằng mật khẩu quản lý. Xem src/code-tay.js.
+CREATE TABLE IF NOT EXISTS code_tay (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  code       TEXT NOT NULL UNIQUE,
+  rewards    TEXT,               -- "Lucasprout*60; Mora*10000"
+  server     TEXT NOT NULL DEFAULT '',  -- '' chưa rõ | A | G | NA | EU | SEA | CN | SAR
+  expires    TEXT,               -- YYYY-MM-DD (hết hạn 23:59 giờ Việt Nam)
+  source     TEXT,
+  notes      TEXT,
+  unverified INTEGER NOT NULL DEFAULT 1,  -- 1 = chưa xác thực
+  expired    INTEGER NOT NULL DEFAULT 0,  -- 1 = quản lý báo hết hạn
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+-- Code lấy từ wiki mà người làm web ẩn đi (wiki ghi sai…)
+CREATE TABLE IF NOT EXISTS code_an (
+  code       TEXT PRIMARY KEY,
+  created_at INTEGER NOT NULL
+);

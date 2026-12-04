@@ -1,6 +1,6 @@
 {
  "page": "https://petitplanet.wiki/wiki/Redemption_Code",
- "wikiUpdated": "2026-11-28T14:29:38Z",
+ "wikiUpdated": "2026-12-03T18:30:07Z",
  "list": [
   {
    "codes": [
@@ -50,6 +50,31 @@
    "source": {
     "url": "https://x.com/PetitPlanetGame/status/2126504562337173864",
     "text": "Official Petit Planet X (Twitter): Petit Planet Launch Countdown Event: Day 1!"
+   }
+  },
+  {
+   "codes": [
+    "EB6BZW2FK4YV"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Curio Sea Whistle",
+     10
+    ],
+    [
+     "Lucasprout",
+     60
+    ]
+   ],
+   "found": "2026-12-03",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/PetitPlanetGame/status/2128465523084038300",
+    "text": "Official Petit Planet X (Twitter): Fly Me to Petit Planet"
    }
   }
  ]

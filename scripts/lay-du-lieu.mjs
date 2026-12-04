@@ -276,13 +276,18 @@ async function resolveFiles(names) {
     const batch = names.slice(i, i + 50);
     const d = await api({ action: 'query', prop: 'imageinfo', iiprop: 'url', redirects: 1, titles: batch.map((n) => 'File:' + n).join('|') });
     const norm = Object.fromEntries((d.query.normalized ?? []).map((x) => [x.to, x.from]));
-    const redir = Object.fromEntries((d.query.redirects ?? []).map((x) => [x.to, norm[x.from] ?? x.from]));
+    // Nhiều tên có thể cùng chuyển về một file (vd "Shrimp Icon" và "Lobster Icon" → "Shrimp & Lobster Icon"): ghi theo từng tên đã hỏi
+    const byTitle = Object.fromEntries(d.query.pages.map((p) => [p.title, Array.isArray(p.imageinfo) && p.imageinfo.length > 0]));
+    const redirected = new Set();
+    for (const r of d.query.redirects ?? []) {
+      const name = (norm[r.from] ?? r.from).replace(/^File:/, '');
+      redirected.add(r.to);
+      out[name] = byTitle[r.to] ? r.to.replace(/^File:/, '') : null;
+    }
     for (const p of d.query.pages) {
-      const asked = redir[p.title] ?? norm[p.title] ?? p.title;
-      const name = asked.replace(/^File:/, '');
-      const ok = Array.isArray(p.imageinfo) && p.imageinfo.length > 0;
-      if (!ok) out[name] = null;
-      else if (redir[p.title]) out[name] = p.title.replace(/^File:/, '');
+      if (redirected.has(p.title) && !batch.includes(p.title.replace(/^File:/, ''))) continue;
+      const name = (norm[p.title] ?? p.title).replace(/^File:/, '');
+      if (!byTitle[p.title]) out[name] = null;
     }
   }
   return out;
@@ -585,6 +590,43 @@ async function main() {
     counts['lai-hoa'] = lai.length;
   } catch (e) {
     warnings.push(`lai hoa: lỗi ${e.message} — giữ bản cũ`);
+  }
+
+  // 3f. Nấu ăn: tên tiếng Việt chính thức (game có tiếng Việt từ 04/12/2026) + icon nhóm nguyên liệu / dụng cụ nấu
+  //     - ten-vi.json: { tên Anh: tên Việt } của món ăn + nguyên liệu, đọc ô `vi` trong {{Other Languages}} trên trang từng món
+  //       (wiki không có bảng Bucket cho tên ngôn ngữ khác; ô trống thì bỏ — web dùng tên tạm dịch ở public/dich/vi-ten.json).
+  //     - nau-an.json: { icons: { nhóm / dụng cụ: tên file icon } } — nguyên liệu dạng nhóm (Fruit, Meat (Type)…) không phải món,
+  //       icon wiki là "<tên> Icon.png" (bỏ đuôi " (Type)" nếu cần); nhóm chưa có icon thì lấy icon nhóm lớn (Blue Fruit → Fruit).
+  try {
+    const itemNames = new Set(data.items.map((r) => r.page_name));
+    const options = [...new Set(data.dishes.flatMap((d) => (d.ingredients ?? []).flatMap((i) => i.options)))];
+    const titles = [...data.dishes.map((d) => d.page_name), ...options.filter((o) => itemNames.has(o))];
+    const texts = await fetchWikitext(titles);
+    const vi = {};
+    for (const t of titles) {
+      const v = texts[t] ? cleanWiki(parseTemplate(texts[t], 'Other Languages')?.vi ?? '') : '';
+      if (v && v !== t) vi[t] = v;
+    }
+    const viFile = path.join(OUT, 'ten-vi.json');
+    const oldVi = readJson(viFile, {});
+    if (Object.keys(vi).length < Object.keys(oldVi).length * 0.5) warnings.push(`tên Việt: chỉ lấy được ${Object.keys(vi).length}/${Object.keys(oldVi).length} — giữ bản cũ`);
+    else if (writeJson(viFile, Object.fromEntries(Object.entries(vi).sort(([a], [b]) => a.localeCompare(b))))) changed.push('ten-vi');
+    counts['ten-vi'] = Object.keys(vi).length;
+    console.log(`tên Việt: ${Object.keys(vi).length}/${titles.length} món ăn + nguyên liệu đã có tên tiếng Việt trên wiki`);
+
+    const groups = [...options.filter((o) => !itemNames.has(o)), ...new Set(data.dishes.map((d) => d.kitchenware).filter(Boolean))];
+    const tries = (g) => [...new Set([g, g.replace(/ \(Type\)$/, ''), g.replace(/ \(Type\)$/, '').split(' ').pop()])].map((n) => `${n} Icon.png`);
+    const files = await resolveFiles([...new Set(groups.flatMap(tries))]);
+    const icons = {};
+    const noIcon = [];
+    for (const g of groups) {
+      const f = tries(g).find((n) => files[n] !== null);
+      if (f) icons[g] = files[f] || f; else noIcon.push(g);
+    }
+    if (noIcon.length) console.log(`  nấu ăn: chưa có icon cho ${noIcon.join(', ')}`);
+    if (writeJson(path.join(OUT, 'nau-an.json'), { icons: Object.fromEntries(Object.entries(icons).sort(([a], [b]) => a.localeCompare(b))) })) changed.push('nau-an');
+  } catch (e) {
+    warnings.push(`nấu ăn (tên Việt / icon): lỗi ${e.message} — giữ bản cũ`);
   }
 
   // 4. Trang hướng dẫn + trang từng hàng xóm + nhóm sinh vật (chỉ tải lại trang có sửa)

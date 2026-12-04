@@ -99,7 +99,6 @@ export const SECTIONS: Section[] = [
       { key: 'ingredient', label: 'Nguyên liệu', get: (r) => ingredientsOf(r).flat() }],
     sorts: [SORT_NUM, SORT_NAME, { id: 'the-luc', label: 'Thể lực nhiều nhất', cmp: (a, b) => (Number(b.strength) || 0) - (Number(a.strength) || 0) || byName(a, b) }, SORT_QUALITY],
     details: [NUMBER, { label: 'Phân loại', key: 'category' }, { label: 'Kiểu món', key: 'type' }, { label: 'Dụng cụ nấu', key: 'kitchenware' },
-      { label: 'Công thức', get: (r) => ingredientsOf(r).map((opts) => opts.join(' hoặc ')).join('  +  ') },
       { label: 'Thể lực', get: (r) => (r.strength ? `+${r.strength}` : '') }, { label: 'Hiệu ứng', key: 'effect' },
       { label: 'Ẩm thực', key: 'cuisine' }, { label: 'Món yêu thích của', key: 'favorite', link: true },
       { label: 'Học công thức từ', key: 'recipe_source', link: true }, SELL, SOURCE],
@@ -136,6 +135,7 @@ export const GUIDE_SECTION = { id: 'huong-dan', label: 'Hướng dẫn', icon: '
 export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' };
 export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Trixie Icon.png' };
 export const BREED_SECTION = { id: 'lai-hoa', label: 'Lai hoa', icon: 'Mauve Mooncycle Rose Icon.png' };
+export const COOK_SECTION = { id: 'nau-an', label: 'Nấu ăn', icon: 'Cooking Pot Icon.png' };
 export const SYNC_SECTION = { id: 'dong-bo', label: 'Đồng bộ', icon: 'Cherrywood Planet Box Icon.png' };
 export const FEEDBACK_SECTION = { id: 'gop-y', label: 'Góp ý', icon: 'Wooden A-Frame Chalkboard Icon.png' };
 export const INFO_SECTION ={ id: 'thong-tin', label: 'Thông tin', icon: 'Floradise Letter Box Icon.png' };

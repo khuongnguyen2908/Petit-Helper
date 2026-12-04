@@ -3,7 +3,8 @@ import { useJson, vals, fold, qualityRank, qualityTone, type Row } from '../lib/
 import { href, go, withQuery } from '../lib/router';
 import { useCollected, keyOf } from '../lib/collected';
 import { useResolver, type RenameEntry } from '../lib/links';
-import { useT } from '../lib/lang';
+import { useT, useNames } from '../lib/lang';
+import { Ten, tenText } from '../components/Ten';
 import { SYNC_SECTION, type Section, type Filter } from '../sections';
 import { useSync, syncReady } from '../lib/dong-bo';
 import { Img, QualityPill, CollectButton, Loading, ErrorBox, StateBox } from '../components/ui';
@@ -21,6 +22,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
   const collected = useCollected();
   const resolver = useResolver();
   const t = useT();
+  const names = useNames();
   const q = query.get('q') ?? '';
   const sort = section.sorts.some((s) => s.id === query.get('sort')) ? query.get('sort')! : section.sorts[0].id;
   const owned: Owned = query.get('co') === 'need' || query.get('co') === 'have' ? (query.get('co') as Owned) : 'all';
@@ -77,7 +79,8 @@ export function Collection({ section, selected, query }: { section: Section; sel
     if (q) {
       const needle = fold(q);
       const desc = String(r.description ?? '');
-      if (!fold(r.page_name).includes(needle) && !fold(desc).includes(needle) && !fold(t(desc)).includes(needle)) return false;
+      const vi = names(r.page_name)?.vi ?? '';
+      if (!fold(r.page_name).includes(needle) && !fold(vi).includes(needle) && !fold(desc).includes(needle) && !fold(t(desc)).includes(needle)) return false;
     }
     if (owned !== 'all') {
       const has = collected.has(keyOf(section.id, r.page_name));
@@ -96,7 +99,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
     const cmp = section.sorts.find((s) => s.id === sort)?.cmp ?? section.sorts[0].cmp;
     return data.filter((r) => matches(r)).sort(cmp);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, q, sel, sort, owned, collected, section, t]);
+  }, [data, q, sel, sort, owned, collected, section, t, names]);
 
   const facets = useMemo(() => {
     if (!data) return [];
@@ -112,7 +115,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
       return { filter: f, entries };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, q, sel, owned, collected, section, t]);
+  }, [data, q, sel, owned, collected, section, t, names]);
 
   useEffect(() => setLimit(PAGE), [q, sel, sort, owned]);
   // Ô tìm: gõ tới đâu lọc tới đó nhưng chỉ ghi lên đường dẫn sau khi ngừng gõ một chút
@@ -195,7 +198,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
             <button type="button" className="close-btn" onClick={() => setPanel(false)} aria-label="Đóng bộ lọc">×</button>
           </div>
           {facets.map(({ filter, entries }) => (
-            <FacetGroup key={filter.key} label={filter.label} entries={entries} picked={sel[filter.key] ?? []}
+            <FacetGroup key={filter.key} label={filter.label} entries={entries} picked={sel[filter.key] ?? []} itemNames={filter.key === 'ingredient'}
               onToggle={(v) => toggle(filter.key, v)} />
           ))}
           <button type="button" className="btn primary filters-done" onClick={() => setPanel(false)}>Xem {rows.length} kết quả</button>
@@ -208,7 +211,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
             {(activeCount > 0 || q || owned !== 'all') && <button type="button" className="link-btn" onClick={clearAll}>Xoá bộ lọc</button>}
             <div className="chips">
               {Object.entries(sel).flatMap(([k, vs]) => vs.map((v) => (
-                <button key={k + v} type="button" className="chip on" onClick={() => toggle(k, v)}>{t(v)} ×</button>
+                <button key={k + v} type="button" className="chip on" onClick={() => toggle(k, v)}>{k === 'ingredient' ? tenText(names(v), v) : t(v)} ×</button>
               )))}
             </div>
           </div>
@@ -221,7 +224,7 @@ export function Collection({ section, selected, query }: { section: Section; sel
                   <a className={`card tone-${qualityTone(r.quality)}`} href={withQuery(href(section.id, r.page_name), query)}>
                     <div className="card-img"><Img file={r.image} size={128} alt={r.page_name} missing="gardevoir" /></div>
                     <div className="card-body">
-                      <div className="card-title">{r.page_name}</div>
+                      <div className="card-title"><Ten name={r.page_name} /></div>
                       <div className="card-sub">{section.subtitle(r, t)}</div>
                       <QualityPill q={r.quality} />
                     </div>
@@ -249,10 +252,12 @@ export function Collection({ section, selected, query }: { section: Section; sel
   );
 }
 
-function FacetGroup({ label, entries, picked, onToggle }: {
-  label: string; entries: [string, number][]; picked: string[]; onToggle: (v: string) => void;
+/** itemNames: giá trị là tên món (vd nguyên liệu) → hiện tên Việt của món thay vì từ điển chữ ngắn. */
+function FacetGroup({ label, entries, picked, onToggle, itemNames }: {
+  label: string; entries: [string, number][]; picked: string[]; onToggle: (v: string) => void; itemNames?: boolean;
 }) {
   const t = useT();
+  const names = useNames();
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState(true);
   if (!entries.length) return null;
@@ -268,7 +273,7 @@ function FacetGroup({ label, entries, picked, onToggle }: {
           {shown.map(([v, n]) => (
             <button key={v} type="button" className={`chip ${picked.includes(v) ? 'on' : ''}`} disabled={n === 0 && !picked.includes(v)}
               onClick={() => onToggle(v)}>
-              {t(v)} <span className="n">{n}</span>
+              {itemNames ? tenText(names(v), v) : t(v)} <span className="n">{n}</span>
             </button>
           ))}
           {entries.length > 10 && (

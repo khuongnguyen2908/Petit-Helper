@@ -1,7 +1,7 @@
 # Petit Helper
 
 Web hỗ trợ người chơi Petit Planet (kiểu wiki tổng hợp): lấy dữ liệu từ https://petitplanet.wiki mỗi ngày và hiển thị lại bằng
-giao diện mới, tiếng Việt (tên đồ giữ tiếng Anh). Vite + React + TypeScript, đăng lên GitHub Pages, GitHub Actions tự cập nhật.
+giao diện mới, tiếng Việt (tên đồ giữ tiếng Anh; riêng món ăn + nguyên liệu nấu có tên Việt từ 04/12/2026 — xem GHI-CHU-LAM-TIEP.md). Vite + React + TypeScript, đăng lên GitHub Pages, GitHub Actions tự cập nhật.
 Người dùng: làm game / thiết kế game, nói tiếng Việt — trả lời bằng tiếng Việt, câu ngắn, giải thích theo những gì nhìn thấy trên web.
 Nội dung wiki theo giấy phép CC BY-NC-SA 4.0: luôn giữ dòng ghi nguồn ở chân trang, không thêm quảng cáo / thu phí.
 

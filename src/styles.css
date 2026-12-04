@@ -625,3 +625,46 @@ img.img-missing.list-img { opacity: .85; }
 .code-top { flex-wrap: wrap; }
 .code-values { flex: 1 1 auto; }
 .code-tags { flex: 0 1 auto; margin-left: auto; }
+
+/* Tên tiếng Việt của món (components/Ten.tsx): tên Việt to + tên Anh nhỏ; * = tạm dịch */
+.ten { display: inline-flex; flex-direction: column; min-width: 0; }
+.ten-vi { overflow-wrap: anywhere; }
+.ten-en { font-size: .78em; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.ten-tam { margin-left: 1px; font-size: .75em; color: var(--accent); cursor: help; }
+.sheet-title h2 .ten-en { font-size: .58em; margin-top: 2px; }
+
+/* Công thức nấu ăn bằng icon (components/NauAn.tsx, trang #/nau-an) */
+.cook-recipe { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 2px; }
+.cook-slot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--soft); }
+.cook-options { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 2px; max-width: 280px; }
+.cook-or { align-self: center; padding: 0 2px; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.cook-quality .pill { font-size: .68rem; padding: 0 7px; }
+.cook-item, .cook-tool { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 84px; min-width: 0; padding: 3px 2px;
+  border: 1px solid transparent; border-radius: 10px; background: none; font: inherit; text-align: center; color: inherit; }
+a.cook-item:hover, button.cook-item:hover { text-decoration: none; background: var(--card); border-color: var(--primary-2); }
+button.cook-item { cursor: pointer; }
+.cook-item.group { border: 1.5px dashed var(--primary-2); background: var(--card); }
+.cook-result { background: var(--card); border-color: var(--line); }
+.cook-icon, .cook-item .img-fallback, .cook-tool .img-fallback { width: 44px; height: 44px; object-fit: contain; }
+.cook-name { font-size: .78rem; line-height: 1.2; overflow-wrap: anywhere; }
+.cook-name .ten { align-items: center; }
+.cook-name .ten-en { font-size: .68rem; }
+.cook-op { flex: none; width: 14px; padding-top: 18px; text-align: center; font-weight: 800; color: var(--muted); }
+.cook-arrow { color: var(--accent); }
+.cook-tools { margin: 4px 0 10px; }
+.chip-icon, .chip .img-fallback { width: 20px; height: 20px; object-fit: contain; }
+.cook-list { display: grid; gap: 10px; margin-top: 10px; }
+.cook-card { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 8px 14px; align-items: center;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.cook-dish { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; }
+.cook-dish:hover { text-decoration: none; }
+.cook-dish:hover .cook-dish-name { color: var(--primary); text-decoration: underline; }
+.cook-dish-img, .cook-dish .img-missing { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.cook-dish-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cook-dish-name { font-weight: 800; line-height: 1.25; }
+@media (max-width: 640px) {
+  .cook-card { grid-template-columns: minmax(0, 1fr); }
+  .cook-item, .cook-tool { width: 72px; }
+}
+/* Icon nhóm nguyên liệu của wiki là hình trắng (vẽ cho nền tối) → đặt trên nền tròn màu đậm cho thấy rõ. */
+.cook-item.group img.cook-icon { background: var(--night-2); border-radius: 50%; padding: 5px; box-sizing: border-box; }

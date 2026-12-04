@@ -4,9 +4,11 @@ import { href, go, filterHref } from '../lib/router';
 import { reportHref } from '../lib/gop-y';
 import type { Resolver } from '../lib/links';
 import { useT } from '../lib/lang';
-import { BREED_SECTION, GUIDE_SECTION, type Section } from '../sections';
+import { BREED_SECTION, GUIDE_SECTION, COOK_SECTION, type Section } from '../sections';
 import type { BreedRecipe } from '../lib/lai-hoa';
 import { FlowerRecipes } from '../components/HoaLai';
+import { DishRecipe, slotsOf } from '../components/NauAn';
+import { Ten } from '../components/Ten';
 import { Img, QualityPill, CollectButton, WikiLink, StateBox } from '../components/ui';
 
 /** Bảng chi tiết một món (mở chồng lên danh sách). */
@@ -54,7 +56,7 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
             <div className="sheet-hero">
               <div className="sheet-img"><Img file={row.image} size={256} alt={row.page_name} missing="gardevoir" /></div>
               <div className="sheet-title">
-                <h2>{row.page_name}</h2>
+                <h2><Ten name={row.page_name} /></h2>
                 <div className="sheet-tags">
                   <QualityPill q={row.quality} />
                   {vals(row, 'category').map((c) => <span key={c} className="pill">{t(c)}</span>)}
@@ -92,6 +94,13 @@ export function Detail({ section, row, name, resolver, query, onClose }: {
                 );
               })}
             </dl>
+            {section.file === 'dishes' && slotsOf(row).length > 0 && (
+              <div className="members">
+                <h3>Công thức</h3>
+                <DishRecipe row={row} resolver={resolver} />
+                <p className="muted small">Ô viền nét đứt là nhóm: nguyên liệu nào trong nhóm cũng được. Xem mọi công thức ở <a href={href(COOK_SECTION.id)}>trang Nấu ăn</a>.</p>
+              </div>
+            )}
             {section.file === 'sets' && <SetMembers row={row} />}
             {section.file === 'items' && vals(row, 'category').includes('Flower') && <FlowerBreedInfo name={row.page_name} resolver={resolver} />}
           </>

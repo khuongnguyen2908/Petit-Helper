@@ -16,7 +16,7 @@ kết bạn với hàng xóm là thú nhân). Người đọc là game thủ Vi�
 - Không thêm thông tin ngoài câu gốc.
 
 ## Giữ nguyên tiếng Anh (tên riêng trong game)
-- Tên món đồ, sinh vật, món ăn, bộ đồ / bộ nội thất, tên hàng xóm (Yunguo, Glenn, Mobai, Tika, Rebella, Heyu, Elsasani, Mors…).
+- Tên món đồ, sinh vật, món ăn, bộ đồ / bộ nội thất (riêng tên món ăn + nguyên liệu nấu có lớp tên Việt riêng — xem mục cuối), tên hàng xóm (Yunguo, Glenn, Mobai, Tika, Rebella, Heyu, Elsasani, Mors…).
 - Tên nơi chốn / thiên hà / vùng: Hexia, Taffeh, Norva (tính từ Hexian, Taffean, Norvan giữ nguyên), Islet / Islets, Zone T31, Starsea, Station, Bazaar / Galactic Bazaar.
 - Tên cửa hàng, tính năng, tiền tệ, vật phẩm đặc biệt: Glenn's Goods, Loomix Mart, Loomix Homes, Prize Kiosk, Curio Emporium, Giftarium, Omni-Gallery,
   Memo Task, Starsea Voyage, Starsea Call, Inspo Card, Keepsakes, Season Pass, Travel Pass, Folio, Luca, Luca Arbor, Lucasprout, Starberry, Sea Whistle,
@@ -63,3 +63,11 @@ kết bạn với hàng xóm là thú nhân). Người đọc là game thủ Vi�
   Neighbor Events → Sự kiện hàng xóm, Starsea Voyages → Starsea Voyage); "Reaction: X" → "Biểu cảm: X" (tên biểu cảm giữ tiếng Anh);
   tên con vật trong link: "⟦yak⟧ (bò Tây Tạng)"; "animal features" → "đặc điểm động vật"; character model tall / medium / short → mẫu nhân vật cao / cỡ vừa / thấp;
   "X Enthusiast" → "Mê X", "X Expert ★" → "Chuyên gia X ★"; vai trò Harpeno: Cảnh sát tuần tra Starsea (theo `vi-ngan.json`).
+
+## Tên Việt món ăn và nguyên liệu nấu (public/dich/vi-ten.json)
+- Ưu tiên: tên chính thức của wiki (`ten-vi.json`, script tự lấy) > mục `game` (người dùng xác nhận từ ảnh game) > mục `tam` (AI tạm dịch, web hiện *).
+- Viết hoa chữ đầu mỗi từ như tên chính thức trong game: "Trà Trái Cây Thơm Phức", "Canh Nấm", "Trà Hoa & Quả An Nhiên". Fruit = "Trái Cây", Apple = "Táo".
+- Tiền tố nguyên liệu: Plump X = "X Mẩy" (ngũ cốc, hạt) / "X Mập" (rau, quả); Strange X = "X Kỳ Lạ". Nhóm "Meat (Type)" = "Thịt".
+- Món: Homestyle = "Nhà Làm", Rare = "Quý Hiếm", Dreamy = "Mộng Mơ", Blend = "Sinh Tố", "… Miracle Feast" = "… Đại Tiệc Kỳ Diệu".
+  Tên riêng giữ nguyên (Dreamcrown).
+- Thêm tên tạm mới: món / nguyên liệu mới trên wiki chưa có tên → web hiện tên Anh; thêm vào mục `tam` theo các quy tắc trên.

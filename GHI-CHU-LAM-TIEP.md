@@ -1,4 +1,4 @@
-# Ghi chú làm tiếp (cập nhật 03/12/2026)
+# Ghi chú làm tiếp (cập nhật 04/12/2026)
 
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
@@ -111,6 +111,19 @@
   Bước 3d: món chưa có ảnh dùng ảnh đại diện trang (4 nhà). Còn 46 món wiki chưa có ảnh (đa số quần áo Campus / Tomato / mắt / lông mày) — chờ wiki.
   Chỉ hỏi chuyển hướng cho món có ảnh lạ (không phải "<tên> Icon.png") — ~300 tên, 7 lượt; truy vấn liệt kê mọi trang chuyển hướng
   (`generator=allpages`) bị Cloudflare của wiki chặn → không dùng.
+- Nấu ăn + tên Việt món ăn (04/12/2026): trang `#/nau-an` (`src/pages/Cooking.tsx`, menu Thêm + ô Trang chủ) vẽ công thức bằng icon:
+  dụng cụ : ô + ô …; ô nhiều lựa chọn có chữ "hoặc"; ô viền nét đứt là **nhóm** (Fruit, Meat…, bấm để lọc các món dùng nhóm đó);
+  ô đòi độ hiếm có nhãn độ hiếm. Lọc `?q=` (tên món / nguyên liệu, Anh hoặc Việt), `?dc=` (dụng cụ). Chia theo phân loại món.
+  Chi tiết món có khối "Công thức" cùng kiểu (`DishRecipe` trong `src/components/NauAn.tsx`); dòng chữ "Công thức" cũ đã bỏ.
+  Icon nhóm / dụng cụ: script bước 3f → `public/data/nau-an.json` (thử "<nhóm> Icon.png", bỏ " (Type)", rồi chữ cuối; nhóm không có icon → cảnh báo).
+  Icon nhóm của wiki là hình trắng → CSS đặt trên nền tròn tím đậm.
+  **Tên Việt** (người dùng chọn): chỉ món ăn, nguyên liệu nấu, nhóm nguyên liệu. Chế độ VI: tên Việt to + tên Anh nhỏ (`Ten` trong
+  `src/components/Ten.tsx`); EN: như cũ. Tìm kiếm (`#/tim`), danh sách Món ăn, bộ lọc Nguyên liệu tìm được bằng cả hai tên.
+  Thứ tự ưu tiên (`useNames` trong `src/lib/lang.tsx`): `public/data/ten-vi.json` (tên chính thức từ ô "Other Languages" → vi của trang wiki,
+  script bước 3f lấy mỗi ngày; giữ file cũ nếu tụt hơn nửa) > `public/dich/vi-ten.json` mục `game` (tên người dùng xác nhận từ ảnh game)
+  > mục `tam` (AI tạm dịch, web hiện dấu * kèm giải thích). Lúc ghi wiki mới có 4 / 160 tên chính thức, còn lại là tên tạm.
+  Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`). Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
+  Ảnh: icon nhóm, nguyên liệu tải chập chờn trong khung xem trước của app (ô chữ cái) — kiểm bằng curl, đều 200.
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận
@@ -156,3 +169,4 @@
   không thêm quảng cáo / thu phí / tính năng thương mại.
 - Lịch sự với wiki: giữ độ trễ giữa các yêu cầu (~0,8 giây), không tải ảnh hàng loạt, không lách bộ chặn của wiki.
 - Giao diện tiếng Việt; tên đồ, độ hiếm, tên nơi chốn, tên cửa hàng / tính năng giữ tiếng Anh như trong game (cả trong bản dịch).
+  Ngoại lệ từ 04/12/2026: món ăn, nguyên liệu nấu, nhóm nguyên liệu có tên Việt (lớp tên riêng `useNames`, không qua từ điển chữ ngắn).

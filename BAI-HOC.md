@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 | 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI | Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
 
@@ -28,6 +28,15 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file)
+- Ngày: 04/12/2026
+- Chuyện gì xảy ra: trang Nấu ăn, ô nhóm Shrimp / Red Fruit / Green Vegetable… hiện ô chữ cái; curl ảnh thu nhỏ trả 404.
+- Nguyên nhân: `resolveFiles` lập bảng chuyển hướng theo file đích → "Shrimp Icon" và "Lobster Icon" cùng về "Shrimp & Lobster Icon", tên sau ghi đè tên trước;
+  tên bị mất không có trong kết quả (undefined) nên bị hiểu là "file có thật".
+- Đã sửa thế nào: `scripts/lay-du-lieu.mjs` `resolveFiles` đi theo từng dòng `redirects` của API (mỗi tên đã hỏi một kết quả); ghi lại `nau-an.json`.
+- Lần sau tránh bằng cách: đọc kết quả API chuyển hướng theo tên đã hỏi, không theo trang đích; sau khi lấy tên file, curl thử vài ảnh trước khi tin.
+  Icon nhóm của wiki là hình trắng (vẽ cho nền tối) — ảnh "tải được mà không thấy" thì thử đổi nền trước khi nghi file.
 
 ### Công thức lai hoa: tên gõ sai, loài bị tách đôi
 - Ngày: 03/12/2026

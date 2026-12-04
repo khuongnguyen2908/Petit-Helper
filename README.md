@@ -29,6 +29,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   Web kiểm tra trang Redemption Code của wiki mỗi giờ; tới hạn là code tự chuyển xuống nhóm "Đã hết hạn". Trang chủ cũng có ô code đang dùng được.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
 - **Mẹo**: mẹo khởi đầu, mẹo ngày ra mắt, mẹo nên biết, 24 sai lầm người mới nên tránh, trồng / lai / nhuộm hoa; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
+- **Nấu ăn**: công thức mọi món bằng hình (dụng cụ, nguyên liệu, nhóm nguyên liệu, độ hiếm cần có), lọc theo món / nguyên liệu / dụng cụ.
+  Món ăn và nguyên liệu có tên tiếng Việt (tên chính thức từ wiki; chưa có thì tên tạm dịch, dấu *), tìm được bằng cả tên Việt.
 - **Lai hoa**: công thức lai của mọi loài hoa (Hexia, Taffeh, đảo Islet), lấy từ wiki mỗi ngày, có ô lọc theo tên hoa.
   Bấm một bông hoa ở mục Vật phẩm cũng thấy "Lai từ" và "Dùng để lai ra".
 - **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ, bảng chọn thiên hà Hexia / Taffeh), bấm vào câu hỏi để xem trả lời;

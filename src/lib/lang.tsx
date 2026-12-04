@@ -60,5 +60,40 @@ export function usePageDict(): Dict | null {
   }, [lang]);
   return lang === 'vi' ? dict : null;
 }
+/**
+ * Tên tiếng Việt của món (hiện có: món ăn + nguyên liệu, nhóm nguyên liệu). Game có tiếng Việt từ 04/12/2026.
+ * Thứ tự ưu tiên: tên chính thức trên wiki (public/data/ten-vi.json, script lấy mỗi ngày) → tên đã đối chiếu trong game
+ * (public/dich/vi-ten.json, mục "game") → tên AI tạm dịch (mục "tam", web gắn dấu * vì có thể khác tên trong game).
+ */
+export interface VietName { vi: string; tam: boolean }
+type NameDict = Map<string, VietName>;
+let namesPromise: Promise<NameDict> | null = null;
+function loadNames(): Promise<NameDict> {
+  const get = <T,>(u: string, fb: T) => fetch(u).then((r) => (r.ok ? r.json() as Promise<T> : fb)).catch(() => fb);
+  namesPromise ??= Promise.all([
+    get<Dict>('./data/ten-vi.json', {}),
+    get<{ tam?: Dict; game?: Dict }>('./dich/vi-ten.json', {}),
+  ]).then(([wiki, own]) => {
+    const m: NameDict = new Map();
+    for (const [en, vi] of Object.entries(own.tam ?? {})) if (vi) m.set(en, { vi, tam: true });
+    for (const [en, vi] of Object.entries({ ...own.game, ...wiki })) if (vi) m.set(en, { vi, tam: false });
+    return m;
+  });
+  return namesPromise;
+}
+
+/** Hàm tra tên tiếng Việt: (tên Anh) → { vi, tam } hoặc null (đang ở chế độ EN / chưa có tên Việt). */
+export function useNames(): (en: string) => VietName | null {
+  const { lang } = useLang();
+  const [names, setNames] = useState<NameDict | null>(null);
+  useEffect(() => {
+    if (lang !== 'vi') return;
+    let alive = true;
+    loadNames().then((m) => alive && setNames(m));
+    return () => { alive = false; };
+  }, [lang]);
+  return useCallback((en: string) => (lang === 'vi' && names ? names.get(en) ?? null : null), [lang, names]);
+}
+
 /** Hàm dịch chữ wiki theo ngôn ngữ đang chọn. */
 export const useT = () => useContext(LangContext).t;

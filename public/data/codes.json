@@ -1,26 +1,139 @@
 {
  "page": "https://petitplanet.wiki/wiki/Redemption_Code",
- "wikiUpdated": "2026-12-03T18:30:07Z",
+ "wikiUpdated": "2026-12-04T17:11:26Z",
  "list": [
   {
    "codes": [
-    "PTPL1204"
+    "PTPL1204LIFESIM"
    ],
    "server": "G",
    "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
    "rewards": [
     [
-     "Curio Sea Whistle",
+     "Dough",
+     100
+    ],
+    [
+     "Broken Wood",
+     10
+    ],
+    [
+     "Stone",
+     8
+    ]
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204LOOPY"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Iron Ore",
      10
     ]
    ],
-   "found": "2026-11-01",
-   "expires": "2027-01-03T23:59:59.000Z",
-   "expiryText": "2027-01-03",
+   "found": "2026-12-04",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204MUFFIN"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Broken Wood",
+     10
+    ]
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204CHIITAN"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Quartz",
+     10
+    ]
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204SMURFS"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Flamewood",
+     10
+    ]
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null
+  },
+  {
+   "codes": [
+    "EB6BZW2FK4YV"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Sea Whistle",
+     1
+    ],
+    [
+     "Lucasprout",
+     60
+    ]
+   ],
+   "found": "2026-12-03",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
    "notes": null,
    "source": {
-    "url": "https://www.youtube.com/watch?v=CTQeBMLVY1M",
-    "text": "Official Petit Planet YouTube: 🌱Petit Planet🌱 Pre-Launch Special Program"
+    "url": "https://x.com/PetitPlanetGame/status/2128465523084038300",
+    "text": "Official Petit Planet X (Twitter): Fly Me to Petit Planet"
    }
   },
   {
@@ -54,7 +167,7 @@
   },
   {
    "codes": [
-    "EB6BZW2FK4YV"
+    "PTPL1204"
    ],
    "server": "G",
    "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
@@ -62,19 +175,15 @@
     [
      "Curio Sea Whistle",
      10
-    ],
-    [
-     "Lucasprout",
-     60
     ]
    ],
-   "found": "2026-12-03",
-   "expires": "2027-02-24T23:59:59.000Z",
-   "expiryText": "2027-02-24",
+   "found": "2026-11-01",
+   "expires": "2027-01-03T23:59:59.000Z",
+   "expiryText": "2027-01-03",
    "notes": null,
    "source": {
-    "url": "https://x.com/PetitPlanetGame/status/2128465523084038300",
-    "text": "Official Petit Planet X (Twitter): Fly Me to Petit Planet"
+    "url": "https://www.youtube.com/watch?v=CTQeBMLVY1M",
+    "text": "Official Petit Planet YouTube: 🌱Petit Planet🌱 Pre-Launch Special Program"
    }
   }
  ]

@@ -5,6 +5,7 @@ import { useT } from '../lib/lang';
 import { NEIGHBOR_SECTION } from '../sections';
 import { Img, LinkedList, WikiLink, Loading, ErrorBox, StateBox } from '../components/ui';
 import { WikiHtml } from '../components/WikiHtml';
+import { NeighborGifts, NeighborKeepsakes } from '../components/QuaTang';
 import { daysUntilBirthday } from './Home';
 
 export function Neighbors() {
@@ -63,9 +64,6 @@ export function NeighborDetail({ name }: { name: string }) {
     ['Sinh nhật', b ? `${b.day}/${b.month}${b.days === 0 ? ' — hôm nay!' : ` (còn ${b.days} ngày)`}` : ''],
     ['Danh xưng', t(String(n.pronouns ?? ''))],
     ['Bộ nội thất', vals(n, 'set'), true],
-    ['Rất thích', vals(n, 'loves'), true],
-    ['Thích', vals(n, 'likes'), true],
-    ['Không thích', vals(n, 'dislikes'), true],
   ];
   return (
     <article className="neighbor-page">
@@ -89,6 +87,8 @@ export function NeighborDetail({ name }: { name: string }) {
           <WikiLink title={n.page_name} />
         </div>
       </div>
+      <NeighborGifts row={n} resolver={resolver} />
+      {page && <NeighborKeepsakes name={n.page_name} html={page.html} resolver={resolver} />}
       {page && (
         <section className="panel">
           <h2>Thông tin chi tiết <span className="muted small">(tiếng Anh, từ wiki)</span></h2>

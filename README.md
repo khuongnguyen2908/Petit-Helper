@@ -20,7 +20,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Góp ý** (menu Thêm, chân trang): gửi góp ý / báo lỗi / báo dữ liệu sai, chỉ cần điền tên; mọi người đều đọc được.
   Trong bảng chi tiết mỗi món có nút **Báo dữ liệu sai** điền sẵn tên món. Mỗi máy gửi tối đa 5 góp ý một giờ.
   Người làm web bấm **Quản lý** cuối trang, nhập mật khẩu để ẩn hoặc trả lời góp ý.
-- **Hàng xóm**: sinh nhật, quê, món quà rất thích / thích / không thích, kèm thông tin chi tiết từ wiki.
+- **Hàng xóm**: sinh nhật, quê; quà rất thích / thích / không thích bằng hình (nhóm như "Màu sắc: Đỏ" có món ví dụ, bấm xem mọi món thuộc nhóm);
+  phần thưởng Keepsakes từng giai đoạn, Bond Talent; kèm thông tin chi tiết từ wiki.
 - **Banner**: các đợt quay Starsea Call đang chạy, sắp tới, đã kết thúc và của bản thử nghiệm; giờ đã đổi sang giờ Việt Nam, có đếm ngược.
   Bấm vào một banner để xem món trong banner (bấm sang trang món), tỉ lệ, giá mỗi lượt quay, cửa hàng đổi.
 - **Code game**: code đổi quà còn dùng được (nút **Chép** để chép nhanh, quà, máy chủ, hạn còn bao nhiêu ngày) và code đã hết hạn.

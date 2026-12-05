@@ -668,3 +668,31 @@ button.cook-item { cursor: pointer; }
 }
 /* Icon nhóm nguyên liệu của wiki là hình trắng (vẽ cho nền tối) → đặt trên nền tròn màu đậm cho thấy rõ. */
 .cook-item.group img.cook-icon { background: var(--night-2); border-radius: 50%; padding: 5px; box-sizing: border-box; }
+
+/* Hàng xóm: quà tặng, Keepsakes, Bond Talent bằng hình (src/components/QuaTang.tsx) */
+.gift-groups { display: grid; gap: 18px; }
+.gift-group h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.gift-group.love h3 { color: #d8466f; }
+.gift-group.like h3 { color: var(--q-green); }
+.gift-group.dislike h3 { color: var(--muted); }
+.gift-list, .keep-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.gift-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px; border-radius: 14px;
+  background: var(--soft); border: 1px solid var(--line); color: var(--ink); text-align: center; text-decoration: none; min-width: 0; }
+a.gift-card:hover { border-color: var(--primary-2); box-shadow: var(--shadow); }
+.gift-group.love .gift-card { background: #fff0f4; border-color: #ffd3df; }
+.gift-group.dislike .gift-card { background: #f3f3f6; }
+.gift-label { font-weight: 700; font-size: .88rem; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 4px; }
+.gift-kind { font-weight: 500; color: var(--muted); }
+.gift-img, .gift-card .img-fallback { width: 64px; height: 64px; object-fit: contain; }
+.gift-sub { font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.keep-name { font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+.keep-cost { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; color: var(--muted); }
+.keep-cost-icon, .keep-cost .img-fallback { width: 18px; height: 18px; object-fit: contain; font-size: .6rem; }
+.panel-h2-gap { margin-top: 22px; }
+.talent-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.talent-list li { display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 12px; background: var(--soft); }
+.talent-lv { flex: none; font-weight: 700; color: var(--primary); min-width: 52px; }
+@media (max-width: 640px) {
+  .gift-list, .keep-list { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .gift-img, .gift-card .img-fallback { width: 52px; height: 52px; }
+}

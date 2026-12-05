@@ -122,8 +122,19 @@
   Thứ tự ưu tiên (`useNames` trong `src/lib/lang.tsx`): `public/data/ten-vi.json` (tên chính thức từ ô "Other Languages" → vi của trang wiki,
   script bước 3f lấy mỗi ngày; giữ file cũ nếu tụt hơn nửa) > `public/dich/vi-ten.json` mục `game` (tên người dùng xác nhận từ ảnh game)
   > mục `tam` (AI tạm dịch, web hiện dấu * kèm giải thích). Lúc ghi wiki mới có 4 / 160 tên chính thức, còn lại là tên tạm.
-  Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`). Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
+  Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`). 05/12/2026 đã thêm 4 tên từ ảnh hướng dẫn Yunguo
+  người dùng gửi: Cơm Chiên Rau Củ Của Bà, Sinh Tố Đá Bào Táo Tre, Khúc Tre (Bamboo Log), Bột (Dough) — viết hoa chữ đầu như tên chính thức. Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
   Ảnh: icon nhóm, nguyên liệu tải chập chờn trong khung xem trước của app (ô chữ cái) — kiểm bằng curl, đều 200.
+- Quà tặng hàng xóm bằng hình (05/12/2026, theo ảnh hướng dẫn trong game người dùng gửi): chi tiết hàng xóm có khối "Quà tặng"
+  (Rất thích / Thích / Không thích) thay 3 dòng chữ cũ, rồi "Phần thưởng Keepsakes" (giai đoạn, ảnh, số lượng, giá Footprint) và "Bond Talent"
+  (`src/components/QuaTang.tsx`). Điểm Gắn kết ghi theo trang wiki "Neighbors" (người dùng chọn): Rất thích +2 đến +4, Thích +1 đến +2,
+  Không thích = từ chối nhận, không trừ điểm. Quà là món có trang → ảnh món, tên Việt nếu có (`Ten`).
+  Quà là nhóm (màu, chất liệu, kiểu nội thất / quần áo / món, loại sinh vật, "Contains X"…) → `public/data/qua-tang.json` do `scripts/qua-tang.mjs`
+  tạo (bước 4c của lay-du-lieu, chạy riêng được: `node scripts/qua-tang.mjs`): chọn món ví dụ (ưu tiên tên có chữ của nhóm, chỉ thuộc một nhóm,
+  độ hiếm thấp) + link danh sách đã lọc (`#/noi-that?color=Red`, `#/nau-an?q=Fish`, `#/noi-that?q=Bookshelf`). Lúc ghi: 56 nhóm, đủ hình, mọi link ra kết quả.
+  Keepsakes / Bond Talent đọc thẳng từ bảng trong `pages/<hàng xóm>.json` (DOMParser, h2 id Keepsakes / Bond_Talents); mô tả Bond Talent
+  dịch qua `vi-trang.json`. Tên Keepsake / Bond Talent giữ tiếng Anh. Glenn, Elsasani, Mobai, Mors, Trixie: wiki chưa ghi quà → không hiện khối.
+  Ô chữ cái là wiki chưa có ảnh (Glistening Fruit Pie, Tidal Wave Yogurt, Reaction: Go Ahead của Harpeno).
 - Chưa kiểm: lượt lấy dữ liệu tự động đầu tiên (6:00 sáng 04/12/2026, hoặc bấm Run workflow); ảnh trên trình duyệt thật của người dùng sau bản sửa.
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận

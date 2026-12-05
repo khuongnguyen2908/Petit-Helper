@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { missing as untranslated } from './chu-can-dich.mjs';
+import { writeGiftHints } from './qua-tang.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'data');
@@ -698,6 +699,14 @@ async function main() {
   } catch (e) {
     warnings.push(`banner: lỗi ${e.message} — giữ bản cũ`);
   }
+
+  // 4c. Hình cho nhóm quà hàng xóm thích / không thích (món ví dụ từ dữ liệu vừa ghi) → qua-tang.json
+  try {
+    const g = writeGiftHints(OUT);
+    counts['qua-tang'] = g.count;
+    if (g.changed) changed.push('qua-tang');
+    if (g.missing.length) warnings.push(`nhóm quà chưa có hình: ${g.missing.join(', ')}`);
+  } catch (e) { warnings.push(`hình nhóm quà: lỗi ${e.message} — giữ bản cũ`); }
 
   // 5. Đếm ngược
   let countdowns = oldMeta.countdowns ?? [];

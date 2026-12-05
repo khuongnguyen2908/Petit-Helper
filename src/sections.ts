@@ -1,4 +1,5 @@
 import { range, str, vals, numberOf, qualityRank, fmt, type Row } from './lib/data';
+import { COOK_TIERS, tierOf, tierFilterLabel } from './lib/cap-nau-an';
 
 export interface Field {
   label: string;
@@ -8,7 +9,8 @@ export interface Field {
   /** Giá trị là tên một trang / món khác → hiện thành liên kết (nếu web có trang đó). */
   link?: boolean;
 }
-export interface Filter { key: string; label: string; get?: (r: Row) => string[] }
+/** order: thứ tự cố định của các giá trị (không có thì sắp theo số món, nhiều trước). */
+export interface Filter { key: string; label: string; get?: (r: Row) => string[]; order?: string[] }
 export interface Sort { id: string; label: string; cmp: (a: Row, b: Row) => number }
 
 export interface Section {
@@ -96,7 +98,8 @@ export const SECTIONS: Section[] = [
     subtitle: (r, t) => [tv(r, 'kitchenware', t), r.strength ? `+${r.strength} thể lực` : ''].filter(Boolean).join(' · '),
     filters: [Q, { key: 'category', label: 'Phân loại' }, { key: 'type', label: 'Kiểu món' }, { key: 'kitchenware', label: 'Dụng cụ nấu' },
       { key: 'cuisine', label: 'Ẩm thực' }, { key: 'effect', label: 'Hiệu ứng' },
-      { key: 'ingredient', label: 'Nguyên liệu', get: (r) => ingredientsOf(r).flat() }],
+      { key: 'ingredient', label: 'Nguyên liệu', get: (r) => ingredientsOf(r).flat() },
+      { key: 'cap', label: 'Cấp nấu ăn', order: COOK_TIERS.map(tierFilterLabel), get: (r) => { const c = tierOf(r); return c ? [tierFilterLabel(c)] : []; } }],
     sorts: [SORT_NUM, SORT_NAME, { id: 'the-luc', label: 'Thể lực nhiều nhất', cmp: (a, b) => (Number(b.strength) || 0) - (Number(a.strength) || 0) || byName(a, b) }, SORT_QUALITY],
     details: [NUMBER, { label: 'Phân loại', key: 'category' }, { label: 'Kiểu món', key: 'type' }, { label: 'Dụng cụ nấu', key: 'kitchenware' },
       { label: 'Thể lực', get: (r) => (r.strength ? `+${r.strength}` : '') }, { label: 'Hiệu ứng', key: 'effect' },

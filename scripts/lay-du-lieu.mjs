@@ -294,6 +294,28 @@ async function resolveFiles(names) {
   return out;
 }
 
+/**
+ * Bảng "Cooking Skill" trên trang wiki "Cooking": dòng "! colspan=… | Danh hiệu" mở một nhóm cấp,
+ * dòng "| cấp || EXP lên cấp || EXP cộng dồn || mở khoá (cách bằng <br>)". Trả [{ level, next, total, unlock: [], title }].
+ */
+function parseCookingSkill(text) {
+  const sec = text.split(/^==\s*Cooking Skill\s*==\s*$/m)[1]?.split(/^==[^=]/m)[0] ?? '';
+  const out = [];
+  let title = '';
+  for (const line of sec.split('\n')) {
+    const head = /^!\s*colspan[^|]*\|\s*(.+)$/.exec(line);
+    if (head) { title = cleanWiki(head[1]).trim(); continue; }
+    if (!/^\|\s*\d/.test(line)) continue;
+    const cells = line.replace(/^\|/, '').split('||').map((c) => c.trim());
+    const num = (c) => (/^\d+$/.test(c) ? Number(c) : null);
+    out.push({
+      level: Number(cells[0]), next: num(cells[1]), total: num(cells[2]), title,
+      unlock: (cells[3] ?? '').split(/<br\s*\/?>/i).map((u) => cleanWiki(u).trim()).filter(Boolean),
+    });
+  }
+  return out;
+}
+
 /** { tên trang: tên trang đích } cho các trang là trang chuyển hướng (món đã đổi tên). */
 async function fetchRedirects(titles) {
   const out = {};
@@ -598,11 +620,12 @@ async function main() {
   //       (wiki không có bảng Bucket cho tên ngôn ngữ khác; ô trống thì bỏ — web dùng tên tạm dịch ở public/dich/vi-ten.json).
   //     - nau-an.json: { icons: { nhóm / dụng cụ: tên file icon } } — nguyên liệu dạng nhóm (Fruit, Meat (Type)…) không phải món,
   //       icon wiki là "<tên> Icon.png" (bỏ đuôi " (Type)" nếu cần); nhóm chưa có icon thì lấy icon nhóm lớn (Blue Fruit → Fruit).
+  //       + skill: bảng "Cooking Skill" của trang wiki "Cooking" (cấp, EXP, mở khoá gì, danh hiệu từng nhóm cấp) — đọc lỗi thì giữ bảng cũ.
   try {
     const itemNames = new Set(data.items.map((r) => r.page_name));
     const options = [...new Set(data.dishes.flatMap((d) => (d.ingredients ?? []).flatMap((i) => i.options)))];
     const titles = [...data.dishes.map((d) => d.page_name), ...options.filter((o) => itemNames.has(o))];
-    const texts = await fetchWikitext(titles);
+    const texts = await fetchWikitext([...titles, 'Cooking']);
     const vi = {};
     for (const t of titles) {
       const v = texts[t] ? cleanWiki(parseTemplate(texts[t], 'Other Languages')?.vi ?? '') : '';
@@ -625,7 +648,14 @@ async function main() {
       if (f) icons[g] = files[f] || f; else noIcon.push(g);
     }
     if (noIcon.length) console.log(`  nấu ăn: chưa có icon cho ${noIcon.join(', ')}`);
-    if (writeJson(path.join(OUT, 'nau-an.json'), { icons: Object.fromEntries(Object.entries(icons).sort(([a], [b]) => a.localeCompare(b))) })) changed.push('nau-an');
+    const nauFile = path.join(OUT, 'nau-an.json');
+    let skill = texts.Cooking ? parseCookingSkill(texts.Cooking) : [];
+    if (skill.length < 5) {
+      warnings.push(`nấu ăn: không đọc được bảng Cooking Skill (${skill.length} cấp) — giữ bảng cũ`);
+      skill = readJson(nauFile, {}).skill ?? [];
+    }
+    counts['cap-nau-an'] = skill.length;
+    if (writeJson(nauFile, { icons: Object.fromEntries(Object.entries(icons).sort(([a], [b]) => a.localeCompare(b))), skill })) changed.push('nau-an');
   } catch (e) {
     warnings.push(`nấu ăn (tên Việt / icon): lỗi ${e.message} — giữ bản cũ`);
   }

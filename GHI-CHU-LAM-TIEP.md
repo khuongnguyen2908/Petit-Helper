@@ -124,6 +124,12 @@
   > mục `tam` (AI tạm dịch, web hiện dấu * kèm giải thích). Lúc ghi wiki mới có 4 / 160 tên chính thức, còn lại là tên tạm.
   Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`). 05/12/2026 đã thêm 4 tên từ ảnh hướng dẫn Yunguo
   người dùng gửi: Cơm Chiên Rau Củ Của Bà, Sinh Tố Đá Bào Táo Tre, Khúc Tre (Bamboo Log), Bột (Dough) — viết hoa chữ đầu như tên chính thức. Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
+  Cấp nấu ăn (05/12/2026): script bước 3f đọc thêm bảng "Cooking Skill" của trang wiki "Cooking" → `nau-an.json` mục `skill`
+  (cấp, EXP lên cấp, EXP cộng dồn, mở khoá, danh hiệu nhóm cấp; đọc lỗi thì giữ bảng cũ). Wiki chỉ ghi mỗi cấp mở thêm BAO NHIÊU món,
+  không ghi món nào → web chia theo nhóm cấp từ phân loại món (`src/lib/cap-nau-an.ts`, `COOK_TIERS`): Cấp 1–4 = Everyday,
+  5–7 = Signature, 8–9 = Banquet, Món bí truyền (Secret) không có trong bảng cấp → nhóm "không theo cấp". Wiki đổi mốc cấp thì sửa `from` / `to` ở đó.
+  Trang Nấu ăn: nhóm theo cấp, nút lọc `?cap=1-4|5-7|8-9|bi-truyen`, bảng cấp thu gọn ở đầu (chữ mở khoá dịch bằng `unlockVi`, EN giữ nguyên).
+  Danh sách Món ăn có bộ lọc "Cấp nấu ăn" (`?cap=Cấp 1–4`…); bộ lọc có thể khai `order` (thứ tự cố định) trong `sections.ts`.
   Ảnh: icon nhóm, nguyên liệu tải chập chờn trong khung xem trước của app (ô chữ cái) — kiểm bằng curl, đều 200.
 - Quà tặng hàng xóm bằng hình (05/12/2026, theo ảnh hướng dẫn trong game người dùng gửi): chi tiết hàng xóm có khối "Quà tặng"
   (Rất thích / Thích / Không thích) thay 3 dòng chữ cũ, rồi "Phần thưởng Keepsakes" (giai đoạn, ảnh, số lượng, giá Footprint) và "Bond Talent"

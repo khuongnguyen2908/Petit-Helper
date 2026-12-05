@@ -111,7 +111,9 @@ export function Collection({ section, selected, query }: { section: Section; sel
       }
       for (const v of sel[f.key] ?? []) if (!counts.has(v)) counts.set(v, 0);
       const entries = [...counts.entries()].sort((a, b) =>
-        f.key === 'quality' ? qualityRank(a[0]) - qualityRank(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0]));
+        f.key === 'quality' ? qualityRank(a[0]) - qualityRank(b[0])
+          : f.order ? f.order.indexOf(a[0]) - f.order.indexOf(b[0])
+          : b[1] - a[1] || a[0].localeCompare(b[0]));
       return { filter: f, entries };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps

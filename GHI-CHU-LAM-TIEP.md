@@ -1,4 +1,4 @@
-# Ghi chú làm tiếp (cập nhật 04/12/2026)
+# Ghi chú làm tiếp (cập nhật 07/12/2026)
 
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
@@ -42,6 +42,11 @@
   (Hexia 3, Taffeh 4 gồm Canna, đảo Islet 6). Loài = hoa nối nhau qua công thức, gộp nhánh cùng tên; vùng = nguồn wiki của màu gốc.
   Tên bố mẹ wiki gõ sai ("Fuschia Moss Rose") → script đổi sang tên gần giống, in dòng báo. Nhãn "Vùng núi" = danh sách tay `MOUNTAIN_FLOWERS` (theo người chơi).
   Bảng chi tiết hoa (Vật phẩm) có "Lai từ" / "Dùng để lai ra".
+- Hình xếp ô (07/12/2026, `Layouts` trong `HoaLai.tsx`, trường `xepO` của mẹo): "3 kiểu xếp hoa để lai" (ô chữ A / B, theo người chơi — từ ảnh tiếng Thái
+  người dùng gửi, vẽ lại) = hằng `XEP_HOA` trong meo.ts, dùng cả ở ô gập "Cách xếp hoa để lai" đầu trang Lai hoa. Nhóm Mẹo cuối
+  "Trồng rau quả: tươi tốt, kì dị, Dreamcrown" theo trang wiki **Crops**, ví dụ dùng Corn vì 4 dạng nhìn khác nhau rõ nhất (cà rốt kì dị / Dreamcrown gần giống nhau)
+  (Plump = cùng loại sát nhau, Strange = khác loại, Dreamcrown = 2×3,
+  kỹ năng trồng trọt cấp 6). Mẹo cũ "Thu hoạch hết cây kì dị…" đã sửa cấp 12 (video) → cấp 6 (wiki).
   Trang Mẹo: mỗi mẹo thu gọn (bấm mở), nút Mở hết / Thu hết, ô lọc `?q=` trên đường dẫn (không dấu cũng khớp), số mẹo giữ số gốc (`data-n`).
   Hỏi đáp (03/12/2026): nhóm "Hướng dẫn cho người mới" của Mẹo chuyển sang thành 5 câu (Bắt đầu chơi, Dùng Petit Helper);
   câu hỏi có thể kèm `table`, `after`, `anh` (bảng / ảnh dùng chung `RichTable`, `RichImage`). Câu mới: viết lại bằng lời mình, ghi `nguon` nếu có link.

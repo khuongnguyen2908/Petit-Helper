@@ -11,16 +11,28 @@
  * Mẹo có thể kèm bảng: `table` (hàng đầu `head`, các hàng `rows`; ô viết được [[Tên]] và **đậm**) và `after` (chữ dưới bảng).
  * Mẹo hoa có thể kèm hình vẽ bằng icon wiki (src/components/HoaLai.tsx): `nhomHoa` (hoa theo thiên hà),
  * `loaiHoa` (hạt + công thức lai), `luoi` (ô 3×3 trước / sau), `mau` (hệ màu nhuộm). Tên hoa viết đúng tên wiki thì mới có icon.
+ * `xepO` (Layouts): các kiểu xếp ô — ô 'A' / 'B', tên món (icon) hoặc null (ô trống); `ra` = món tạo ra. Dùng cho hoa lẫn rau quả.
  */
 
 import type { RichTableData } from '../components/RichText';
-import type { ColorFamilyData, FlowerGridData, FlowerGroupData, FlowerSpeciesData } from '../components/HoaLai';
+import type { ColorFamilyData, FlowerGridData, FlowerGroupData, FlowerSpeciesData, LayoutData } from '../components/HoaLai';
 
 export interface Tip {
   title: string; text: string; table?: RichTableData; after?: string;
-  nhomHoa?: FlowerGroupData[]; loaiHoa?: FlowerSpeciesData[]; luoi?: FlowerGridData; mau?: ColorFamilyData[];
+  nhomHoa?: FlowerGroupData[]; loaiHoa?: FlowerSpeciesData[]; luoi?: FlowerGridData; mau?: ColorFamilyData[]; xepO?: LayoutData;
 }
 export interface TipGroup { title: string; blurb?: string; nguon?: string; tenNguon?: string; tips: Tip[] }
+
+/** 3 kiểu xếp hoa để lai (theo người chơi) — dùng ở mẹo hoa và đầu trang Lai hoa. */
+export const XEP_HOA: LayoutData = {
+  hinh: [
+    { ten: '1. Cơ bản (nên dùng)', ghiChu: 'Dễ tưới, hoa mọc rõ, ra hoa mới nhanh.', o: ['A', 'B', 'A', 'B', 'A', 'B', 'A', 'B', 'A'] },
+    { ten: '2. Bỏ trống ô giữa cạnh', ghiChu: 'Dễ ra biến thể.', o: ['A', null, 'A', null, 'B', null, 'A', null, 'A'] },
+    { ten: '3. Bỏ trống 4 góc', ghiChu: 'Dễ ra màu mới.', o: [null, 'A', null, 'A', 'B', 'A', null, 'A', null] },
+  ],
+  chuThich: 'A, B = hai bông trong công thức.',
+  viDu: [['A', 'Pink Mooncycle Rose'], ['B', 'Blue Mooncycle Rose']],
+};
 
 export const TIP_GROUPS: TipGroup[] = [
   {
@@ -158,8 +170,8 @@ export const TIP_GROUPS: TipGroup[] = [
         text: 'Đơn giao hàng (video gọi là "đơn hàng sao"): nhận đơn, nấu món, đem giao trên hành tinh mình hoặc hành tinh người khác. Rất đơn giản mà được nhiều xu. Bỏ quên thì dễ thiếu xu rồi phải bán đồ.\n(Theo video, chưa rõ tên tiếng Anh.)',
       },
       {
-        title: 'Thu hoạch hết cây trồng lạ và cây tươi tốt',
-        text: 'Cây trồng có nhiều dạng. Dạng lạ (dị thường) và dạng tươi tốt nên giữ lại một ít, vì chúng dùng để làm cây khổng lồ Dreamcrown (ví dụ [[Dreamcrown Carrot]]). Theo video, cấp trồng trọt 12 mới làm được Dreamcrown. Trước đó cứ thu hoạch, nhưng nhớ chừa lại.\n(Theo video, chưa đối chiếu wiki.)',
+        title: 'Thu hoạch hết cây kì dị và cây tươi tốt',
+        text: 'Cây trồng có nhiều dạng. Dạng kì dị và dạng tươi tốt nên giữ lại một ít, vì chúng dùng để làm cây khổng lồ Dreamcrown (ví dụ [[Dreamcrown Carrot]]). Theo wiki, kỹ năng trồng trọt cấp 6 mới làm được Dreamcrown. Trước đó cứ thu hoạch, nhưng nhớ chừa lại.\nCách trồng ra từng dạng: xem [[#/meo?q=kỹ%20năng%20trồng%20trọt|nhóm Trồng rau quả]].\n(Lời khuyên giữ lại theo video.)',
       },
       {
         title: 'Bán quần áo trùng',
@@ -305,6 +317,12 @@ export const TIP_GROUPS: TipGroup[] = [
         after: 'Theo người chơi:\n**Ô chéo cũng tính**: cả 8 ô xung quanh, kể cả ô chéo, đều tính là đứng cạnh nhau.\n**Phải chừa ô trống**: hoa mới chỉ mọc vào ô trống. Mỗi cụm 3×3 nên đứng riêng, đừng trồng kín thành mảng lớn.\n**Nhờ bạn bè tưới**: tỉ lệ ra màu mới cao hơn. Trời mưa hay tuyết thì không cần tự tưới.\n**Thu hoa khoảng ngày thứ 3**: trồng ngày 1 thì khoảng ngày 3 hái được.',
       },
       {
+        title: '3 kiểu xếp hoa để lai',
+        text: 'Theo người chơi (wiki chưa ghi): có 3 kiểu xếp hay dùng. Kiểu nào cũng cần chừa ô trống xung quanh để hoa mới có chỗ mọc.',
+        xepO: XEP_HOA,
+        after: 'Kiểu 1 đặt kín cụm 3×3 nên phải chừa đất trống bên ngoài cụm. Kiểu 2 và 3 có sẵn ô trống bên trong.',
+      },
+      {
         title: 'Chất lượng hoa: càng cao càng đỡ tốn',
         text: 'Hoa có 4 mức chất lượng. Hoa trồng từ hạt mua ở cửa hàng là chất lượng thường (trắng); chất lượng xanh, tím, vàng chỉ có khi lai. Chất lượng càng cao thì nhuộm càng tốn ít hoa.\n(Theo người chơi, wiki chưa ghi phần này.)',
         table: {
@@ -338,6 +356,28 @@ export const TIP_GROUPS: TipGroup[] = [
       {
         title: 'Đổi hoa chất lượng vàng lấy bọt ma thuật',
         text: 'Ở cửa hàng bọt ma thuật của Ni Ni (khu Phố Sao), đem hoa chất lượng vàng đổi lấy bọt ma thuật. Mỗi bọt = 1 lần nhuộm.\nSố lần đổi có giới hạn, làm mới theo chu kỳ, nhớ đổi kịp.\nBọt ma thuật còn có trong quà banner và bán ở cửa hàng.\nKhi nhuộm có 2 cách: "Nhuộm toàn bộ" và "Nhuộm theo từng màu"; lần nào cũng ra ngẫu nhiên 1 màu trong hệ.\n(Theo người chơi. Chưa rõ tên tiếng Anh của Ni Ni, Phố Sao, bọt ma thuật — sẽ sửa khi wiki có.)',
+      },
+    ],
+  },
+  {
+    title: 'Trồng rau quả: tươi tốt, kì dị, Dreamcrown',
+    blurb: 'Theo wiki. Ví dụ dùng Corn; loại rau quả nào cũng làm giống vậy.',
+    tips: [
+      {
+        title: 'Cây tươi tốt (Plump)',
+        text: 'Trồng nhiều cây **cùng loại** sát nhau và tưới đúng ngày thì có thể ra [[Plump Corn]]. Mở từ kỹ năng trồng trọt cấp 1. Hình chỉ là một cách xếp ví dụ, wiki chỉ ghi "trồng gần nhau".',
+        nhomHoa: [{ ten: 'Một hạt có thể ra 4 dạng (chưa kể dạng còi cọc khi quên tưới):', hoa: [['Corn', 'Corn'], ['Strange Corn', 'Strange Corn'], ['Plump Corn', 'Plump Corn'], ['Dreamcrown Corn', 'Dreamcrown Corn']] }],
+        xepO: { hinh: [{ o: Array(9).fill('Corn'), ra: 'Plump Corn' }] },
+      },
+      {
+        title: 'Cây kì dị (Strange)',
+        text: 'Trồng **khác loại** sát nhau và tưới đúng ngày thì có thể ra [[Strange Corn]]. Mở từ kỹ năng trồng trọt cấp 1. Hình chỉ là một cách xếp ví dụ.',
+        xepO: { hinh: [{ o: ['Corn', 'Cabbage', 'Corn', 'Cabbage', 'Corn', 'Cabbage', 'Corn', 'Cabbage', 'Corn'], ra: 'Strange Corn' }] },
+      },
+      {
+        title: 'Cây Dreamcrown',
+        text: 'Mở ở kỹ năng trồng trọt cấp 6. Cần vùng 2×3: hai ô giữa đặt 1 cây kì dị và 1 cây tươi tốt **cùng loại** (đào lên chuyển chỗ được), 4 ô còn lại gieo hạt mới. Thành công thì cây kì dị, cây tươi tốt và 2 hạt biến thành 1 cây Dreamcrown to 4 ô, chất lượng cao nhất.',
+        xepO: { hinh: [{ o: ['Corn Seeds', 'Strange Corn', 'Corn Seeds', 'Corn Seeds', 'Plump Corn', 'Corn Seeds'], ra: 'Dreamcrown Corn' }] },
       },
     ],
   },

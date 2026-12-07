@@ -6,6 +6,7 @@ import { Img } from './ui';
  * - FlowerGroups: hàng hoa theo thiên hà.
  * - FlowerSpecies: hạt mua được + công thức lai của một loài.
  * - FlowerGrid: ô 3×3 trước / sau khi lai.
+ * - Layouts: các kiểu xếp ô (chữ A / B hoặc icon) để lai hoa, ra rau quả Plump / Strange / Dreamcrown.
  * - ColorFamilies: các hệ màu nhuộm, mỗi hệ 6 sắc.
  */
 
@@ -118,6 +119,72 @@ export function FlowerGrid({ grid, resolver }: { grid: FlowerGridData; resolver:
   );
 }
 
+/**
+ * Hình cách xếp ô (mẹo hoa + rau quả, đầu trang Lai hoa): vài lưới đặt cạnh nhau.
+ * Mỗi ô: 'A' / 'B' (ô chữ), tên món (icon wiki, bấm mở trang món) hoặc null (ô trống, vẽ mờ).
+ * `cot` = số cột (mặc định 3), `ra` = món tạo ra (hiện sau mũi tên), `ten` / `ghiChu` = chữ dưới lưới.
+ * `chuThich` + `viDu` [chữ ô, tên món] hiện dưới cả hình.
+ */
+export interface LayoutPicData { ten?: string; ghiChu?: string; cot?: number; o: (string | null)[]; ra?: string }
+export interface LayoutData { hinh: LayoutPicData[]; chuThich?: string; viDu?: [string, string][] }
+
+const isLetter = (c: string) => c.length <= 2;
+
+function LayoutCell({ c, resolver }: { c: string | null; resolver: Resolver }) {
+  if (!c) return <span className="flower-cell empty layout-empty" />;
+  if (isLetter(c)) return <span className={`flower-cell layout-letter layout-${c.toLowerCase()}`}>{c}</span>;
+  const to = resolver.resolve(c);
+  const img = <Img file={resolver.entry(c)?.[2]} size={48} alt={c} />;
+  return to ? <a className="flower-cell" href={to} title={c}>{img}</a> : <span className="flower-cell" title={c}>{img}</span>;
+}
+
+export function Layouts({ data, resolver }: { data: LayoutData; resolver: Resolver }) {
+  return (
+    <figure className="flower-box layout-pic">
+      <div className="layout-row">
+        {data.hinh.map((h, k) => (
+          <div key={k} className="layout-item">
+            <div className="layout-grids">
+              <div className="flower-grid" style={{ gridTemplateColumns: `repeat(${h.cot ?? 3}, 52px)` }}>
+                {h.o.map((c, i) => <LayoutCell key={i} c={c} resolver={resolver} />)}
+              </div>
+              {h.ra && (
+                <>
+                  <div className="flower-grid-arrow">→</div>
+                  <Flower name={h.ra} resolver={resolver} />
+                </>
+              )}
+            </div>
+            {h.ten && <div className="layout-name">{h.ten}</div>}
+            {h.ghiChu && <div className="layout-note">{h.ghiChu}</div>}
+          </div>
+        ))}
+      </div>
+      {(data.chuThich || data.viDu) && (
+        <figcaption className="layout-legend">
+          {data.chuThich}
+          {data.viDu && (
+            <>
+              {' '}Ví dụ:{' '}
+              {data.viDu.map(([k, name], i) => {
+                const to = resolver.resolve(name);
+                const inner = <><Img file={resolver.entry(name)?.[2]} size={28} alt="" className="layout-ex-icon" />{name}</>;
+                return (
+                  <span key={k} className="layout-ex-item">
+                    <b className={`layout-key layout-${k.toLowerCase()}`}>{k}</b> ={' '}
+                    {to ? <a className="layout-ex" href={to}>{inner}</a> : <span className="layout-ex">{inner}</span>}
+                    {i < data.viDu!.length - 1 ? ',' : '.'}
+                  </span>
+                );
+              })}
+            </>
+          )}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 /** Hệ màu nhuộm: tên hệ + 6 mã màu (đo từ ảnh minh hoạ), `ghiChu` hiện cạnh tên. */
 export interface ColorFamilyData { ten: string; mau: string[]; ghiChu?: string }
 
@@ -137,8 +204,10 @@ export function ColorFamilies({ list }: { list: ColorFamilyData[] }) {
 }
 
 /** Tên hoa trong hình — đưa vào chữ lọc của trang Mẹo. */
-export function flowerWords(t: { nhomHoa?: FlowerGroupData[]; loaiHoa?: FlowerSpeciesData[]; mau?: ColorFamilyData[] }): string[] {
+export function flowerWords(t: { nhomHoa?: FlowerGroupData[]; loaiHoa?: FlowerSpeciesData[]; mau?: ColorFamilyData[]; xepO?: LayoutData }): string[] {
   return [
+    ...(t.xepO?.hinh ?? []).flatMap((h) => [h.ten ?? '', h.ghiChu ?? '', h.ra ?? '', ...h.o.filter((c): c is string => !!c && !isLetter(c))]),
+    ...(t.xepO?.viDu ?? []).map(([, n]) => n),
     ...(t.nhomHoa ?? []).flatMap((g) => [g.ten, ...g.hoa.flat()]),
     ...(t.loaiHoa ?? []).flatMap((s) => [s.loai, ...s.hat, ...s.cong.flat()]),
     ...(t.mau ?? []).map((f) => f.ten),

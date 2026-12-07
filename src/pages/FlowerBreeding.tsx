@@ -4,7 +4,8 @@ import { go, href, withQuery } from '../lib/router';
 import { useResolver } from '../lib/links';
 import { useBreeding, REGIONS } from '../lib/lai-hoa';
 import { BREED_SECTION } from '../sections';
-import { FlowerSpecies } from '../components/HoaLai';
+import { FlowerSpecies, Layouts } from '../components/HoaLai';
+import { XEP_HOA } from '../noi-dung/meo';
 import { Img, Loading, ErrorBox } from '../components/ui';
 
 /**
@@ -41,6 +42,12 @@ export function FlowerBreeding({ query }: { query: URLSearchParams }) {
           </p>
         </div>
       </div>
+
+      <details className="panel skill-box breed-howto">
+        <summary><b>Cách xếp hoa để lai</b></summary>
+        <p className="muted">Theo người chơi, wiki chưa ghi.</p>
+        <Layouts data={XEP_HOA} resolver={resolver} />
+      </details>
 
       <div className="toolbar">
         <label className="field grow">

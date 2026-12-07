@@ -6,7 +6,7 @@ import { TIPS_SECTION } from '../sections';
 import { TIP_GROUPS, type Tip } from '../noi-dung/meo';
 import { Img } from '../components/ui';
 import { RichText, RichTable, plainText } from '../components/RichText';
-import { ColorFamilies, FlowerGrid, FlowerGroups, FlowerSpecies, flowerWords } from '../components/HoaLai';
+import { ColorFamilies, FlowerGrid, FlowerGroups, FlowerSpecies, Layouts, flowerWords } from '../components/HoaLai';
 
 /** Chữ cả mẹo (tiêu đề, nội dung, bảng, tên hoa trong hình, ghi chú) — dùng để lọc. */
 const tipText = (t: Tip) =>
@@ -85,6 +85,7 @@ export function Tips({ query }: { query: URLSearchParams }) {
                     {t.loaiHoa && <FlowerSpecies list={t.loaiHoa} resolver={resolver} />}
                     {t.luoi && <FlowerGrid grid={t.luoi} resolver={resolver} />}
                     {t.mau && <ColorFamilies list={t.mau} />}
+                    {t.xepO && <Layouts data={t.xepO} resolver={resolver} />}
                     {t.after && <div className="tip-after"><RichText text={t.after} resolver={resolver} /></div>}
                   </div>
                 </details>

@@ -14,7 +14,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 |---|---|---|
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
-| 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI | Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
+| 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI, chép tên từ ảnh game | Chép công thức / tên từ ảnh game người chơi chia sẻ; Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -138,6 +138,13 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Lần sau tránh bằng cách: trạng thái người dùng muốn giữ khi Back / gửi link thì để trên đường dẫn; thử Back sau mỗi thao tác mở / đóng.
 
 ## 3. Dịch tiếng Việt
+
+### Chép công thức / tên từ ảnh game người chơi chia sẻ (bài Facebook) [đã đưa vào kho]
+- Ngày: 09/12/2026
+- Chuyện gì xảy ra: người dùng gửi bài FB 17 ảnh sách công thức trong game bản Việt, nhờ cập nhật hết công thức; ảnh nhỏ, vài ảnh bị cắt.
+- Cách làm đã chạy: đọc ảnh theo bài "Đọc ảnh trong bài Facebook" trong kho; chép ra file nháp `tên | loại | nguyên liệu | hiệu ứng`;
+  so với dishes.json bằng script (khớp tên Việt → tên Anh), không so bằng mắt — script tìm ra thêm món lệch mà đọc tay bỏ sót.
+- Chữ đọc chưa chắc / ảnh cắt: ghi lại trong GHI-CHU và nhờ người dùng xem; tên ảnh mới khác tên đã xác nhận trước thì hỏi trước khi đổi.
 
 ### Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho]
 - Ngày: 03/12/2026

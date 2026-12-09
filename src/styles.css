@@ -653,6 +653,7 @@ img.img-missing.list-img { opacity: .85; }
 
 /* Công thức nấu ăn bằng icon (components/NauAn.tsx, trang #/nau-an) */
 .cook-recipe { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 2px; }
+.cook-game-note { margin: 6px 0 0; }
 .cook-slot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--soft); }
 .cook-options { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 2px; max-width: 280px; }
 .cook-or { align-self: center; padding: 0 2px; font-size: .72rem; font-weight: 700; color: var(--muted); }

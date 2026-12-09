@@ -5,12 +5,14 @@ import { useResolver } from '../lib/links';
 import { useT, useNames, useLang } from '../lib/lang';
 import { COOK_SECTION } from '../sections';
 import { COOK_TIERS, tierOf, unlockVi, type SkillLevel } from '../lib/cap-nau-an';
-import { DishRecipe, slotsOf, useCookIcons } from '../components/NauAn';
+import { DishRecipe, slotsOf, useCookIcons, useEffectText } from '../components/NauAn';
+import { MON_ANH_GAME } from '../noi-dung/mon-anh-game';
 import { Ten, TAM_TITLE } from '../components/Ten';
 import { Img, QualityPill, Loading, ErrorBox } from '../components/ui';
 
 /**
  * Trang Nấu ăn (#/nau-an): công thức mọi món vẽ bằng icon, chia theo nhóm cấp kỹ năng nấu ăn (src/lib/cap-nau-an.ts).
+ * Cuối trang: món wiki chưa có, chép từ ảnh sách công thức trong game (noi-dung/mon-anh-game.ts).
  * Lọc trên đường dẫn: ?q= (tên món / nguyên liệu, tiếng Anh hoặc tiếng Việt), ?dc= (dụng cụ nấu), ?cap= (nhóm cấp) — như trang Lai hoa.
  */
 export function Cooking({ query }: { query: URLSearchParams }) {
@@ -60,6 +62,15 @@ export function Cooking({ query }: { query: URLSearchParams }) {
       .map(([id, rows]) => [COOK_TIERS.find((x) => x.id === id), rows.sort((a, b) => (Number(a.number) || 999) - (Number(b.number) || 999) || a.page_name.localeCompare(b.page_name))] as const);
   }, [shown]);
   const noRecipe = (data ?? []).filter((r) => !slotsOf(r).length);
+  const et = useEffectText();
+  // Món chỉ có trong ảnh game: ẩn khi wiki đã có món cùng tên Việt; không có dụng cụ / cấp nên ẩn khi đang lọc theo dụng cụ / cấp
+  const gameOnly = useMemo(() => {
+    if (tool || cap) return [];
+    const onWiki = new Set((data ?? []).map((r) => names(r.page_name)?.vi).filter(Boolean));
+    return MON_ANH_GAME.filter((m) => !onWiki.has(m.vi) &&
+      (!needle || fold([m.vi, ...m.nl.flatMap((s) => s.options).map(words)].join(' ')).includes(needle)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, tool, cap, needle, names]);
   const skill = nau?.skill ?? [];
   const titleOf = (from: number | null) => skill.find((s) => s.level === from)?.title;
 
@@ -106,7 +117,7 @@ export function Cooking({ query }: { query: URLSearchParams }) {
         <>
           <p className="muted">
             {needle || tool || cap
-              ? (shown.length ? `${shown.length} / ${withRecipe.length} công thức khớp.` : 'Không có công thức nào khớp.')
+              ? (shown.length ? `${shown.length} / ${withRecipe.length} công thức khớp.` : gameOnly.length ? 'Không có món nào của wiki khớp — xem nhóm món theo ảnh game bên dưới.' : 'Không có công thức nào khớp.')
               : `${withRecipe.length} công thức nấu ăn.`}
           </p>
           {groups.map(([tier, rows]) => (
@@ -115,7 +126,7 @@ export function Cooking({ query }: { query: URLSearchParams }) {
                 {tier ? (tier.from ? `${tier.label} · ${tier.dish}` : `${tier.dish} · ${tier.label.toLowerCase()}`) : 'Chưa rõ phân loại'}
                 {' '}<span className="muted small">({rows.length} món{tier?.from && titleOf(tier.from) ? ` · danh hiệu ${titleOf(tier.from)}` : ''})</span>
               </h2>
-              {tier && !tier.from && <p className="muted small">Bảng cấp kỹ năng nấu ăn của wiki không nhắc món bí truyền — cách học món ghi ở trang từng món (nếu wiki có).</p>}
+              {tier && !tier.from && <p className="muted small">Bảng cấp kỹ năng nấu ăn của wiki không nhắc món Bí Quyết — cách học món ghi ở trang từng món (nếu wiki có).</p>}
               <div className="cook-list">
                 {rows.map((r) => (
                   <div key={r.page_name} className="cook-card">
@@ -133,6 +144,28 @@ export function Cooking({ query }: { query: URLSearchParams }) {
               </div>
             </section>
           ))}
+          {gameOnly.length > 0 && (
+            <section className="panel">
+              <h2>Món chưa có trên wiki (theo ảnh game) <span className="muted small">({gameOnly.length} món)</span></h2>
+              <p className="muted small">Wiki chưa có trang các món này. Tên và công thức chép từ ảnh sách công thức trong game do người chơi chia sẻ (nhóm Facebook Petit Planet Vietnamese, 12/2026); món nào ảnh bị cắt thì ghi "chưa rõ".</p>
+              <div className="cook-list">
+                {gameOnly.map((m) => (
+                  <div key={m.vi} className="cook-card">
+                    <div className="cook-dish">
+                      <Img size={64} alt={m.vi} className="cook-dish-img" missing="gardevoir" />
+                      <span className="cook-dish-text">
+                        <span className="cook-dish-name">{m.vi}</span>
+                        <span className="muted small">{[m.loai, m.hieuUng ? et(m.hieuUng) : ''].filter(Boolean).join(' · ')}</span>
+                      </span>
+                    </div>
+                    {m.nl.length
+                      ? <DishRecipe row={{ page_name: m.vi, ingredients: m.nl }} resolver={resolver} onGroup={(g) => { setText(g); setParams({ q: g }); }} />
+                      : <p className="muted small">Không cố định nguyên liệu.</p>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           {!needle && !tool && !cap && noRecipe.length > 0 && (
             <p className="muted small">
               Wiki chưa ghi công thức của {noRecipe.length} món:{' '}

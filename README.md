@@ -31,8 +31,9 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
 - **Mẹo**: mẹo khởi đầu, mẹo ngày ra mắt, mẹo nên biết, 24 sai lầm người mới nên tránh, trồng / lai / nhuộm hoa (có hình 3 kiểu xếp hoa), trồng rau quả tươi tốt / kì dị / Dreamcrown; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
 - **Nấu ăn**: công thức mọi món bằng hình (dụng cụ, nguyên liệu, nhóm nguyên liệu, độ hiếm cần có), chia theo cấp kỹ năng nấu ăn
-  (Cấp 1–4 / 5–7 / 8–9 / món bí truyền), có bảng cấp; lọc theo cấp / món / nguyên liệu / dụng cụ.
-  Món ăn và nguyên liệu có tên tiếng Việt (tên chính thức từ wiki; chưa có thì tên tạm dịch, dấu *), tìm được bằng cả tên Việt.
+  (Cấp 1–4 / 5–7 / 8–9 / Bí Quyết), có bảng cấp; lọc theo cấp / món / nguyên liệu / dụng cụ.
+  Món ăn và nguyên liệu có tên tiếng Việt (tên chính thức từ wiki hoặc ảnh sách công thức trong game; chưa có thì tên tạm dịch, dấu *), tìm được bằng cả tên Việt.
+  Món ảnh game ghi khác wiki có dòng "Ảnh game ghi: …"; cuối trang có nhóm món wiki chưa có (chép từ ảnh game).
 - **Lai hoa**: công thức lai của mọi loài hoa (Hexia, Taffeh, đảo Islet), lấy từ wiki mỗi ngày, có ô lọc theo tên hoa. Ô **Cách xếp hoa để lai** ở đầu trang (bấm để mở).
   Bấm một bông hoa ở mục Vật phẩm cũng thấy "Lai từ" và "Dùng để lai ra".
 - **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ, bảng chọn thiên hà Hexia / Taffeh), bấm vào câu hỏi để xem trả lời;

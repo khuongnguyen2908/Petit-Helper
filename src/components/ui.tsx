@@ -31,9 +31,9 @@ export function Img({ file, size, alt, className, missing = 'letter' }: { file?:
   );
 }
 
-export function QualityPill({ q }: { q: unknown }) {
+export function QualityPill({ q, label }: { q: unknown; label?: string }) {
   if (!q) return null;
-  return <span className={`pill q-${qualityTone(q)}`}>{String(q)}</span>;
+  return <span className={`pill q-${qualityTone(q)}`}>{label ?? String(q)}</span>;
 }
 
 export function CollectButton({ section, name, compact }: { section: string; name: string; compact?: boolean }) {

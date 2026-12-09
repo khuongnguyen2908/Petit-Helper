@@ -1,4 +1,4 @@
-# Ghi chú làm tiếp (cập nhật 07/12/2026)
+# Ghi chú làm tiếp (cập nhật 09/12/2026)
 
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
@@ -126,15 +126,25 @@
   `src/components/Ten.tsx`); EN: như cũ. Tìm kiếm (`#/tim`), danh sách Món ăn, bộ lọc Nguyên liệu tìm được bằng cả hai tên.
   Thứ tự ưu tiên (`useNames` trong `src/lib/lang.tsx`): `public/data/ten-vi.json` (tên chính thức từ ô "Other Languages" → vi của trang wiki,
   script bước 3f lấy mỗi ngày; giữ file cũ nếu tụt hơn nửa) > `public/dich/vi-ten.json` mục `game` (tên người dùng xác nhận từ ảnh game)
-  > mục `tam` (AI tạm dịch, web hiện dấu * kèm giải thích). Lúc ghi wiki mới có 4 / 160 tên chính thức, còn lại là tên tạm.
-  Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`). 05/12/2026 đã thêm 4 tên từ ảnh hướng dẫn Yunguo
-  người dùng gửi: Cơm Chiên Rau Củ Của Bà, Sinh Tố Đá Bào Táo Tre, Khúc Tre (Bamboo Log), Bột (Dough) — viết hoa chữ đầu như tên chính thức. Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
+  > mục `tam` (AI tạm dịch, web hiện dấu * kèm giải thích).
+  Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`), viết hoa chữ đầu như tên chính thức. Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
+  **Ảnh sách công thức trong game** (09/12/2026, bài FB nhóm Petit Planet Vietnamese người dùng gửi, 17 ảnh, ~166 món): mục `game` có tên chính thức
+  của 117 / 118 món wiki (còn Grilled Shrimp & Lobster Fruit Platter: không thấy trong ảnh) + 49 nguyên liệu / nhóm (Cá Nước Ngọt, Đồ Chay = Produce,
+  Món Thịt = Meat (Type)…). Hai tên đổi theo ảnh này: Đá Xay Táo Tre, Cơm Chiên Rau Củ Bà Nấu. Đọc chưa chắc (chữ nhỏ): Súp Tôm Cá Đẹp Trai,
+  Trứng Hấp Nhum Biển Nồi Gai, Súp Cà Chua Măng Đến Đỏ; ghép chưa chắc: Salad Rau Củ = Field & Orchard Salad.
+  Từ điển chữ ngắn theo game: hiệu ứng (Mighty Strike = Chặt Phá Mạnh Tay, Power Spread = Gieo Rắc Mạnh Mẽ, Quick Tilling = Xới Đất Nhanh,
+  Angler's Strength = Sức Mạnh Câu Cá, Lightfoot = Bước Chân Nhẹ Nhàng, I/II/III = Bậc 1/2/3, Food Poisoning = Hương Vị Bí Ẩn), loại món
+  (Canh Súp, Món Hầm, Món Xào, Xiên Nướng, Đồ Chiên, Tráng Miệng, Đồ Uống), nhóm món (Món Chủ Đạo, Món Đãi Khách, Bí Quyết, Đại Tiệc Kỳ Tích;
+  "Món thường ngày" chưa thấy tên game). Ô nguyên liệu chế độ VI: Rare = Đặc Biệt, Stellar = Cao Cấp (`useQualityLabel` trong NauAn.tsx; độ hiếm món vẫn tiếng Anh).
+  `src/noi-dung/mon-anh-game.ts`: `KHAC_WIKI` (13 món ảnh ghi khác wiki → dòng "Ảnh game ghi: …" dưới công thức, tự ẩn khi wiki sửa khớp;
+  gồm 4 món hiệu ứng "Lan Tỏa Niềm Vui" wiki chưa có) + `MON_ANH_GAME` (48 món wiki chưa có → nhóm cuối trang Nấu ăn, tự ẩn khi có món wiki
+  cùng tên Việt; wiki thêm món mới thì thêm tên Anh → tên Việt vào mục `game`). Ảnh cắt mất bậc hiệu ứng → web ghi "Bậc ?".
   Cấp nấu ăn (05/12/2026): script bước 3f đọc thêm bảng "Cooking Skill" của trang wiki "Cooking" → `nau-an.json` mục `skill`
   (cấp, EXP lên cấp, EXP cộng dồn, mở khoá, danh hiệu nhóm cấp; đọc lỗi thì giữ bảng cũ). Wiki chỉ ghi mỗi cấp mở thêm BAO NHIÊU món,
   không ghi món nào → web chia theo nhóm cấp từ phân loại món (`src/lib/cap-nau-an.ts`, `COOK_TIERS`): Cấp 1–4 = Everyday,
-  5–7 = Signature, 8–9 = Banquet, Món bí truyền (Secret) không có trong bảng cấp → nhóm "không theo cấp". Wiki đổi mốc cấp thì sửa `from` / `to` ở đó.
+  5–7 = Signature, 8–9 = Banquet, Bí Quyết (Secret) không có trong bảng cấp → nhóm "không theo cấp". Wiki đổi mốc cấp thì sửa `from` / `to` ở đó.
   Trang Nấu ăn: nhóm theo cấp, nút lọc `?cap=1-4|5-7|8-9|bi-truyen`, bảng cấp thu gọn ở đầu (chữ mở khoá dịch bằng `unlockVi`, EN giữ nguyên).
-  Danh sách Món ăn có bộ lọc "Cấp nấu ăn" (`?cap=Cấp 1–4`…); bộ lọc có thể khai `order` (thứ tự cố định) trong `sections.ts`.
+  Danh sách Món ăn có bộ lọc "Cấp nấu ăn" (`?cap=Cấp 1–4`…, nhóm cuối đổi thành "Bí Quyết (không theo cấp)" ngày 09/12/2026); bộ lọc có thể khai `order` (thứ tự cố định) trong `sections.ts`.
   Ảnh: icon nhóm, nguyên liệu tải chập chờn trong khung xem trước của app (ô chữ cái) — kiểm bằng curl, đều 200.
 - Quà tặng hàng xóm bằng hình (05/12/2026, theo ảnh hướng dẫn trong game người dùng gửi): chi tiết hàng xóm có khối "Quà tặng"
   (Rất thích / Thích / Không thích) thay 3 dòng chữ cũ, rồi "Phần thưởng Keepsakes" (giai đoạn, ảnh, số lượng, giá Footprint) và "Bond Talent"

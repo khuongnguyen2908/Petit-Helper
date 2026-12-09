@@ -92,8 +92,17 @@ const ALIASES: Record<string, string> = {
   Others: 'Other',
   'Internal Fixtures': 'Interior Fixtures',
 };
-function normalize(_key: string, v: string): string {
-  return ALIASES[v] ?? v;
+/**
+ * Món ăn: wiki đổi chữ phân loại (12/2026) "Everyday Dishes" → "Simple", "Signature Dishes" → "Signature"…,
+ * loại "Veggie" → "Vegetarian Dish", "Mixed" → "Mixed Dish". Gộp về tên cũ để chia cấp (cap-nau-an.ts),
+ * từ điển dịch, bộ lọc và quà hàng xóm ("Veggie") vẫn chạy. Chỉ áp cho đúng trường, vì chữ ngắn có thể trùng nơi khác.
+ */
+const FIELD_ALIASES: Record<string, Record<string, string>> = {
+  category: { Simple: 'Everyday Dishes', Signature: 'Signature Dishes', Banquet: 'Banquet Dishes', Secret: 'Secret Dishes' },
+  type: { 'Vegetarian Dish': 'Veggie', 'Mixed Dish': 'Mixed' },
+};
+function normalize(key: string, v: string): string {
+  return FIELD_ALIASES[key]?.[v] ?? ALIASES[v] ?? v;
 }
 
 export function str(row: Row, key: string): string {

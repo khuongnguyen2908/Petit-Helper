@@ -760,6 +760,12 @@ async function main() {
   console.log(`\nXong sau ${((Date.now() - started) / 1000).toFixed(0)} giây, ${requestCount} yêu cầu tới wiki.`);
   console.log(changed.length ? `Có thay đổi: ${changed.join(', ')}` : 'Không có gì thay đổi.');
   if (warnings.length) console.log('Cảnh báo:\n- ' + warnings.join('\n- '));
+  // Trên GitHub Actions: in thêm dạng ::warning:: → hiện khung vàng ở trang lượt chạy, xem được không cần đăng nhập
+  // (lượt chạy vẫn xanh; trước đây lỗi lấy dữ liệu chỉ nằm trong nhật ký nên dữ liệu đứng yên mà không ai biết)
+  if (process.env.GITHUB_ACTIONS) {
+    for (const w of warnings) console.log('::warning title=Lấy dữ liệu wiki::' + w.replace(/\r?\n/g, ' ').replace(/%/g, '%25'));
+    if (!changed.length) console.log('::notice title=Lấy dữ liệu wiki::Không có gì thay đổi so với lần trước.');
+  }
   // Chữ mới từ wiki chưa có trong từ điển dịch (public/dich/) — web tạm hiện tiếng Anh; `npm run chua-dich` để lấy danh sách
   try {
     const miss = untranslated();

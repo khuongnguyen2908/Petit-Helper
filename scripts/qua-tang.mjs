@@ -35,6 +35,10 @@ function pick(rows, purity = () => 0) {
 export function buildGiftHints(dataDir = DATA) {
   const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(dataDir, f + '.json'), 'utf8')); } catch { return []; } };
   const D = Object.fromEntries(Object.keys(SECTION_OF).map((f) => [f, read(f)]));
+  // Wiki đổi tên loại món (12/2026) "Veggie" → "Vegetarian Dish", "Mixed" → "Mixed Dish"; hàng xóm vẫn ghi "Veggie".
+  // Gộp về tên cũ như web (src/lib/data.ts FIELD_ALIASES) để nhóm quà khớp và bộ lọc web mở đúng.
+  const DISH_TYPE = { 'Vegetarian Dish': 'Veggie', 'Mixed Dish': 'Mixed' };
+  D.dishes = D.dishes.map((r) => (r.type ? { ...r, type: list(r.type).map((t) => DISH_TYPE[t] ?? t) } : r));
   const neighbors = read('neighbors');
   const itemNames = new Set(Object.values(D).flat().map((r) => r.page_name));
   const values = [...new Set(neighbors.flatMap((n) => [...list(n.likes), ...list(n.dislikes)]))].sort();

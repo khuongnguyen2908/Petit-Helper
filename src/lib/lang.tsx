@@ -62,8 +62,9 @@ export function usePageDict(): Dict | null {
 }
 /**
  * Tên tiếng Việt của món (hiện có: món ăn + nguyên liệu, nhóm nguyên liệu). Game có tiếng Việt từ 04/12/2026.
- * Thứ tự ưu tiên: tên chính thức trên wiki (public/data/ten-vi.json, script lấy mỗi ngày) → tên đã đối chiếu trong game
- * (public/dich/vi-ten.json, mục "game") → tên AI tạm dịch (mục "tam", web gắn dấu * vì có thể khác tên trong game).
+ * Thứ tự ưu tiên: tên đã đối chiếu với ảnh game (public/dich/vi-ten.json, mục "game" — người dùng chọn tên theo ảnh game khi
+ * khác wiki, 09/12/2026) → tên Việt trên wiki (public/data/ten-vi.json, script lấy mỗi ngày) → tên AI tạm dịch
+ * (mục "tam", web gắn dấu * vì có thể khác tên trong game).
  */
 export interface VietName { vi: string; tam: boolean }
 type NameDict = Map<string, VietName>;
@@ -76,7 +77,7 @@ function loadNames(): Promise<NameDict> {
   ]).then(([wiki, own]) => {
     const m: NameDict = new Map();
     for (const [en, vi] of Object.entries(own.tam ?? {})) if (vi) m.set(en, { vi, tam: true });
-    for (const [en, vi] of Object.entries({ ...own.game, ...wiki })) if (vi) m.set(en, { vi, tam: false });
+    for (const [en, vi] of Object.entries({ ...wiki, ...own.game })) if (vi) m.set(en, { vi, tam: false });
     return m;
   });
   return namesPromise;

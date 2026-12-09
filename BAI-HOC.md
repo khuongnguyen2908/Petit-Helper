@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay | Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay, dữ liệu web không đổi | Lượt chạy tự động xanh mà dữ liệu đứng yên; Wiki đổi chữ phân loại làm web chia nhóm sai; Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 | 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI, chép tên từ ảnh game | Chép công thức / tên từ ảnh game người chơi chia sẻ; Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
 
@@ -28,6 +28,22 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ---
 
 ## 1. Lấy dữ liệu từ wiki
+
+### Lượt chạy tự động xanh mà dữ liệu đứng yên
+- Ngày: 09/12/2026
+- Chuyện gì xảy ra: món Tóc & trang điểm vẫn hiện Gardevoir dù wiki đã đăng ảnh từ 06/12; `meta.json` `dataUpdatedAt` đứng 04/12, Actions ngày nào cũng xanh.
+- Nguyên nhân: lấy bảng lỗi thì script "giữ bản cũ" + chỉ in cảnh báo vào nhật ký (phải đăng nhập mới đọc) → không ai thấy. Lỗi gốc ở máy GitHub chưa rõ.
+- Đã sửa thế nào: chạy tay ở máy để cập nhật; script in `::warning::` / `::notice::` khi chạy trên Actions (khung vàng ở trang run, xem không cần đăng nhập).
+- Lần sau tránh bằng cách: người dùng báo "thiếu ảnh / thiếu món" → so `dataUpdatedAt` trên web thật và giờ đăng file trên wiki (API `imageinfo` `timestamp`) trước khi sửa giao diện.
+  Bước tự động "giữ bản cũ" thì luôn phải để lại dấu thấy được (cảnh báo / annotation), không chỉ dòng log.
+
+### Wiki đổi chữ phân loại làm web chia nhóm sai
+- Ngày: 09/12/2026
+- Chuyện gì xảy ra: sau khi lấy dữ liệu mới, trang Nấu ăn gom 118 món vào "Chưa rõ phân loại"; quà "Veggie" của hàng xóm mất bộ lọc; bộ lọc hiện "Vegetarian Dish" tiếng Anh.
+- Nguyên nhân: wiki đổi giá trị "Everyday Dishes" → "Simple", "Signature Dishes" → "Signature"…, loại "Veggie" → "Vegetarian Dish"; code + từ điển so khớp tên cũ.
+- Đã sửa thế nào: `FIELD_ALIASES` trong `src/lib/data.ts` (theo trường) gộp tên mới về tên cũ; `scripts/qua-tang.mjs` gộp loại món trước khi so.
+- Lần sau tránh bằng cách: sau mỗi lần dữ liệu đổi nhiều, đếm giá trị `category` / `type` từng bảng (Counter) so với bản cũ (`git show HEAD:…`), và mở trang Nấu ăn xem số nhóm.
+  Đổi tên món tiếng Anh: so món mất / món mới theo công thức để chuyển tên Việt (`vi-ten.json` mục `game`).
 
 ### Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file)
 - Ngày: 04/12/2026

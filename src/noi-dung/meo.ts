@@ -260,9 +260,9 @@ export const TIP_GROUPS: TipGroup[] = [
             hat: ['White Daisy', 'Yellow Daisy', 'Teal Daisy'],
             nui: 'Teal Daisy',
             cong: [
-              ['White Daisy', 'Yellow Daisy', 'Champagne Daisy'],
+              ['White Daisy', 'Yellow Daisy', 'Pastel Pink Daisy'],
               ['Teal Daisy', 'Teal Daisy', 'Lime Daisy'],
-              ['Champagne Daisy', 'Lime Daisy', 'Violet Daisy'],
+              ['Pastel Pink Daisy', 'Lime Daisy', 'Violet Daisy'],
             ],
           },
         ],

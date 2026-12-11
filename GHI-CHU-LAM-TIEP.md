@@ -166,7 +166,7 @@
   "Just a moment…" (màn kiểm tra trình duyệt, xác nhận qua cảnh báo vàng lượt chạy 10/12) → script giữ bản cũ. Máy người dùng thì lấy được.
   Không lách bộ chặn. Script in `::warning::` / `::notice::` → đọc bằng API `check-runs/<job id>/annotations` (không cần đăng nhập).
   **Đã chuyển sang chạy hẹn giờ trên máy người dùng (11/12/2026, người dùng chọn):** bản sao riêng `D:\Game\Claude Project\Web\Petit Helper - tu dong`
-  (không sửa file trong đó), `scripts/tu-dong-cap-nhat.ps1 -Viec du-lieu|code` (UTF-8 có BOM cho PowerShell 5.1; khoá Mutex để 2 lịch không chồng;
+  (không sửa file trong đó; `core.autocrlf false` để script không báo đổi giả), `scripts/tu-dong-cap-nhat.ps1 -Viec du-lieu|code` (UTF-8 có BOM cho PowerShell 5.1; khoá Mutex để 2 lịch không chồng;
   bản sao bẩn thì dừng; node lỗi thì bỏ dữ liệu dở; commit chưa đẩy thì lần sau đẩy tiếp), Task Scheduler "Petit Helper - du lieu wiki" 6:00 mỗi ngày
   + "Petit Helper - code game" mỗi giờ phút 17, chạy ẩn (`conhost.exe --headless`), chỉ khi đăng nhập, lỡ giờ chạy bù. Nhật ký `tu-dong.log` trong bản sao;
   `scripts/mon-chua-ten-viet.mjs` ghi món ăn mới chưa có tên Việt → người dùng nhắn thì ghép tên. Lịch `schedule` của 2 workflow đã bỏ (còn push + chạy tay).

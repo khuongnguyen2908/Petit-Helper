@@ -1,7 +1,133 @@
 {
  "page": "https://petitplanet.wiki/wiki/Redemption_Code",
- "wikiUpdated": "2026-12-04T17:11:26Z",
+ "wikiUpdated": "2026-12-08T09:56:03Z",
  "list": [
+  {
+   "codes": [
+    "PTPL1204LIFE3"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Quartz",
+     3
+    ]
+   ],
+   "found": "2026-12-8",
+   "expires": null,
+   "expiryText": "unknown",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204GA"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Broken Wood",
+     10
+    ]
+   ],
+   "found": "2026-12-07",
+   "expires": null,
+   "expiryText": "unknown",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204PLANET"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Broken Seashell",
+     10
+    ]
+   ],
+   "found": "2026-12-07",
+   "expires": null,
+   "expiryText": "unknown",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204MIRALA"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Broken Wood",
+     10
+    ]
+   ],
+   "found": "2026-12-05",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/BeMiraculousLB/status/2128995218653377021",
+    "text": "Miraculous X (Twitter): A brand new world is being launched by our friends @PetitPlanetGame!"
+   }
+  },
+  {
+   "codes": [
+    "PTPL1204COZY"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Lucasprout",
+     60
+    ]
+   ],
+   "found": "2026-12-04",
+   "expires": null,
+   "expiryText": "unknown",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PTPL1204WINX"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     100
+    ],
+    [
+     "Raw Timber",
+     10
+    ]
+   ],
+   "found": "2026-12-04",
+   "expires": "2027-02-24T23:59:59.000Z",
+   "expiryText": "2027-02-24",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/WinxClubonX/status/2128885874418983079",
+    "text": "Winx Club X (Twitter): Every planet has its own magic, but imagine adding a little Winx sparkle to @PetitPlanetGame! How magical would that be? Share your thoughts below!"
+   }
+  },
   {
    "codes": [
     "PTPL1204LIFESIM"
@@ -23,8 +149,8 @@
     ]
    ],
    "found": "2026-12-04",
-   "expires": "2027-02-24T23:59:59.000Z",
-   "expiryText": "2027-02-24",
+   "expires": null,
+   "expiryText": "unknown",
    "notes": null
   },
   {
@@ -40,13 +166,17 @@
     ],
     [
      "Iron Ore",
-     10
+     2
     ]
    ],
    "found": "2026-12-04",
-   "expires": "2027-02-24T23:59:59.000Z",
-   "expiryText": "2027-02-24",
-   "notes": null
+   "expires": null,
+   "expiryText": "unknown",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/ZM_Loopy/status/2128761231444213846",
+    "text": "잔망루피 X (Twitter): 오늘은 쉽니다. 플래닛에서요🏝️"
+   }
   },
   {
    "codes": [
@@ -67,7 +197,11 @@
    "found": "2026-12-04",
    "expires": "2027-02-24T23:59:59.000Z",
    "expiryText": "2027-02-24",
-   "notes": null
+   "notes": null,
+   "source": {
+    "url": "https://x.com/MuffinCorner/status/2128674294838509685",
+    "text": "マフィンコーナー MUFFIN CORNER X (Twitter): ハロー、新しいプラネット！✨"
+   }
   },
   {
    "codes": [
@@ -82,13 +216,17 @@
     ],
     [
      "Quartz",
-     10
+     2
     ]
    ],
    "found": "2026-12-04",
-   "expires": "2027-02-24T23:59:59.000Z",
-   "expiryText": "2027-02-24",
-   "notes": null
+   "expires": null,
+   "expiryText": "unknown",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/chiitan7407/status/2128685843099607274",
+    "text": "ちぃたん☆／Chiitan X (Twitter): Let's play on the planets at Petit Planet!!"
+   }
   },
   {
    "codes": [
@@ -109,7 +247,11 @@
    "found": "2026-12-04",
    "expires": "2027-02-24T23:59:59.000Z",
    "expiryText": "2027-02-24",
-   "notes": null
+   "notes": null,
+   "source": {
+    "url": "https://x.com/SmurfsMovie/status/2128768965606248461",
+    "text": "The Smurfs X (Twitter): We're off to Petit Planet for a Smurf-sized adventure! Ready, set, smurf!"
+   }
   },
   {
    "codes": [

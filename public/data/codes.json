@@ -1,7 +1,28 @@
 {
  "page": "https://petitplanet.wiki/wiki/Redemption_Code",
- "wikiUpdated": "2026-12-08T09:56:03Z",
+ "wikiUpdated": "2026-12-11T11:06:53Z",
  "list": [
+  {
+   "codes": [
+    "8BPTGJZNWM8Z"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Dough",
+     50
+    ]
+   ],
+   "found": "2026-12-11",
+   "expires": "2026-12-17T23:59:59.000Z",
+   "expiryText": "2026-12-17",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/PetitPlanetGame/status/2131343238246085017",
+    "text": "Official Petit Planet X (Twitter): Tea Time with Neighbors Vol 1."
+   }
+  },
   {
    "codes": [
     "PTPL1204LIFE3"

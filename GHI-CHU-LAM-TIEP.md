@@ -1,4 +1,4 @@
-# Ghi chú làm tiếp (cập nhật 09/12/2026)
+# Ghi chú làm tiếp (cập nhật 11/12/2026)
 
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
@@ -126,7 +126,7 @@
   `src/components/Ten.tsx`); EN: như cũ. Tìm kiếm (`#/tim`), danh sách Món ăn, bộ lọc Nguyên liệu tìm được bằng cả hai tên.
   Thứ tự ưu tiên (`useNames` trong `src/lib/lang.tsx`): `public/dich/vi-ten.json` mục `game` (tên theo ảnh game — người dùng chọn ảnh game
   thắng wiki khi khác, 09/12/2026) > `public/data/ten-vi.json` (tên Việt ô "Other Languages" → vi của trang wiki, script bước 3f lấy mỗi ngày;
-  giữ file cũ nếu tụt hơn nửa; 38 món, trùng ảnh game trừ 3 món: Pinecarrot Blaze wiki "Lala Liệt Hỏa", Fruity Seafood Laksa, Tranquil Fruity Rice Brew)
+  giữ file cũ nếu tụt hơn nửa; 48 món ngày 11/12, trùng ảnh game trừ 2 món: Fruity Seafood Laksa, Tranquil Fruity Rice Brew)
   > mục `tam` (AI tạm dịch, web hiện dấu * kèm giải thích).
   Người dùng gửi ảnh game → thêm `"Tên Anh": "Tên Việt"` vào mục `game` (không cần xoá ở `tam`), viết hoa chữ đầu như tên chính thức. Cách đặt tên tạm: mục cuối `scripts/huong-dan-dich.md`.
   **Ảnh sách công thức trong game** (09/12/2026, bài FB nhóm Petit Planet Vietnamese người dùng gửi, 17 ảnh, ~166 món): mục `game` có tên chính thức
@@ -134,13 +134,13 @@
   Món Thịt = Meat (Type)…). Hai tên đổi theo ảnh này: Đá Xay Táo Tre, Cơm Chiên Rau Củ Bà Nấu. Đọc chưa chắc (chữ nhỏ):
   Trứng Hấp Nhum Biển Nồi Gai, Súp Cà Chua Măng Đến Đỏ (Súp Tôm Cá Đẹp Trai: wiki ghi giống → đúng); ghép chưa chắc: Salad Rau Củ = Field & Orchard Salad.
   Wiki đổi tên Anh 6 món (09/12/2026, công thức giữ nguyên) → tên Việt chuyển theo: Simmered Fish and Bamboo Soup, Hearty Mixed Stew,
-  Crystal Fish Rice, Pineapple Fish Skewers, Garden Fresh Pizza, Tranquil Fruity Rice Brew. Wiki thêm 11 món trùng nhóm ảnh game → đã gắn tên Việt, bỏ khỏi `MON_ANH_GAME`.
+  Crystal Fish Rice, Pineapple Fish Skewers, Garden Fresh Pizza, Tranquil Fruity Rice Brew. Wiki thêm 12 món trùng nhóm ảnh game (11 ngày 09/12, Hexian Fruit Blend 11/12) → đã gắn tên Việt, bỏ khỏi `MON_ANH_GAME`.
   Từ điển chữ ngắn theo game: hiệu ứng (Mighty Strike = Chặt Phá Mạnh Tay, Power Spread = Gieo Rắc Mạnh Mẽ, Quick Tilling = Xới Đất Nhanh,
   Angler's Strength = Sức Mạnh Câu Cá, Lightfoot = Bước Chân Nhẹ Nhàng, I/II/III = Bậc 1/2/3, Food Poisoning = Hương Vị Bí Ẩn), loại món
   (Canh Súp, Món Hầm, Món Xào, Xiên Nướng, Đồ Chiên, Tráng Miệng, Đồ Uống), nhóm món (Món Chủ Đạo, Món Đãi Khách, Bí Quyết, Đại Tiệc Kỳ Tích;
   "Món thường ngày" chưa thấy tên game). Ô nguyên liệu chế độ VI: Rare = Đặc Biệt, Stellar = Cao Cấp (`useQualityLabel` trong NauAn.tsx; độ hiếm món vẫn tiếng Anh).
   `src/noi-dung/mon-anh-game.ts`: `KHAC_WIKI` (13 món ảnh ghi khác wiki — 09/12/2026 wiki đã sửa khớp 3 món, web còn hiện 10 → dòng "Ảnh game ghi: …" dưới công thức, tự ẩn khi wiki sửa khớp;
-  gồm 4 món hiệu ứng "Lan Tỏa Niềm Vui" wiki chưa có) + `MON_ANH_GAME` (37 món wiki chưa có → nhóm cuối trang Nấu ăn, tự ẩn khi có món wiki
+  gồm 4 món hiệu ứng "Lan Tỏa Niềm Vui" wiki chưa có) + `MON_ANH_GAME` (36 món wiki chưa có → nhóm cuối trang Nấu ăn, tự ẩn khi có món wiki
   cùng tên Việt; wiki thêm món mới thì thêm tên Anh → tên Việt vào mục `game`). Ảnh cắt mất bậc hiệu ứng → web ghi "Bậc ?".
   Cấp nấu ăn (05/12/2026): script bước 3f đọc thêm bảng "Cooking Skill" của trang wiki "Cooking" → `nau-an.json` mục `skill`
   (cấp, EXP lên cấp, EXP cộng dồn, mở khoá, danh hiệu nhóm cấp; đọc lỗi thì giữ bảng cũ). Wiki chỉ ghi mỗi cấp mở thêm BAO NHIÊU món,
@@ -162,12 +162,12 @@
   Keepsakes / Bond Talent đọc thẳng từ bảng trong `pages/<hàng xóm>.json` (DOMParser, h2 id Keepsakes / Bond_Talents); mô tả Bond Talent
   dịch qua `vi-trang.json`. Tên Keepsake / Bond Talent giữ tiếng Anh. Glenn, Elsasani, Mobai, Mors, Trixie: wiki chưa ghi quà → không hiện khối.
   Ô chữ cái là wiki chưa có ảnh (Glistening Fruit Pie, Tidal Wave Yogurt, Reaction: Go Ahead của Harpeno).
-- **Lấy dữ liệu tự động đang hỏng (phát hiện 09/12/2026):** từ 05/12 lượt chạy `cap-nhat.yml` vẫn xanh nhưng dữ liệu không đổi (meta `dataUpdatedAt`
-  đứng 04/12), trong khi chạy `node scripts/lay-du-lieu.mjs` ở máy người dùng thì lấy được. Chưa biết nguyên nhân (nhật ký Actions phải đăng nhập
-  mới xem; đoán Cloudflare của wiki chặn máy GitHub). 09/12 đã chạy tay ở máy để cập nhật; script giờ in `::warning::` cho mỗi cảnh báo và
-  `::notice::` khi không đổi → hiện khung vàng ở trang lượt chạy, xem không cần đăng nhập. Lượt chạy sau: đọc cảnh báo
-  (API `check-runs/<id>/annotations` hoặc trang run) rồi tìm cách sửa lâu dài — không lách bộ chặn.
-  Trong lúc chờ: cập nhật tay = chạy script ở máy, `npm run build`, thử, commit + push (khi người dùng bảo).
+- **Lấy dữ liệu tự động đang hỏng (từ 05/12/2026):** lượt chạy `cap-nhat.yml` xanh nhưng gần hết yêu cầu tới wiki bị Cloudflare trả 403
+  "Just a moment…" (màn kiểm tra trình duyệt, xác nhận qua cảnh báo vàng lượt chạy 10/12) → script giữ bản cũ. Máy người dùng thì lấy được.
+  Không lách bộ chặn. Script in `::warning::` / `::notice::` → đọc bằng API `check-runs/<job id>/annotations` (không cần đăng nhập).
+  Hướng sửa lâu dài chưa chọn (vd nhờ quản trị wiki cho phép, hoặc chạy hẹn giờ trên máy người dùng).
+  Cập nhật tay (người dùng nói "cập nhật web theo wiki"): `git pull` → chạy script ở máy → so số món / giá trị category, type / tên Việt wiki
+  với bản trước → món ăn mới trùng nhóm ảnh game thì ghép tên (mục `game`) + bỏ khỏi `MON_ANH_GAME` → `npm run build`, thử → commit + push.
 - Wiki 09/12: 10 món Tóc & trang điểm vẫn chưa có ảnh (lông mày, Silky Long Hair, Sunlit Eyes); nhóm quà "Study Supplies" mất hình (wiki gỡ hết món loại đó).
 - Chưa làm (để đợt sau): các trang wiki lẻ ngoài ~55 trang đã lấy (trang con Story/Gallery của hàng xóm, trang từng món).
 - Dữ liệu wiki có chỗ không đồng nhất: độ hiếm vừa "Common/Uncommon/Rare" vừa "Gray/Green/Blue" (chưa gộp — chờ người dùng xác nhận

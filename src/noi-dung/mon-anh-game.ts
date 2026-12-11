@@ -49,7 +49,6 @@ export const MON_ANH_GAME: GameDish[] = [
   { vi: "Salad Kim Ngọc Dinh Dưỡng", loai: 'Món Chủ Đạo', nl: [{ options: ["Tomato"] }, { options: ["Cucumber"], quality: 'Rare' }, { options: ["Cabbage"] }], hieuUng: "Gieo Rắc Mạnh Mẽ" },
   { vi: "Tô Trộn Quả Mọng", loai: 'Tráng Miệng', nl: [{ options: ["Dragon Fruit"] }, { options: ["Blueberry"] }, { options: ["Milk"] }], hieuUng: "Lan Tỏa Niềm Vui Bậc 1" },
   { vi: "Nồi Canh Ấm Bắp Cải Vô Hạn", loai: 'Canh Súp', nl: [{ options: ["Cabbage"], quality: 'Rare' }, { options: ["Meat"] }, { options: ["Garlic"] }], hieuUng: "chưa rõ" },
-  { vi: "Một Ly Quả Hexia", loai: 'Đồ Uống', nl: [{ options: ["Apple"] }, { options: ["Plum"] }, { options: ["Melon"] }] },
   { vi: "Thanh Long Xoài Kem Phô Mai", loai: 'Đồ Uống', nl: [{ options: ["Dragon Fruit"], quality: 'Rare' }, { options: ["Mango"] }, { options: ["Milk"] }], hieuUng: "Gieo Rắc Mạnh Mẽ" },
   { vi: "Sữa Hoa Dâu", loai: 'Đồ Uống', nl: [{ options: ["Strawberry"], quality: 'Rare' }, { options: ["Flower"] }, { options: ["Milk"] }], hieuUng: "Lan Tỏa Niềm Vui Bậc 1" },
   { vi: "Bánh Xốp Việt Quất Sữa Béo", loai: 'Tráng Miệng', nl: [{ options: ["Blueberry"], quality: 'Rare' }, { options: ["Wheat"] }, { options: ["Milk"] }], hieuUng: "Xới Đất Nhanh Bậc 1" },

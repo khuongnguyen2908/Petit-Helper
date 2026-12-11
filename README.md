@@ -45,7 +45,7 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
 - **Nút VI / EN** cạnh tên web: VI hiện bản dịch tiếng Việt của dữ liệu wiki (nơi sống, màu, kiểu, nguồn có, câu mô tả, lời hàng xóm…),
   EN hiện nguyên văn tiếng Anh. Tên đồ và tên riêng trong game luôn giữ tiếng Anh. Trang Hướng dẫn hiện vẫn là tiếng Anh.
 
-Dữ liệu lấy từ [The Petit Planet Wiki](https://petitplanet.wiki) qua API chính thức của wiki, tự cập nhật mỗi ngày.
+Dữ liệu lấy từ [The Petit Planet Wiki](https://petitplanet.wiki) qua API chính thức của wiki, tự cập nhật mỗi ngày (chạy trên máy của người làm web, xem mục **Cập nhật tự động trên máy**).
 Nội dung wiki theo giấy phép [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): web này **phi thương mại**,
 luôn ghi nguồn ở chân trang, và phần dữ liệu / nội dung lấy từ wiki dùng lại theo cùng giấy phép.
 Petit Helper do người hâm mộ làm, không liên quan tới HoYoverse.
@@ -108,9 +108,30 @@ npm run build
 ```
 
 Ra thư mục `dist/`. Trên GitHub, file `.github/workflows/cap-nhat.yml` tự làm:
-- Mỗi ngày 6:00 sáng giờ Việt Nam (và khi bấm chạy tay trong tab **Actions**): lấy dữ liệu mới → commit nếu có đổi → build → đăng lên GitHub Pages.
 - Mỗi lần push lên nhánh `main`: build và đăng bằng dữ liệu đang có.
-- File `.github/workflows/code-game.yml`: mỗi giờ (phút 17) đọc lại code game; có code mới / đổi hạn thì commit, build và đăng web, không đổi thì thôi.
+- Bấm chạy tay trong tab **Actions**: lấy dữ liệu mới → commit nếu có đổi → build → đăng (hiện wiki chặn máy GitHub nên thường không lấy được).
+- File `.github/workflows/code-game.yml`: chỉ còn chạy tay.
+
+## Cập nhật tự động trên máy
+
+Từ 12/2026 Cloudflare của wiki chặn máy chủ GitHub, nên dữ liệu được lấy trên máy Windows của người làm web rồi push lên:
+
+- Bản sao riêng của repo: `D:\Game\Claude Project\Web\Petit Helper - tu dong` (chỉ dùng cho chạy tự động, đừng sửa file trong đó).
+- Script `scripts/tu-dong-cap-nhat.ps1`: `git pull` → lấy dữ liệu (`-Viec du-lieu`) hoặc code game (`-Viec code`) → có đổi thì commit `public/data` + push → GitHub đăng web.
+- Task Scheduler: **Petit Helper - du lieu wiki** (mỗi ngày 6:00) và **Petit Helper - code game** (mỗi giờ, phút 17). Chỉ chạy khi đã đăng nhập Windows; lỡ giờ (máy tắt) thì chạy bù khi mở máy.
+- Nhật ký: `tu-dong.log` trong bản sao (giờ chạy, đổi gì, lỗi, món ăn mới chưa có tên Việt).
+
+Chạy tay ngay một lần:
+
+```powershell
+Start-ScheduledTask -TaskName "Petit Helper - du lieu wiki"
+```
+
+Tắt hẳn cập nhật tự động:
+
+```powershell
+Unregister-ScheduledTask -TaskName "Petit Helper - du lieu wiki","Petit Helper - code game" -Confirm:$false
+```
 
 Cài lần đầu trên GitHub: repo **public** → **Settings → Pages → Build and deployment → Source: GitHub Actions**;
 **Settings → Environments → github-pages** cho phép nhánh `main` deploy.

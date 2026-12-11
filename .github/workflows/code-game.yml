@@ -2,9 +2,9 @@
 # Không đổi gì thì dừng sau bước kiểm tra (không đăng lại web).
 name: Cập nhật code game
 
+# Đã bỏ lịch mỗi giờ (11/12/2026): Cloudflare của wiki chặn máy GitHub. Code game giờ lấy trên máy người dùng
+# (scripts/tu-dong-cap-nhat.ps1 -Viec code, Task Scheduler mỗi giờ); push lên main thì cap-nhat.yml đăng web.
 on:
-  schedule:
-    - cron: '17 * * * *' # phút 17 mỗi giờ (tránh giờ chẵn GitHub đông, hay trễ)
   workflow_dispatch: {}   # bấm chạy tay trong tab Actions
 
 permissions:

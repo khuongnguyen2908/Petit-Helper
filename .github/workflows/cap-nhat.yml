@@ -1,10 +1,10 @@
-# Mỗi ngày: lấy dữ liệu mới từ petitplanet.wiki → lưu vào repo nếu có đổi → build → đăng lên GitHub Pages.
-# Khi push code lên main: chỉ build và đăng (dùng dữ liệu đang có trong repo).
+# Khi push lên main: build và đăng lên GitHub Pages (dùng dữ liệu đang có trong repo).
+# Bấm chạy tay trong tab Actions: lấy dữ liệu mới từ petitplanet.wiki trước khi build.
+# Đã bỏ lịch chạy mỗi ngày (11/12/2026): Cloudflare của wiki chặn máy GitHub (403 "Just a moment…").
+# Dữ liệu giờ lấy trên máy người dùng: scripts/tu-dong-cap-nhat.ps1 (Task Scheduler), máy commit + push → workflow này đăng web.
 name: Cập nhật dữ liệu và đăng web
 
 on:
-  schedule:
-    - cron: '0 23 * * *' # 23:00 UTC = 6:00 sáng giờ Việt Nam
   workflow_dispatch: {}   # bấm chạy tay trong tab Actions
   push:
     branches: [main]

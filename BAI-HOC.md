@@ -32,7 +32,7 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 ### Lượt chạy tự động xanh mà dữ liệu đứng yên
 - Ngày: 09/12/2026
 - Chuyện gì xảy ra: món Tóc & trang điểm vẫn hiện Gardevoir dù wiki đã đăng ảnh từ 06/12; `meta.json` `dataUpdatedAt` đứng 04/12, Actions ngày nào cũng xanh.
-- Nguyên nhân: lấy bảng lỗi thì script "giữ bản cũ" + chỉ in cảnh báo vào nhật ký (phải đăng nhập mới đọc) → không ai thấy. Lỗi gốc ở máy GitHub chưa rõ.
+- Nguyên nhân: lấy bảng lỗi thì script "giữ bản cũ" + chỉ in cảnh báo vào nhật ký (phải đăng nhập mới đọc) → không ai thấy. Lỗi gốc (biết 11/12 nhờ cảnh báo vàng): Cloudflare của wiki trả 403 "Just a moment…" cho máy GitHub.
 - Đã sửa thế nào: chạy tay ở máy để cập nhật; script in `::warning::` / `::notice::` khi chạy trên Actions (khung vàng ở trang run, xem không cần đăng nhập).
 - Lần sau tránh bằng cách: người dùng báo "thiếu ảnh / thiếu món" → so `dataUpdatedAt` trên web thật và giờ đăng file trên wiki (API `imageinfo` `timestamp`) trước khi sửa giao diện.
   Bước tự động "giữ bản cũ" thì luôn phải để lại dấu thấy được (cảnh báo / annotation), không chỉ dòng log.

@@ -3,7 +3,7 @@
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
 - Repo public, nhánh `main`. Web: https://khuongnguyen2908.github.io/Petit-Helper/
-- Bot GitHub Actions commit dữ liệu mỗi ngày → luôn `git pull` trước khi sửa.
+- Máy người dùng tự commit dữ liệu (mỗi ngày) + code game (mỗi giờ) → luôn `git pull` trước khi sửa.
 - Kho quy trình phải có ở `D:\Game\Claude Project\_Kho quy trinh` (clone https://github.com/khuongnguyen2908/Quy-Tr-nh-Claude).
 
 ## Đang ở đâu
@@ -165,7 +165,12 @@
 - **Lấy dữ liệu tự động đang hỏng (từ 05/12/2026):** lượt chạy `cap-nhat.yml` xanh nhưng gần hết yêu cầu tới wiki bị Cloudflare trả 403
   "Just a moment…" (màn kiểm tra trình duyệt, xác nhận qua cảnh báo vàng lượt chạy 10/12) → script giữ bản cũ. Máy người dùng thì lấy được.
   Không lách bộ chặn. Script in `::warning::` / `::notice::` → đọc bằng API `check-runs/<job id>/annotations` (không cần đăng nhập).
-  Hướng sửa lâu dài chưa chọn (vd nhờ quản trị wiki cho phép, hoặc chạy hẹn giờ trên máy người dùng).
+  **Đã chuyển sang chạy hẹn giờ trên máy người dùng (11/12/2026, người dùng chọn):** bản sao riêng `D:\Game\Claude Project\Web\Petit Helper - tu dong`
+  (không sửa file trong đó), `scripts/tu-dong-cap-nhat.ps1 -Viec du-lieu|code` (UTF-8 có BOM cho PowerShell 5.1; khoá Mutex để 2 lịch không chồng;
+  bản sao bẩn thì dừng; node lỗi thì bỏ dữ liệu dở; commit chưa đẩy thì lần sau đẩy tiếp), Task Scheduler "Petit Helper - du lieu wiki" 6:00 mỗi ngày
+  + "Petit Helper - code game" mỗi giờ phút 17, chạy ẩn (`conhost.exe --headless`), chỉ khi đăng nhập, lỡ giờ chạy bù. Nhật ký `tu-dong.log` trong bản sao;
+  `scripts/mon-chua-ten-viet.mjs` ghi món ăn mới chưa có tên Việt → người dùng nhắn thì ghép tên. Lịch `schedule` của 2 workflow đã bỏ (còn push + chạy tay).
+  Sửa script tự động: sửa ở thư mục làm việc, commit + push — bản sao tự `git pull` lần chạy sau.
   Cập nhật tay (người dùng nói "cập nhật web theo wiki"): `git pull` → chạy script ở máy → so số món / giá trị category, type / tên Việt wiki
   với bản trước → món ăn mới trùng nhóm ảnh game thì ghép tên (mục `game`) + bỏ khỏi `MON_ANH_GAME` → `npm run build`, thử → commit + push.
 - Wiki 09/12: 10 món Tóc & trang điểm vẫn chưa có ảnh (lông mày, Silky Long Hair, Sunlit Eyes); nhóm quà "Study Supplies" mất hình (wiki gỡ hết món loại đó).

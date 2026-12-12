@@ -4,6 +4,7 @@ import { useResolver } from '../lib/links';
 import { GUIDE_SECTION } from '../sections';
 import { Img, WikiLink, Loading, StateBox } from '../components/ui';
 import { WikiHtml } from '../components/WikiHtml';
+import { AO_CA_SLUG, AO_CA_TITLE } from './AoCa8Ho';
 
 /** Tên tiếng Việt + ảnh cho các trang hướng dẫn chính (tên gốc giữ nguyên tiếng Anh). */
 const GUIDES: Record<string, { vi: string; icon: string; sub: string }> = {
@@ -31,9 +32,23 @@ export function Guides() {
         <Img file={GUIDE_SECTION.icon} size={64} alt="" className="page-icon" />
         <div>
           <h1>Hướng dẫn</h1>
-          <p className="muted">Các trang hướng dẫn lấy từ wiki, trình bày lại cho dễ đọc. Nội dung giữ tiếng Anh như bản gốc.</p>
+          <p className="muted">Hướng dẫn xây đảo của người chơi, và các trang hướng dẫn lấy từ wiki (giữ tiếng Anh như bản gốc).</p>
         </div>
       </div>
+      <h2 className="guide-group">Hướng dẫn xây đảo</h2>
+      <p className="muted small">Hướng dẫn của người chơi, Petit Helper vẽ lại bằng hình và ghi nguồn.</p>
+      <ul className="tiles">
+        <li>
+          <a className="tile" href={href('huong-dan', AO_CA_SLUG)}>
+            <Img file="Fishing Rod Icon.png" size={64} alt="" className="tile-icon" />
+            <div>
+              <div className="tile-title">{AO_CA_TITLE}</div>
+              <div className="tile-sub">7 bước, bản đồ từng ô: 8 hồ đủ 4 loại cá, 12 thác, bãi bắt côn trùng</div>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <h2 className="guide-group">Hướng dẫn từ wiki</h2>
       <ul className="tiles">
         {guides.map((t) => {
           const g = GUIDES[t] ?? { vi: t, icon: '', sub: '' };

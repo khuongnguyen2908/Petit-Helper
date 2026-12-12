@@ -28,7 +28,7 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   Code có nhãn **Chưa xác thực** là code người làm web ghi tay (chưa có trên wiki). Người làm web bấm **Quản lý** cuối trang (mật khẩu như Góp ý)
   để thêm / sửa / xoá / báo hết hạn code ghi tay, hoặc ẩn code wiki ghi sai.
   Web kiểm tra trang Redemption Code của wiki mỗi giờ; tới hạn là code tự chuyển xuống nhóm "Đã hết hạn". Trang chủ cũng có ô code đang dùng được.
-- **Hướng dẫn**: chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
+- **Hướng dẫn**: hướng dẫn xây đảo của người chơi (Ao cá 8 hồ + bãi côn trùng: bản đồ 54×54 từng ô, 7 bước, cá / côn trùng bắt được); chế tạo, cửa hàng, Luca Arbor, Starsea Voyage, Loomix Footprints, Omni-Gallery, phiên bản 1.0, các nhóm sinh vật theo mùa.
 - **Mẹo**: mẹo khởi đầu, mẹo ngày ra mắt, mẹo nên biết, 24 sai lầm người mới nên tránh, trồng / lai / nhuộm hoa (có hình 3 kiểu xếp hoa), trồng rau quả tươi tốt / kì dị / Dreamcrown; mỗi mẹo bấm để mở, có ô lọc. Tên đồ trong mẹo bấm được.
 - **Nấu ăn**: công thức mọi món bằng hình (dụng cụ, nguyên liệu, nhóm nguyên liệu, độ hiếm cần có), chia theo cấp kỹ năng nấu ăn
   (Cấp 1–4 / 5–7 / 8–9 / Bí Quyết), có bảng cấp; lọc theo cấp / món / nguyên liệu / dụng cụ.

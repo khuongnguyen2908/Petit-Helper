@@ -745,3 +745,24 @@ a.gift-card:hover { border-color: var(--primary-2); box-shadow: var(--shadow); }
 .starsea-toc { margin: 4px 0 8px; }
 .starsea-toc .chip { font-size: .82rem; padding: 3px 9px; }
 .starsea-intro p { margin: 6px 0; }
+
+/* Hướng dẫn xây "Ao cá 8 hồ" (#/huong-dan/ao-ca-8-ho) */
+.guide-group { font-size: 1.1rem; margin: 18px 0 4px; }
+.build-map { display: block; width: 100%; max-width: 700px; height: auto; margin: 10px auto 0; touch-action: pan-y pinch-zoom; user-select: none; }
+.build-tick text { font-size: 10px; fill: var(--muted); }
+.build-info { min-height: 2.6em; margin: 6px 0; font-size: .9rem; }
+.build-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .82rem; color: var(--muted); }
+.build-legend > div { width: 100%; color: var(--ink); margin-top: 4px; }
+.build-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.build-sw { width: 13px; height: 13px; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+.build-steps { margin: 4px 0 6px; }
+.build-steps .chip, .build-nav .chip { font-size: .82rem; padding: 3px 10px; }
+.build-nav { margin-top: 12px; justify-content: center; }
+.build-step ul, .build-note ul { margin: 6px 0; padding-left: 20px; }
+.build-step li, .build-note li { margin: 4px 0; }
+.build-step.on { outline: 2px solid var(--primary-2); }
+.build-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.build-why-item { padding: 10px 12px; border-radius: 12px; background: var(--soft); }
+.build-why-item p { margin: 4px 0 0; font-size: .9rem; }
+.build-catch { margin-top: 14px; }
+.build-catch h3 { margin: 0 0 2px; font-size: 1rem; }

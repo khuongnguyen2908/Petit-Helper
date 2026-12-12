@@ -168,6 +168,12 @@
   (nhóm Facebook Petit Planet Vietnamese) — ghi nguồn cuối trang, KHÔNG dùng lại ảnh của họ, chỉ icon wiki. Wiki chưa có trang từng Islet.
   Tên đã khớp với search.json; chỗ sửa theo icon: "Violet" = Stock, ô "Deep-Sea Lobster" thứ 2 ở Beach = Regal Thorny Oyster, "Cây Thông" Snowmine = Fir.
   2 món không có trang wiki để dạng chữ ("Cây Việt Quất lớn", "Hạt Welcoming Pine"). Lọc `?q=` (tên Anh / Việt / tên Islet) và `?loai=freshwater|sea|shore|insect|do`.
+- Hướng dẫn xây "Ao cá 8 hồ + bãi côn trùng" (12/12/2026, người dùng đang xây thử theo bộ ảnh của weep, UID 800290047): `#/huong-dan/ao-ca-8-ho`
+  (`src/pages/AoCa8Ho.tsx`, route đặt TRƯỚC route trang wiki của Hướng dẫn; khối "Hướng dẫn xây đảo" ở đầu trang Hướng dẫn). Dữ liệu `src/noi-dung/ao-ca-8-ho.ts`:
+  bản đồ 54×54 ô ĐẤT vẽ SVG, ô NỀN lệch nửa ô (nền 54 ô đất = 53 ô nền có ô giữa — người dùng phát hiện). 7 bước, bấm bước nào hiện lớp bước đó.
+  Bước 1, 2, 5 đã đối chiếu; bước 3, 4, 6, 7 đo từ ảnh (`verified: false` → nhãn "Đang kiểm chứng") — người dùng gửi ảnh xây thật thì sửa số và đổi verified.
+  Danh sách cá / côn trùng lấy từ creatures.json theo habitat (River, Lowland Lake, Mountain Lake, Waterfall Downstream, Near Flowers/Shrubs, Tree Trunk, Near Cliffs, Grassland),
+  bỏ đặc sản Islet, nhóm rỗng tự ẩn. Không dùng lại ảnh gốc, ghi nguồn cuối trang.
 - **Lấy dữ liệu tự động đang hỏng (từ 05/12/2026):** lượt chạy `cap-nhat.yml` xanh nhưng gần hết yêu cầu tới wiki bị Cloudflare trả 403
   "Just a moment…" (màn kiểm tra trình duyệt, xác nhận qua cảnh báo vàng lượt chạy 10/12) → script giữ bản cũ. Máy người dùng thì lấy được.
   Không lách bộ chặn. Script in `::warning::` / `::notice::` → đọc bằng API `check-runs/<job id>/annotations` (không cần đăng nhập).

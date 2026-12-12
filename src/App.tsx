@@ -9,6 +9,7 @@ import { Home } from './pages/Home';
 import { Collection } from './pages/Collection';
 import { Neighbors, NeighborDetail } from './pages/Neighbors';
 import { Guides, WikiPageView } from './pages/Guides';
+import { AoCa8Ho, AO_CA_SLUG, AO_CA_TITLE } from './pages/AoCa8Ho';
 import { Search } from './pages/Search';
 import { Tips } from './pages/Tips';
 import { Faq } from './pages/Faq';
@@ -49,6 +50,7 @@ export function App() {
   else if (head === NEIGHBOR_SECTION.id) page = sub ? <NeighborDetail name={rest} /> : <Neighbors />;
   else if (head === BANNER_SECTION.id) page = sub ? <BannerDetail name={rest} /> : <Banners />;
   else if (head === CODE_SECTION.id) page = <Codes />;
+  else if (head === GUIDE_SECTION.id && rest === AO_CA_SLUG) page = <AoCa8Ho />;
   else if (head === GUIDE_SECTION.id) page = sub ? <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} /> : <Guides />;
   else if (head === 'trang' && sub) page = <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} />;
   else if (head === TIPS_SECTION.id) page = <Tips query={query} />;
@@ -64,7 +66,7 @@ export function App() {
 
   useEffect(() => {
     const titles: Record<string, string> = { [NEIGHBOR_SECTION.id]: 'Hàng xóm', [BANNER_SECTION.id]: 'Banner', [CODE_SECTION.id]: 'Code game', [GUIDE_SECTION.id]: 'Hướng dẫn', [TIPS_SECTION.id]: 'Mẹo chơi', [FAQ_SECTION.id]: 'Câu hỏi thường gặp', [BREED_SECTION.id]: 'Lai hoa', [COOK_SECTION.id]: 'Nấu ăn', [STARSEA_SECTION.id]: 'Starsea mùa Tuyết Rơi', [INFO_SECTION.id]: 'Thông tin', [SYNC_SECTION.id]: 'Đồng bộ', [FEEDBACK_SECTION.id]: 'Góp ý', tim: 'Tìm kiếm' };
-    const t = sub ? (head === BANNER_SECTION.id ? rest.replace(/\/(\d{4})-(\d{2})-(\d{2})$/, ' ($3/$2/$1)') : rest) : section?.label ?? titles[head];
+    const t = head === GUIDE_SECTION.id && rest === AO_CA_SLUG ? AO_CA_TITLE : sub ? (head === BANNER_SECTION.id ? rest.replace(/\/(\d{4})-(\d{2})-(\d{2})$/, ' ($3/$2/$1)') : rest) : section?.label ?? titles[head];
     document.title = t ? `${t} — Petit Helper` : 'Petit Helper — Tra cứu Petit Planet';
   }, [head, sub, rest, section]);
 

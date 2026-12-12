@@ -1,7 +1,7 @@
 /**
  * Hướng dẫn xây "Ao cá 8 hồ + bãi bắt côn trùng" — trang #/huong-dan/ao-ca-8-ho (src/pages/AoCa8Ho.tsx).
  *
- * Nguồn: bộ ảnh hướng dẫn của weep (UID 800290047, facebook.com/Th1nhNg0), người dùng gửi 12/2026.
+ * Nguồn: bộ ảnh hướng dẫn của weep (UID 800290087, facebook.com/Th1nhNg0), người dùng gửi 12/2026.
  * Web KHÔNG dùng lại ảnh: tự vẽ bản đồ từ số đo trong ảnh, viết lại bằng lời mình, có ghi nguồn.
  *
  * Hai lưới trong game (người dùng phát hiện khi xây thử, 12/2026):
@@ -203,6 +203,6 @@ export const BUG_TYPES = [
 
 export const SOURCE = {
   author: 'weep',
-  uid: '800290047',
+  uid: '800290087',
   link: 'https://www.facebook.com/Th1nhNg0',
 };

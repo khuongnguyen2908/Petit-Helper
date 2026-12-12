@@ -162,6 +162,12 @@
   Keepsakes / Bond Talent đọc thẳng từ bảng trong `pages/<hàng xóm>.json` (DOMParser, h2 id Keepsakes / Bond_Talents); mô tả Bond Talent
   dịch qua `vi-trang.json`. Tên Keepsake / Bond Talent giữ tiếng Anh. Glenn, Elsasani, Mobai, Mors, Trixie: wiki chưa ghi quà → không hiện khối.
   Ô chữ cái là wiki chưa có ảnh (Glistening Fruit Pie, Tidal Wave Yogurt, Reaction: Go Ahead của Harpeno).
+- Starsea mùa Tuyết Rơi (12/12/2026, người dùng gửi bài Facebook, chọn "trang riêng"): `#/starsea-tuyet-roi` (`src/pages/StarseaSnowfall.tsx`,
+  menu Thêm + ô Trang chủ, icon Welcoming Pine). Dữ liệu viết tay `src/noi-dung/starsea-tuyet-roi.ts`: 12 Islet, sinh vật theo loại, tài nguyên,
+  đố máy hát (Gramophone) 5 đảo (2, 4, 7, 9, 11), 3 hàng xóm có thể gặp. Nguồn: cẩm nang ảnh của Niiyu.chan28, TXH GAMING Việt hóa
+  (nhóm Facebook Petit Planet Vietnamese) — ghi nguồn cuối trang, KHÔNG dùng lại ảnh của họ, chỉ icon wiki. Wiki chưa có trang từng Islet.
+  Tên đã khớp với search.json; chỗ sửa theo icon: "Violet" = Stock, ô "Deep-Sea Lobster" thứ 2 ở Beach = Regal Thorny Oyster, "Cây Thông" Snowmine = Fir.
+  2 món không có trang wiki để dạng chữ ("Cây Việt Quất lớn", "Hạt Welcoming Pine"). Lọc `?q=` (tên Anh / Việt / tên Islet) và `?loai=freshwater|sea|shore|insect|do`.
 - **Lấy dữ liệu tự động đang hỏng (từ 05/12/2026):** lượt chạy `cap-nhat.yml` xanh nhưng gần hết yêu cầu tới wiki bị Cloudflare trả 403
   "Just a moment…" (màn kiểm tra trình duyệt, xác nhận qua cảnh báo vàng lượt chạy 10/12) → script giữ bản cũ. Máy người dùng thì lấy được.
   Không lách bộ chặn. Script in `::warning::` / `::notice::` → đọc bằng API `check-runs/<job id>/annotations` (không cần đăng nhập).

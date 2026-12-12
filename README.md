@@ -36,6 +36,8 @@ Giao diện tiếng Việt, tên đồ giữ tiếng Anh như trong game.
   Món ảnh game ghi khác wiki có dòng "Ảnh game ghi: …"; cuối trang có nhóm món wiki chưa có (chép từ ảnh game).
 - **Lai hoa**: công thức lai của mọi loài hoa (Hexia, Taffeh, đảo Islet), lấy từ wiki mỗi ngày, có ô lọc theo tên hoa. Ô **Cách xếp hoa để lai** ở đầu trang (bấm để mở).
   Bấm một bông hoa ở mục Vật phẩm cũng thấy "Lai từ" và "Dùng để lai ra".
+- **Starsea mùa Tuyết Rơi**: 12 Islet của Starsea mùa Tuyết Rơi — sinh vật, hoa, cây, quặng ở từng đảo bằng icon, cách giải đố máy hát; ô lọc "món này ở Islet nào".
+  Theo cẩm nang của người chơi (Niiyu.chan28, TXH GAMING Việt hóa), có ghi nguồn.
 - **Hỏi đáp**: câu hỏi thường gặp chia theo nhóm (có bảng so sánh tiền tệ với Genshin / Star Rail / ZZZ, bảng chọn thiên hà Hexia / Taffeh), bấm vào câu hỏi để xem trả lời;
   ô **Lọc câu hỏi** lọc ngay khi gõ (giữ trên đường dẫn).
 - **Thông tin**: người làm web, giới thiệu web và nguồn dữ liệu.

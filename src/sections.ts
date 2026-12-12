@@ -139,6 +139,7 @@ export const TIPS_SECTION = { id: 'meo', label: 'Mẹo', icon: 'Luca Icon.png' }
 export const FAQ_SECTION = { id: 'hoi-dap', label: 'Hỏi đáp', icon: 'Trixie Icon.png' };
 export const BREED_SECTION = { id: 'lai-hoa', label: 'Lai hoa', icon: 'Mauve Mooncycle Rose Icon.png' };
 export const COOK_SECTION = { id: 'nau-an', label: 'Nấu ăn', icon: 'Cooking Pot Icon.png' };
+export const STARSEA_SECTION = { id: 'starsea-tuyet-roi', label: 'Starsea Tuyết Rơi', icon: 'Welcoming Pine Icon.png' };
 export const SYNC_SECTION = { id: 'dong-bo', label: 'Đồng bộ', icon: 'Cherrywood Planet Box Icon.png' };
 export const FEEDBACK_SECTION = { id: 'gop-y', label: 'Góp ý', icon: 'Wooden A-Frame Chalkboard Icon.png' };
 export const INFO_SECTION ={ id: 'thong-tin', label: 'Thông tin', icon: 'Floradise Letter Box Icon.png' };

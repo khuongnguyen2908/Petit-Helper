@@ -732,3 +732,16 @@ a.gift-card:hover { border-color: var(--primary-2); box-shadow: var(--shadow); }
   .skill-table td:nth-child(2) { min-width: 150px; }
   .skill-table thead th { white-space: normal; }
 }
+
+/* Trang Starsea mùa Tuyết Rơi (#/starsea-tuyet-roi) */
+.starsea-items { display: flex; flex-wrap: wrap; gap: 2px; margin: 6px 0 4px; }
+.starsea-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 8px; }
+.starsea-group { margin: 6px 0; border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; }
+.starsea-group > summary { cursor: pointer; font-weight: 700; }
+.starsea-islet h3, .starsea-intro h3 { margin: 14px 0 4px; font-size: 1rem; }
+.starsea-islet { scroll-margin-top: 80px; }
+.starsea-puzzle { margin: 4px 0 0; padding-left: 22px; }
+.starsea-puzzle li { margin: 2px 0; }
+.starsea-toc { margin: 4px 0 8px; }
+.starsea-toc .chip { font-size: .82rem; padding: 3px 9px; }
+.starsea-intro p { margin: 6px 0; }

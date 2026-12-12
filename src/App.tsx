@@ -3,7 +3,7 @@ import { useRoute, href } from './lib/router';
 import { useJson } from './lib/data';
 import { useCollected, keyOf, renameCollected } from './lib/collected';
 import type { RenameEntry } from './lib/links';
-import { sectionById, sectionByFile, BANNER_SECTION, CODE_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, BREED_SECTION, COOK_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION } from './sections';
+import { sectionById, sectionByFile, BANNER_SECTION, CODE_SECTION, NEIGHBOR_SECTION, GUIDE_SECTION, TIPS_SECTION, FAQ_SECTION, BREED_SECTION, COOK_SECTION, STARSEA_SECTION, SYNC_SECTION, FEEDBACK_SECTION, INFO_SECTION } from './sections';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Collection } from './pages/Collection';
@@ -14,6 +14,7 @@ import { Tips } from './pages/Tips';
 import { Faq } from './pages/Faq';
 import { FlowerBreeding } from './pages/FlowerBreeding';
 import { Cooking } from './pages/Cooking';
+import { StarseaSnowfall } from './pages/StarseaSnowfall';
 import { About } from './pages/About';
 import { Sync } from './pages/Sync';
 import { Feedback } from './pages/Feedback';
@@ -54,6 +55,7 @@ export function App() {
   else if (head === FAQ_SECTION.id) page = <Faq query={query} />;
   else if (head === BREED_SECTION.id) page = <FlowerBreeding query={query} />;
   else if (head === COOK_SECTION.id) page = <Cooking query={query} />;
+  else if (head === STARSEA_SECTION.id) page = <StarseaSnowfall query={query} />;
   else if (head === INFO_SECTION.id) page = <About />;
   else if (head === SYNC_SECTION.id) page = <Sync />;
   else if (head === FEEDBACK_SECTION.id) page = <Feedback query={query} />;
@@ -61,7 +63,7 @@ export function App() {
   else page = <Home />;
 
   useEffect(() => {
-    const titles: Record<string, string> = { [NEIGHBOR_SECTION.id]: 'Hàng xóm', [BANNER_SECTION.id]: 'Banner', [CODE_SECTION.id]: 'Code game', [GUIDE_SECTION.id]: 'Hướng dẫn', [TIPS_SECTION.id]: 'Mẹo chơi', [FAQ_SECTION.id]: 'Câu hỏi thường gặp', [BREED_SECTION.id]: 'Lai hoa', [COOK_SECTION.id]: 'Nấu ăn', [INFO_SECTION.id]: 'Thông tin', [SYNC_SECTION.id]: 'Đồng bộ', [FEEDBACK_SECTION.id]: 'Góp ý', tim: 'Tìm kiếm' };
+    const titles: Record<string, string> = { [NEIGHBOR_SECTION.id]: 'Hàng xóm', [BANNER_SECTION.id]: 'Banner', [CODE_SECTION.id]: 'Code game', [GUIDE_SECTION.id]: 'Hướng dẫn', [TIPS_SECTION.id]: 'Mẹo chơi', [FAQ_SECTION.id]: 'Câu hỏi thường gặp', [BREED_SECTION.id]: 'Lai hoa', [COOK_SECTION.id]: 'Nấu ăn', [STARSEA_SECTION.id]: 'Starsea mùa Tuyết Rơi', [INFO_SECTION.id]: 'Thông tin', [SYNC_SECTION.id]: 'Đồng bộ', [FEEDBACK_SECTION.id]: 'Góp ý', tim: 'Tìm kiếm' };
     const t = sub ? (head === BANNER_SECTION.id ? rest.replace(/\/(\d{4})-(\d{2})-(\d{2})$/, ' ($3/$2/$1)') : rest) : section?.label ?? titles[head];
     document.title = t ? `${t} — Petit Helper` : 'Petit Helper — Tra cứu Petit Planet';
   }, [head, sub, rest, section]);

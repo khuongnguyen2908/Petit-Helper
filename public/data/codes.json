@@ -1,7 +1,28 @@
 {
  "page": "https://petitplanet.wiki/wiki/Redemption_Code",
- "wikiUpdated": "2026-12-11T11:06:53Z",
+ "wikiUpdated": "2026-12-11T13:49:36Z",
  "list": [
+  {
+   "codes": [
+    "PTPLCOZYGIFT"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Curio Sea Whistle",
+     5
+    ]
+   ],
+   "found": "2026-12-11",
+   "expires": "2027-01-05T23:59:59.000Z",
+   "expiryText": "2027-01-05",
+   "notes": null,
+   "source": {
+    "url": "https://x.com/PetitPlanetGame/status/2131380983488266746",
+    "text": "Official Petit Planet X (Twitter): Official Announcement."
+   }
+  },
   {
    "codes": [
     "8BPTGJZNWM8Z"

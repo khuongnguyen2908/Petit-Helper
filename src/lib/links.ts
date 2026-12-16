@@ -52,7 +52,7 @@ export function useResolver(): Resolver {
         const e = byName.get(t.toLowerCase());
         if (e) return routeForFile(e[1], e[0]);
         const p = pageNames.get(t.toLowerCase());
-        if (p) return pages![p].kind === 'guide' ? href('huong-dan', p) : href('trang', p);
+        if (p) return pages![p].kind === 'guide' ? href('huong-dan', p) : pages![p].kind === 'event' ? href('su-kien', p) : href('trang', p);
         // Trang tổng của wiki mà web không lấy về (nội dung đã có ở mục tương ứng)
         const hub = HUB_PAGES[t.toLowerCase()];
         if (hub) return href(hub);

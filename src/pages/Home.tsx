@@ -7,6 +7,7 @@ import { Img } from '../components/ui';
 import { Planet } from '../components/Layout';
 import { BannerCard, bannerStatus, useNow, withPlaceholders, type Banner } from './Banners';
 import { HomeCodes } from './Codes';
+import { EventSlider } from '../components/EventSlider';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -43,6 +44,7 @@ export function Home() {
 
   return (
     <div className="home">
+      <EventSlider now={now} />
       <section className="hero">
         <Stars />
         <div className="hero-inner">

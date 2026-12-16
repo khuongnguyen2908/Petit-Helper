@@ -13,7 +13,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay, dữ liệu web không đổi | Cập nhật tự động trên máy báo "đổi" giả; Lượt chạy tự động xanh mà dữ liệu đứng yên; Wiki đổi chữ phân loại làm web chia nhóm sai; Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
-| 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
+| 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Banner trượt: ảnh slide sau trống; Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 | 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI, chép tên từ ảnh game | Chép công thức / tên từ ảnh game người chơi chia sẻ; Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
@@ -123,6 +123,13 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Lần sau tránh bằng cách: kiểm phần ảnh bằng `curl` UA Chrome hoặc nhờ người dùng xem trên trình duyệt của họ; ghi rõ "chưa thấy ảnh" khi báo.
 
 ## 2. Giao diện web, máy chủ
+
+### Banner trượt: ảnh slide sau trống [đã đưa vào kho]
+- Ngày: 16/12/2026
+- Chuyện gì xảy ra: banner sự kiện Trang chủ trượt sang slide 3, 5 thì khung ảnh trống một lúc.
+- Nguyên nhân: `Img` đặt `loading="lazy"`; slide nằm ngoài khung (dời bằng `translateX`, `overflow: hidden`) nên trình duyệt chưa tải tới khi trượt vào.
+- Đã sửa thế nào: `Img` thêm tuỳ chọn `eager` (`src/components/ui.tsx`), `EventSlider` dùng `eager`.
+- Lần sau tránh bằng cách: ảnh trong slider / tab ẩn mà người xem sẽ chuyển tới ngay thì tải sẵn (`eager`); thử bằng cách bấm qua từng slide rồi chụp ngay.
 
 ### Thử máy chủ ở máy ra kết quả cũ: máy chủ thử cũ vẫn chiếm cổng [đã đưa vào kho]
 - Ngày: 03/12/2026

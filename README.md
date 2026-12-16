@@ -79,6 +79,7 @@ Script `scripts/lay-du-lieu.mjs` ghi vào `public/data/`:
 | `creatures.json`, `furniture.json`, `clothing.json`, `dishes.json` (kèm công thức), `items.json`, `sets.json`, `neighbors.json` | Bảng dữ liệu (Bucket) của wiki, đã làm sạch; món có trang riêng mà bảng chưa có thì lấy từ khung thông tin trên trang |
 | `codes.json` | Code game (từ trang Redemption Code): code, máy chủ, quà, ngày thấy, hạn, nguồn — script riêng `scripts/lay-code.mjs` (`node scripts/lay-code.mjs`) |
 | `banners.json` | Các banner (Starsea Call): giờ bắt đầu / kết thúc, món và tỉ lệ, luật, cửa hàng đổi |
+| `events.json` | Sự kiện (mọi trang dùng khung Event Infobox): tên, ảnh, loại, giờ bắt đầu / kết thúc — banner trượt đầu Trang chủ; nội dung trang sự kiện nằm ở `pages/` |
 | `doi-ten.json` | Món wiki đã đổi tên: `[tên cũ, tên mới, bảng]` — link / "Đã có" theo tên cũ tự chuyển sang tên mới |
 | `search.json` | Chỉ mục tìm kiếm gọn: tên, bảng, ảnh, độ hiếm |
 | `pages/*.json`, `pages/index.json` | Nội dung các trang hướng dẫn (kèm trang mà Trang chủ wiki đang trỏ tới), trang hàng xóm, trang nhóm sinh vật (HTML của wiki, web lọc lại khi hiển thị) |

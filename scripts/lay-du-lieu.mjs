@@ -660,13 +660,46 @@ async function main() {
     warnings.push(`nấu ăn (tên Việt / icon): lỗi ${e.message} — giữ bản cũ`);
   }
 
-  // 4. Trang hướng dẫn + trang từng hàng xóm + nhóm sinh vật (chỉ tải lại trang có sửa)
+  // 3c. Sự kiện: mọi trang dùng khung "Event Infobox" → events.json (banner trượt ở Trang chủ); nội dung trang lấy ở bước 4
+  let eventPages = [];
+  try {
+    const list = await api({ action: 'query', list: 'embeddedin', eititle: 'Template:Event Infobox', einamespace: 0, eilimit: 500 });
+    const titles = list.query.embeddedin.map((p) => p.title);
+    const texts = await fetchWikitext(titles);
+    const events = [];
+    for (const t of titles) {
+      const box = texts[t] ? parseTemplate(texts[t], 'Event Infobox') : null;
+      if (!box) continue;
+      const desc = templateParts(texts[t], 'Description')?.[0];
+      events.push({
+        page_name: t,
+        name: cleanWiki(box.name ?? t),
+        image: box.image ? box.image.replace(/_/g, ' ') : null,
+        type: box.type ?? null, // In-Game | Web
+        start: bannerTime(box.time_start, box.time_start_offset),
+        end: bannerTime(box.time_end, box.time_end_offset), // "none" → null (không giới hạn)
+        details: box.details?.startsWith('http') ? box.details : null,
+        desc: desc ? cleanWiki(desc).trim() : null,
+      });
+    }
+    if (events.length === 0 && titles.length > 0) throw new Error('không đọc được khung Event Infobox');
+    events.sort((a, b) => String(b.start).localeCompare(String(a.start)));
+    eventPages = events.map((e) => e.page_name);
+    counts.events = events.length;
+    console.log(`events: ${events.length} sự kiện`);
+    if (writeJson(path.join(OUT, 'events.json'), events)) changed.push('events');
+  } catch (e) {
+    warnings.push(`sự kiện: lỗi ${e.message} — giữ bản cũ`);
+    eventPages = readJson(path.join(OUT, 'events.json'), []).map((e) => e.page_name);
+  }
+
+  // 4. Trang hướng dẫn + trang từng hàng xóm + nhóm sinh vật + trang sự kiện (chỉ tải lại trang có sửa)
   let mainSrc = null;
   try { mainSrc = await fetchMainPageSource(); } catch (e) { warnings.push(`Trang chủ wiki: lỗi ${e.message}`); }
   const guidePages = [...new Set([...GUIDE_PAGES, ...(mainSrc ? mainPageLinks(mainSrc) : [])])].filter((t) => !SKIP_PAGES.includes(t));
   const neighborPages = data.neighbors.map((n) => n.page_name);
   const groupPages = [...new Set(data.creatures.map((c) => c.group).filter(Boolean))];
-  const allPages = [...new Set([...guidePages, ...neighborPages, ...groupPages])];
+  const allPages = [...new Set([...guidePages, ...neighborPages, ...groupPages, ...eventPages])];
   const index = readJson(path.join(OUT, 'pages', 'index.json'), {});
   const newIndex = {};
   try {
@@ -676,7 +709,7 @@ async function main() {
       if (!i) { warnings.push(`trang "${title}" không có trên wiki`); continue; }
       const slug = slugify(title);
       const file = path.join(OUT, 'pages', slug + '.json');
-      const kind = guidePages.includes(title) ? 'guide' : neighborPages.includes(title) ? 'neighbor' : 'group';
+      const kind = guidePages.includes(title) ? 'guide' : neighborPages.includes(title) ? 'neighbor' : eventPages.includes(title) ? 'event' : 'group';
       if (index[title]?.revid === i.lastrevid && fs.existsSync(file)) {
         newIndex[title] = { ...index[title], kind };
         continue;

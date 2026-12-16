@@ -7,7 +7,7 @@ import type { Resolver } from '../lib/links';
  * Ảnh từ máy chủ ảnh của wiki; wiki không có ảnh / tải lỗi thì hiện ô chữ cái đầu,
  * hoặc ảnh Gardevoir "…" nếu `missing="gardevoir"` (ô món, danh sách, bảng chi tiết món).
  */
-export function Img({ file, size, alt, className, missing = 'letter' }: { file?: string; size: number; alt: string; className?: string; missing?: 'letter' | 'gardevoir' }) {
+export function Img({ file, size, alt, className, missing = 'letter', eager = false }: { file?: string; size: number; alt: string; className?: string; missing?: 'letter' | 'gardevoir'; eager?: boolean }) {
   // Thử lần lượt các cỡ ảnh (xem imageCandidates); hết cách thì hiện ô thay thế
   const [tried, setTried] = useState({ file, step: 0 });
   const step = tried.file === file ? tried.step : 0;
@@ -24,7 +24,7 @@ export function Img({ file, size, alt, className, missing = 'letter' }: { file?:
       className={className}
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onError={() => setTried({ file, step: step + 1 })}
     />

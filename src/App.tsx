@@ -21,6 +21,7 @@ import { Sync } from './pages/Sync';
 import { Feedback } from './pages/Feedback';
 import { Banners, BannerDetail } from './pages/Banners';
 import { Codes } from './pages/Codes';
+import { EVENT_ROUTE } from './components/EventSlider';
 
 export function App() {
   const { parts, query } = useRoute();
@@ -52,6 +53,7 @@ export function App() {
   else if (head === CODE_SECTION.id) page = <Codes />;
   else if (head === GUIDE_SECTION.id && rest === AO_CA_SLUG) page = <AoCa8Ho />;
   else if (head === GUIDE_SECTION.id) page = sub ? <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} /> : <Guides />;
+  else if (head === EVENT_ROUTE && sub) page = <WikiPageView title={rest} back={{ label: 'Trang chủ', to: href() }} />;
   else if (head === 'trang' && sub) page = <WikiPageView title={rest} back={{ label: 'Hướng dẫn', to: href('huong-dan') }} />;
   else if (head === TIPS_SECTION.id) page = <Tips query={query} />;
   else if (head === FAQ_SECTION.id) page = <Faq query={query} />;

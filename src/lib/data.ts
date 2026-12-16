@@ -22,7 +22,7 @@ export interface Meta {
   counts: Record<string, number>;
   countdowns: Countdown[];
 }
-export interface PageIndexEntry { slug: string; revid: number; kind: 'guide' | 'neighbor' | 'group' }
+export interface PageIndexEntry { slug: string; revid: number; kind: 'guide' | 'neighbor' | 'group' | 'event' }
 export interface WikiPage { title: string; wikiTitle: string; revid: number; html: string }
 
 const cache = new Map<string, Promise<unknown>>();

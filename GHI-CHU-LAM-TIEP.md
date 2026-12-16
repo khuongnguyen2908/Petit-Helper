@@ -1,4 +1,4 @@
-# Ghi chú làm tiếp (cập nhật 11/12/2026)
+# Ghi chú làm tiếp (cập nhật 16/12/2026)
 
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
@@ -80,6 +80,12 @@
   bảng tỉ lệ theo độ hiếm + đổi đồ trùng + Starsea's Grace, cửa hàng đổi); Trang chủ có ô "Banner đang chạy và sắp tới" + ô mục Banner.
   Thông tin chung (giá mỗi lượt, tỉ lệ theo độ hiếm) viết tay ở `src/noi-dung/banner.ts` theo trang wiki "Starsea Call" — số liệu bản Final Beta Test,
   wiki sửa thì sửa theo. Quote / luật banner dịch qua từ điển `vi-dai.json` (`banners` trong `FIELDS`).
+- Sự kiện (16/12/2026, người dùng chọn "tự động" + "banner luôn ở Trang chủ, nhiều sự kiện thì trượt"): script bước 3c lấy mọi trang dùng
+  `Template:Event Infobox` → `public/data/events.json` (tên, ảnh 16:9, loại In-Game / Web, giờ kèm múi giờ; `time_end = none` → null = không giới hạn);
+  nội dung trang tải như trang hướng dẫn (`kind: 'event'`, mở ở `#/su-kien/<tên trang>`, quay lại "← Trang chủ"). Banner `src/components/EventSlider.tsx`
+  đầu Trang chủ: sự kiện đang chạy, có ngày kết thúc + mới bắt đầu gần nhất lên đầu, không giới hạn xếp sau; không có cái nào chạy thì hiện "Sự kiện sắp tới";
+  hết giờ tự rơi khỏi banner (theo giờ máy người xem, không cần sửa code). Tự trượt 7 giây, dừng khi rê chuột / chạm, nút ‹ ›, chấm, vuốt.
+  Không có mục Sự kiện trên menu (người dùng chọn bỏ). Nội dung chi tiết tiếng Anh; chữ "2 hours ago / In 1 week" trong khung wiki là lúc lấy trang, không tự đổi.
   Ảnh banner lớn: máy chủ ảnh chỉ có bản 800px (Floradise ~600KB) → `imageCandidates` thử 800px khi cỡ ≥ 600.
   Lúc ghi: Floradise (bắt đầu 08:00 04/12/2026 giờ VN) sắp tới; Galactic / Astral Dreamseeker 04/12 chưa có trang wiki riêng.
   Sửa 03/12/2026: banner trang wiki có `{{Beta|Final Beta Test}}` → script ghi `beta`, web xếp vào nhóm "Bản thử nghiệm" (3 banner tháng 9–10/2026).

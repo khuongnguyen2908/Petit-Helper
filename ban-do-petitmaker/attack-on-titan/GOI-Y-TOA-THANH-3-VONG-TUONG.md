@@ -99,11 +99,13 @@ Mỗi vòng tường có 4 cổng (bắc, nam, đông, tây). Ở mỗi cổng c
 
 ## Làm tiếp (lưu ngày 17/12/2026)
 
-**Bản đang làm dở:** `toa-thanh-ban-dang-lam-17-12.json` (2681 món).
+**Bản đang làm dở:** `toa-thanh-ban-dang-lam-17-12.json` (2712 món, lưu lại 17/12 lúc 14:02).
 - Giống hệt bản 3 về địa hình.
 - Người dùng vẽ thêm: 1 đường Seaside Wave Path chéo trên tường phía tây nam (tầng 4, ô 35,85 → 59,110),
-  và 1 cụm Seaside Wave + Tilled Soil cạnh nhà Pine (ô 70–76, 84–90).
-- Mất 1 Gardenia Bush và 1 hoa so với bản 3 (bị nét vẽ đè).
+  1 cụm Seaside Wave + Tilled Soil cạnh nhà Pine (ô 70–76, 84–90),
+  và 42 ô Seaside Wave Path ở nửa phía bắc (ô x 35–95, y 14–62).
+- Mất so với bản 3 (bị nét vẽ đè): 1 Gardenia Bush, 1 hoa, 11 cây (6 Dragonblood, 2 Baobab, 3 Ginkgo).
+- File xuất có kèm lịch sử bước vẽ (Undo được sau khi Import).
 - Máy cũ: bản này còn trong bộ nhớ petitmaker (trình duyệt của Claude), mở trang là bấm **Resume session**.
 - **Máy khác** (hoặc bộ nhớ trình duyệt mất): `git pull` → petitmaker → menu `…` → **Import map** → chọn file này.
 - Hướng dẫn xây và bản vẽ vẫn theo **bản 3**, chưa tính các nét vẽ thêm.
@@ -114,6 +116,8 @@ Mỗi vòng tường có 4 cổng (bắc, nam, đông, tây). Ở mỗi cổng c
   Cần code của trang petitmaker (các file `catalog-*.js`, `ActionButton-*.js` trong `assets/` của trang); bản tải lần trước nằm ở thư mục tạm, có thể đã mất → tải lại phải hỏi người dùng.
 - `tafa-shape.json` — hình đảo Taffeh (0 biển, 1/4 cát, 2 cỏ), dùng cho `ve-ban-ve-xay.py`.
 - `nhan-file.mjs` — máy nhận file xuất từ petitmaker: `node cong-cu/nhan-file.mjs <thư mục đích>`, rồi trên petitmaker chuyển trang tới `http://127.0.0.1:5299/#<tên>|<gzip base64>`.
+  Lấy file: nút **Save and share** (mũi tên lên) → Export → chờ 7 giây → "I understand. Export"; bắt Blob bằng cách bọc `URL.createObjectURL`
+  (trang chặn `fetch` link blob, khung trình duyệt chặn POST thẳng về 127.0.0.1 — chỉ cách chuyển trang là qua được).
 - `md-sang-pdf.py` — in hướng dẫn ra PDF:
   `python -I cong-cu/md-sang-pdf.py HUONG-DAN-XAY-TRONG-GAME.md . ra.html`, rồi Edge headless `--print-to-pdf`.
 

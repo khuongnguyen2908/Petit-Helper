@@ -15,6 +15,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay, dữ liệu web không đổi | Cập nhật tự động trên máy báo "đổi" giả; Lượt chạy tự động xanh mà dữ liệu đứng yên; Wiki đổi chữ phân loại làm web chia nhóm sai; Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Banner trượt: ảnh slide sau trống; Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 | 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI, chép tên từ ảnh game | Chép công thức / tên từ ảnh game người chơi chia sẻ; Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
+| 4. Bản đồ petitmaker | Viết script thêm / sửa đồ trong file bản đồ `ban-do-petitmaker/`, rồi Import vào petitmaker.cc | Import báo Repair: món cỡ lẻ bị dời nửa ô |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -187,3 +188,20 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
   vào hướng dẫn chung; gộp xong soát chéo các khoá ngắn và các tên lặp giữa các phần.
   Đợt 2 (trang hàng xóm): đã chốt trước bảng từ nhưng các dòng lặp theo mẫu (Journey "Meet / Chat / Gifts…", "Reaction: X") vẫn ra 3 kiểu —
   lần sau tự dịch sẵn các mẫu lặp (lọc bằng regex) trước khi chia; lấy sẵn bản dịch có trong từ điển khác (đợt 2 lấy được 107 đoạn).
+
+## 4. Bản đồ petitmaker
+
+### Import báo Repair: món cỡ lẻ bị dời nửa ô
+- Ngày: 18/12/2026
+- Chuyện gì xảy ra: thêm 3 khu AoT bằng script, Import vào petitmaker báo "Repair … 19 moved"; lều Meadow Rest Tent (3×3) bị dời nửa ô, đẩy 7 đoạn rào ra ngoài trại.
+- Nguyên nhân: món có trait `halfStep` cỡ lẻ (3×3) trang xếp lệch nửa ô; script chỉ kiểm theo ô nguyên. Còn 12 "moved" khác là 12 ô đất cày (Tilled Soil) trang tự lót dưới cây khoai tây — không dời gì.
+- Đã sửa thế nào: `attack-on-titan/them-khu-aot.py` đổi sang lều 2×2.
+- Lần sau tránh bằng cách: tránh món cỡ lẻ có `halfStep` (xem `traits` trong `catalog-*.js` của trang); sau Import luôn so từng món với file (id, x, y, tầng) để biết Repair dời gì thật.
+
+### Tải vùng tự ước tính thấp hơn số của trang
+- Ngày: 18/12/2026
+- Chuyện gì xảy ra: `lam-tram-aot.py` ước tính tải cao nhất 6.575, nhưng bảng Regional load của petitmaker báo E3 = 9.775/10.000 (suýt chạm trần).
+- Nguyên nhân: lưới vùng và cách cộng tải trong script chỉ là đoán (chia 13×13, dời gốc), không khớp lưới vùng thật của trang.
+- Đã sửa thế nào: không phải sửa (vẫn dưới 10.000); ghi lại 3 vùng gần đầy trong file gợi ý.
+- Lần sau tránh bằng cách: sau Import luôn mở nút **Regional load** trên trang, đọc số từng vùng (JS đọc chữ trong hộp thoại) — đừng tin số tự tính.
+

@@ -19,6 +19,12 @@ Bản 3, làm ngày 16/12/2026 trên petitmaker.cc (bản 2.4).
 | `ve-ban-ve-xay.py` | Code vẽ lại các bản vẽ từ file bản đồ |
 | `HUONG-DAN-XAY-TRONG-GAME.pdf` | Bản PDF của hướng dẫn xây (10 trang, có bản vẽ) |
 | `toa-thanh-ban-dang-lam-17-12.json` | **Bản đang làm dở** trên petitmaker (17/12): bản 3 + nét vẽ thêm của người dùng |
+| `toa-thanh-ban-dang-lam-18-12.json` | Bản 18/12: bản 17/12 + 3 khu AoT (trại Trinh sát, khu ăn Sasha, hầm nhà Eren) |
+| `toa-thanh-ban-tram-18-12.json` | **Bản đang làm mới nhất** (18/12 tối): bản trên làm trầm, giống bối cảnh AoT hơn (đồ gỗ/sắt/đá, rừng thông, làng đổ, cổng vòm) |
+| `lam-tram-aot.py` | Code làm trầm cả đảo (chạy trên máy) |
+| `anh-3d-ban-tram-18-12.jpg`, `anh-3d-ban-tram-gan-18-12.jpg` | Ảnh 3D bản trầm chụp trên petitmaker (toàn đảo + gần) |
+| `them-khu-aot.py` | Code thêm 3 khu AoT vào bản đang làm (chạy trên máy, không cần trình duyệt) |
+| `ban-ve-5-khu-aot.png`, `ve-ban-ve-khu-aot.py` | Bản vẽ cận 3 khu AoT + 1 làng đổ mẫu (tên từng món trong ô) + code vẽ |
 | `cong-cu/` | Công cụ phụ: chạy thử script không cần trình duyệt, nhận file xuất, in PDF (xem mục Làm tiếp) |
 
 Cách dùng `dung-ban-do-aot.js`:
@@ -121,3 +127,29 @@ Mỗi vòng tường có 4 cổng (bắc, nam, đông, tây). Ở mỗi cổng c
 - `md-sang-pdf.py` — in hướng dẫn ra PDF:
   `python -I cong-cu/md-sang-pdf.py HUONG-DAN-XAY-TRONG-GAME.md . ra.html`, rồi Edge headless `--print-to-pdf`.
 
+## Làm tiếp (lưu ngày 18/12/2026)
+
+**Bản đang làm mới nhất:** `toa-thanh-ban-tram-18-12.json` (2910 món). Mở: petitmaker → menu `…` → **Import map**.
+
+### Bản trầm (tối 18/12) — giống bối cảnh AoT hơn
+Làm từ `toa-thanh-ban-dang-lam-18-12.json` bằng `python -I lam-tram-aot.py <vào> <ra>`. Người dùng chốt: cả đảo, mức mạnh.
+- **Thay đồ (giữ chỗ cũ):** rào sao vàng + rào bông lúa → Rustic Wooden Fence (61); đèn chùa + đèn sao → Laneway Iron Lantern (35); lều sao → Golden Savanna Tent; bàn/ghế/thùng sao → Woodland Desk, Laneway Iron Chair, Wooden Trash Can; lửa trại sao → Campfire Fish Rack; trụ sở tím → Wooden Dummy; giếng hướng dương → giếng đá; quầy Bazaar → quầy gỗ sẫm. Khu Sasha: biển đèn Good Eats + xe hội chợ → xe kéo gỗ + bảng gỗ chữ A.
+- **Cây, hoa:** bỏ 39 hoa màu trong thành, giữ ít hoa trắng; vùng titan + ngoài tường bỏ hết hoa (1/3 đổi thành lau sậy). Đào → thông; Ginkgo vàng → Fir / Dragonblood; cây ăn quả ở vùng titan → Fir. Cây cắt tỉa, chậu phố → bỏ, giữ 6 chậu đen.
+- **Đường:** Square Brick → Park Stone (317 ô); Seaside Wave trên đỉnh tường Maria → Park Stone (63 ô, lối tuần tra). 23 ô Seaside Wave cạnh nhà Pine giữ làm mương nước.
+- **Cổng vòm đá** (Stone Garden Square Gate Wall) ở 8 quận tường Rose + Sina — toạ độ ghi ở bản vẽ 5, Khu 4.
+- **Làng đổ nát:** 12 nền nhà 4×3…5×4 ở vùng titan (tường đá đứt quãng, đá rêu, nền Overgrown Dirt, cửa phía nam, 1 món bỏ lại), 2 xe kéo bỏ lại, nối nhau bằng lối Overgrown Dirt. Bỏ 66 cây chỗ đặt.
+- Import: **không báo Repair**, so từng món khớp 100%. Tải vùng (bảng Regional load của trang): cao nhất E3 = 9.775, C9 = 9.525, E5 = 9.100 → 3 vùng này gần đầy, đừng thêm đồ.
+- Không đổi được: kiểu vẽ dễ thương, màu cỏ, màu nhà; game không có titan, pháo, thiết bị cơ động.
+- Hướng dẫn xây (MD/PDF, bản vẽ 0–4) **chưa** tính bản trầm.
+
+### Bản 18/12 (3 khu AoT)
+- Là bản 17/12 + 3 khu AoT, đều ở **vùng titan** (giữa Rose và Maria), vì 4 góc vòng Rose đã kín nhà:
+  - **Trại Trinh sát** — đông bắc, ô (31…44, −29…−20): rào sao vàng 12×7, lều chỉ huy + 2 lều, trụ sở, kính viễn vọng, bàn ghế, lửa trại, xe, thùng, giá vũ khí, balo; cổng bắc 3 ô có 2 đèn.
+  - **Khu ăn của Sasha** — tây bắc, ô (−26…−16, −25…−19): 2 bếp, nướng cá, xe đồ ăn, biển Good Eats, 2 bàn dài + 4 ghế băng, ruộng khoai tây 4×3, bù nhìn.
+  - **Hầm nhà Eren** — đông nam, ô (19…32, 40…50): viền đất tầng 2 (8×5) bao hố tầng 1, lối vào 2 ô phía bắc; trong hầm có sách, bàn, đèn; quanh nền có mảnh tường đổ, đá rêu.
+- Bỏ 45 cây chỗ đặt khu.
+- Mặt titan và đồi cây (Eren & Mikasa) người dùng **tự làm trong game** (ngoài tường tây và tây nam ngoài Maria), không có trong file này.
+- Import thì trang báo "Repair … 12 moved": đó chỉ là 12 ô đất cày (Tilled Soil) trang tự lót dưới 12 cây khoai tây, không món nào bị dời.
+- Bài học: lều Meadow Rest Tent (3×3) bị trang dời nửa ô khi Import → đè rào; đã đổi sang lều 2×2.
+- Chạy lại: `python -I them-khu-aot.py toa-thanh-ban-dang-lam-17-12.json <file ra.json>`; vẽ lại: `python -I ve-ban-ve-khu-aot.py <file bản đồ> ban-ve-5-khu-aot.png`.
+- Hướng dẫn xây (MD/PDF, bản vẽ 0–4) **chưa** tính 3 khu này; xem `ban-ve-5-khu-aot.png`.

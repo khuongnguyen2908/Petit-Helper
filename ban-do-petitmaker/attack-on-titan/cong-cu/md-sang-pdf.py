@@ -1,8 +1,10 @@
 # Chuyển hướng dẫn .md (dạng đơn giản: tiêu đề, danh sách lồng, bảng, hình, **đậm**, `mã`) sang HTML để Edge in ra PDF.
-# Chạy: python md-sang-pdf.py <file.md> <thư mục chứa hình> <file.html ra>
+# Chạy: python md-sang-pdf.py <file.md> <thư mục chứa hình> <file.html ra> [don-gian]
+#   don-gian = không chèn ảnh bìa + phụ lục 4 bản vẽ góc (dùng cho hướng dẫn khác, vd HUONG-DAN-ICON-TRINH-SAT.md)
 import html, re, sys, pathlib
 
 md_path, img_dir, out_html = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3]
+DON_GIAN = len(sys.argv) > 4 and sys.argv[4] == 'don-gian'
 lines = open(md_path, encoding='utf-8').read().split('\n')
 img_url = lambda name: (img_dir / name).resolve().as_uri()
 
@@ -39,7 +41,7 @@ while i < len(lines):
     m = re.match(r'^(#{1,4})\s+(.*)$', ln)
     if m:
         n = len(m.group(1)); out.append(f'<h{n}>{inline(m.group(2))}</h{n}>'); i += 1
-        if n == 1:  # ảnh bìa ngay dưới tiêu đề
+        if n == 1 and not DON_GIAN:  # ảnh bìa ngay dưới tiêu đề
             out.append(f'<img class="cover" src="{img_url("anh-3d-can-kinh-do.jpg")}">')
         continue
     m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)$', ln.strip())
@@ -64,9 +66,11 @@ while i < len(lines):
 # Phụ lục: 4 bản vẽ góc, mỗi bản 1 trang
 phu_luc = ['<div class="ngang"><h2>Phụ lục — Bản vẽ 4 góc (ghi số tầng từng ô)</h2>',
            '<p>Mỗi trang là một góc của toà thành. Số trong ô = tầng cần đắp tới. Phóng to PDF để đọc số.</p>']
-for k, (f, t) in enumerate([('ban-ve-1-tay-bac.png', 'Bản vẽ 1 — Góc tây bắc'), ('ban-ve-2-dong-bac.png', 'Bản vẽ 2 — Góc đông bắc'),
+for k, (f, t) in enumerate([] if DON_GIAN else [('ban-ve-1-tay-bac.png', 'Bản vẽ 1 — Góc tây bắc'), ('ban-ve-2-dong-bac.png', 'Bản vẽ 2 — Góc đông bắc'),
                             ('ban-ve-3-tay-nam.png', 'Bản vẽ 3 — Góc tây nam'), ('ban-ve-4-dong-nam.png', 'Bản vẽ 4 — Góc đông nam')]):
     phu_luc.append(f'<figure class="{"" if k == 0 else "newpage "}full"><img src="{img_url(f)}"><figcaption>{t}</figcaption></figure>')
+
+if DON_GIAN: phu_luc = ['<div>']
 
 css = """
 @page { size: A4; margin: 13mm 13mm 14mm 13mm; }
@@ -96,9 +100,12 @@ img.cover { width: 100%; max-height: 95mm; object-fit: cover; border-radius: 6px
 .newpage { break-before: page; }
 .foot { margin-top: 14px; font-size: 8.5pt; color: #777; }
 """
-doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Hướng dẫn xây toà thành 3 vòng tường</title><style>{css}</style></head>
+FOOT = ('Bản đồ dựng trên petitmaker.cc.' if DON_GIAN else
+        'Bản phác lấy ý bố cục 3 vòng tường, không chép hình hay chi tiết của phim. Bản đồ dựng trên petitmaker.cc.')
+TITLE = re.sub(r'^#\s+', '', lines[0]) if DON_GIAN else 'Hướng dẫn xây toà thành 3 vòng tường'
+doc = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>{TITLE}</title><style>{css}</style></head>
 <body>{''.join(out)}
-<p class="foot">Bản phác lấy ý bố cục 3 vòng tường, không chép hình hay chi tiết của phim. Bản đồ dựng trên petitmaker.cc.</p>
+<p class="foot">{FOOT}</p>
 {''.join(phu_luc)}</div></body></html>"""
 open(out_html, 'w', encoding='utf-8').write(doc)
 print('ok', out_html, len(doc))

@@ -20,7 +20,12 @@ Bản 3, làm ngày 16/12/2026 trên petitmaker.cc (bản 2.4).
 | `HUONG-DAN-XAY-TRONG-GAME.pdf` | Bản PDF của hướng dẫn xây (10 trang, có bản vẽ) |
 | `toa-thanh-ban-dang-lam-17-12.json` | **Bản đang làm dở** trên petitmaker (17/12): bản 3 + nét vẽ thêm của người dùng |
 | `toa-thanh-ban-dang-lam-18-12.json` | Bản 18/12: bản 17/12 + 3 khu AoT (trại Trinh sát, khu ăn Sasha, hầm nhà Eren) |
-| `toa-thanh-ban-tram-18-12.json` | **Bản đang làm mới nhất** (18/12 tối): bản trên làm trầm, giống bối cảnh AoT hơn (đồ gỗ/sắt/đá, rừng thông, làng đổ, cổng vòm) |
+| `toa-thanh-ban-tram-18-12.json` | Bản 18/12 tối: bản trên làm trầm, giống bối cảnh AoT hơn (đồ gỗ/sắt/đá, rừng thông, làng đổ, cổng vòm) |
+| `toa-thanh-ban-ho-cau-19-12.json` | Bản 19/12 trưa: bản trầm + khu câu cá góc đông bắc (hồ núi, thác, hồ dưới thác, sông) |
+| `toa-thanh-ban-icon-19-12.json` | **Bản đang làm mới nhất** (19/12 tối): bỏ khu câu cá, thay bằng icon pixel đôi cánh (lấy ý huy hiệu Trinh sát đoàn) |
+| `lam-icon-trinh-sat.py`, `mau-icon-trinh-sat.png`, `anh-2d-icon-19-12.png` | Code làm icon (chạy trên máy) + mẫu pixel 29×36 theo logo + ảnh 2D icon trên petitmaker |
+| `HUONG-DAN-ICON-TRINH-SAT.md` + `.pdf`, `ban-ve-6-icon-trinh-sat.png` | **Hướng dẫn lát icon trong game**: số ô từng hàng, từng màu + bản vẽ lưới đánh số (sinh bằng `cong-cu/huong-dan-icon.py`) |
+| `them-ho-cau-aot.py`, `anh-2d-khu-cau-19-12.jpg` | Code thêm khu câu (chạy trên máy) + ảnh 2D khu câu trên petitmaker |
 | `lam-tram-aot.py` | Code làm trầm cả đảo (chạy trên máy) |
 | `anh-3d-ban-tram-18-12.jpg`, `anh-3d-ban-tram-gan-18-12.jpg` | Ảnh 3D bản trầm chụp trên petitmaker (toàn đảo + gần) |
 | `them-khu-aot.py` | Code thêm 3 khu AoT vào bản đang làm (chạy trên máy, không cần trình duyệt) |
@@ -129,7 +134,69 @@ Mỗi vòng tường có 4 cổng (bắc, nam, đông, tây). Ở mỗi cổng c
 
 ## Làm tiếp (lưu ngày 18/12/2026)
 
-**Bản đang làm mới nhất:** `toa-thanh-ban-tram-18-12.json` (2910 món). Mở: petitmaker → menu `…` → **Import map**.
+**Bản đang làm mới nhất:** `toa-thanh-ban-icon-19-12.json` (3595 món). Mở: petitmaker → menu `…` → **Import map**.
+
+### Icon đôi cánh Trinh sát đoàn (19/12 tối) — góc đông bắc, thay khu câu cá
+Làm từ bản hồ câu bằng
+`python -I lam-icon-trinh-sat.py toa-thanh-ban-ho-cau-19-12.json toa-thanh-ban-tram-18-12.json <ra.json> [mẫu.png]`
+(bản trầm dùng để biết ô nào khu câu đã đổi). Người dùng chọn bỏ khu câu cá để lấy chỗ.
+- **Lần 2 (theo logo người dùng gửi):** lần 1 vẽ tự chế bị khác logo (đảo màu 2 cánh, lông kiểu quạt, khiên đáy tròn).
+  Lần 2 chia thẳng từ logo: cánh **xanh bên trái**, cánh **trắng bên phải đè lên** lấn qua giữa, lông là khối chéo
+  xếp cột, ngọn cánh lòi lên trên mép khiên, 2 cánh **bắt chéo lòi xuống dưới đáy**, khiên đáy vát nhọn có **chữ thập** chia 4 ô.
+  Code chia logo: `cong-cu/chia-logo-pixel.py` (logo không để trong kho; mẫu chữ đã dán vào `PATTERN` trong script).
+- **Mẫu 29 × 36 ô** (khiên rộng 27 ô), lát bằng ô đường 1×1 (tải 0 trên petitmaker, không xoay). Màu chọn theo ảnh vân đường của petitmaker:
+  | Phần | Đường | Số ô |
+  |---|---|---|
+  | Cánh xanh | **Blue Board Path** (đường xanh nhất) | 142 |
+  | Cánh trắng | **Classic Mosaic Brick Path** (đường sáng nhất) | 201 |
+  | Lòng khiên (4 góc trống) | **Cobblestone Path** (xám nhạt) | 82 |
+  | Viền khiên, chữ thập, khe giữa các lông | **Urban Asphalt Path** (xám đậm) | 401 |
+  Tổng 826 ô. Mẫu từng ô: `mau-icon-trinh-sat.png` (đầu khiên = phía bắc).
+- Chỗ đặt: x 37…65, y −69…−34 so với tâm tường (88, 76) — ô thật x 125…153, y 7…42. Ngay trên trại Trinh sát, sát tường Maria
+  (góc dưới trái) và mép cát phía đông. Đây là cỡ lớn nhất góc này chứa được (khiên 29 ô trở lên không vừa).
+- Ô đường cũng cần **nền phẳng thêm 1 ô bên phải + bên dưới** như món khác: lần Import đầu, 2 ô viền sát chân tường Maria
+  bị trang dời lên đỉnh tường → bỏ viền xám quanh ngọn lông lòi ra ngoài khiên, script kiểm cả ô phải/dưới.
+- San phẳng hết khu câu về tầng 1 (395 ô: mỏm núi, hồ núi, thác, hồ dưới thác, sông, cả hồ nhỏ góc đông bắc cũ — không trả lại nước).
+  Bỏ 38 món của khu câu + 97 cây/đá chỗ icon; trồng lại 8 cây quanh. Còn 3 hồ góc (Lowland Lake). Cả bản 3595 món.
+- Import: không Repair, từng món + từng ô đất khớp file. Bảng tải vùng ghi "?" ở vùng có icon (trang chưa biết tải ô đường trong game);
+  các vùng đó hiện ≤ 11%.
+- Trên petitmaker, đường 1 ô vẽ mảnh hơn 1 ô (vân đường hoà vào ô bên cạnh) → nét xám đậm trông mảnh, cánh trắng hơi rối.
+  **Chưa xem trong game.** Nếu trong game cánh trắng lẫn: đổi lòng khiên sang đường tối hơn, hoặc làm khe giữa lông dày 2 ô.
+- Hướng dẫn lát: `HUONG-DAN-ICON-TRINH-SAT.md` / `.pdf` — khung thật 27 × 35 ô, ô cột 1 hàng 1 = (47, −57) theo cách đếm của
+  `HUONG-DAN-XAY-TRONG-GAME.md`. Sinh lại sau khi sửa icon:
+  `python -I cong-cu/huong-dan-icon.py toa-thanh-ban-icon-19-12.json HUONG-DAN-ICON-TRINH-SAT.md ban-ve-6-icon-trinh-sat.png`,
+  rồi `python -I cong-cu/md-sang-pdf.py HUONG-DAN-ICON-TRINH-SAT.md . ra.html don-gian` + Edge `--print-to-pdf`
+  (`don-gian` = không chèn ảnh bìa + 4 bản vẽ góc của hướng dẫn xây toà thành).
+
+### Khu câu cá (19/12 trưa) — ĐÃ BỎ ở bản icon, giữ lại để tham khảo luật cá
+
+Làm từ bản trầm bằng `python -I them-ho-cau-aot.py toa-thanh-ban-tram-18-12.json <ra.json>`. Thay hồ nhỏ góc đông bắc
+(mặt titan + đồi cây người dùng làm ở góc trên bên trái nên không đặt ở đó).
+
+**Luật cá (theo 3 trang hướng dẫn người chơi, 12/2026 — chưa thử trong game; các trang có chỗ lệch nhau, đã chọn cách thoả cả 3):**
+
+| Khu sống | Cá Taffeh + mọi vùng | Cần gì |
+|---|---|---|
+| Coastal Waters | 33 loại (8 sao) | Biển tự nhiên quanh đảo, không xây được |
+| River | 21 loại (2 sao) | Lạch nước rộng ≥ 3 ô |
+| Mountain Lake | 9 loại (3 sao) | Hồ ~6×6, mặt nước tầng 3 trở lên |
+| Waterfall Downstream | 4 loại (2 sao) | Hồ hứng ngay dưới chân thác (hồ trên đỉnh thác không tính) |
+| Lowland Lake | 3 loại | Hồ kín bờ ~6×6 ở tầng 1–2 |
+
+- Đứng trong ~13 ô quanh hồ thì cá không sinh; đi xa rồi quay lại. Hồ 3×3 quá nhỏ (~1 con).
+- Ô thác bị đỏ trong game → xoá đất chạm chéo ô thác (theo outputlag.com).
+
+**Dựng (toạ độ ô so với tâm tường (88, 76), x sang đông, y xuống nam — như các khu khác):**
+- Mỏm đá **tầng 4**: x 31…43, y −68…−58. Trên đỉnh **hồ núi 6×6** (nước tầng 4): x 33…38, y −66…−61.
+- Lạch nước tầng 4 rộng 2 ô: x 39…43, y −64…−63 → chảy ra mép đông của mỏm thành **thác**.
+- **Hồ dưới thác 6×6** (tầng 1) sát chân thác: x 44…49, y −66…−61. Bờ nam có giá nướng cá, giá phơi lưới, xô gỗ.
+- Bậc **tầng 3**: x 33…40, y −57…−54; bậc **tầng 2**: x 34…39, y −53…−50; 3 cầu thang rêu ở x 36…37
+  (y −58, −54, −50, xuống phía nam). Dưới chân có cột biển.
+- **Sông** rộng 3 ô (tầng 1), tách riêng, không chạm hồ: x 46…57, y −55…−53, rồi x 55…66, y −57…−55 (dừng ở mép cỏ —
+  petitmaker không cho vẽ nước trên cát). Hai bờ có lau sậy, đá rêu.
+- 3 hồ góc còn lại (tầng 1) giữ làm Lowland Lake.
+- Bỏ 52 cây / đá chỗ làm, thêm 38 món. Import: không Repair, từng món + từng ô đất khớp file. Tải vùng quanh khu < 35%;
+  cao nhất cả đảo vẫn E3 = 9.775.
 
 ### Bản trầm (tối 18/12) — giống bối cảnh AoT hơn
 Làm từ `toa-thanh-ban-dang-lam-18-12.json` bằng `python -I lam-tram-aot.py <vào> <ra>`. Người dùng chốt: cả đảo, mức mạnh.

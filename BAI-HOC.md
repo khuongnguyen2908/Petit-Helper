@@ -15,7 +15,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 | 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay, dữ liệu web không đổi | Cập nhật tự động trên máy báo "đổi" giả; Lượt chạy tự động xanh mà dữ liệu đứng yên; Wiki đổi chữ phân loại làm web chia nhóm sai; Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Banner trượt: ảnh slide sau trống; Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 | 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI, chép tên từ ảnh game | Chép công thức / tên từ ảnh game người chơi chia sẻ; Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
-| 4. Bản đồ petitmaker | Viết script thêm / sửa đồ trong file bản đồ `ban-do-petitmaker/`, rồi Import vào petitmaker.cc | Import báo Repair: món cỡ lẻ bị dời nửa ô |
+| 4. Bản đồ petitmaker | Viết script thêm / sửa đồ trong file bản đồ `ban-do-petitmaker/`, rồi Import vào petitmaker.cc | Ô đường sát chân tường bị dời lên đỉnh tường; logo tự chế khác logo thật; Gỡ khu cũ bằng cách so 2 bản đồ thì sót ô trùng giá trị; Repair xoá món / cắt nước khi thêm khu câu; Import báo Repair: món cỡ lẻ bị dời nửa ô; Tải vùng tự ước tính thấp hơn số của trang |
 
 Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng chủ đề thì bổ sung bài cũ; tối đa khoảng 8 dòng):
 
@@ -190,6 +190,30 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
   lần sau tự dịch sẵn các mẫu lặp (lọc bằng regex) trước khi chia; lấy sẵn bản dịch có trong từ điển khác (đợt 2 lấy được 107 đoạn).
 
 ## 4. Bản đồ petitmaker
+
+### Ô đường sát chân tường bị dời lên đỉnh tường; logo tự chế khác logo thật
+- Ngày: 19/12/2026
+- Chuyện gì xảy ra: (1) Import icon Trinh sát đoàn báo "2 moved": 2 ô Urban Asphalt cạnh tường Maria bị dời lên tường (tầng 4).
+  (2) Người dùng gửi logo thật: icon lần 1 (tôi tự vẽ theo trí nhớ) đảo màu 2 cánh, sai kiểu lông, sai dáng khiên.
+- Nguyên nhân: (1) ô đường cũng cần nền phẳng thêm 1 ô phải + dưới (lưới lệch nửa ô), script chỉ kiểm chính ô đó. (2) không hỏi mẫu trước khi vẽ.
+- Đã sửa thế nào: `lam-icon-trinh-sat.py` kiểm ô (x..x+1, y..y+1) cho mọi ô lát; chia mẫu thẳng từ logo (`cong-cu/chia-logo-pixel.py`).
+- Lần sau tránh bằng cách: luật "chân + 1 ô" áp cho cả đường; vẽ hình theo logo / nhân vật có thật thì xin ảnh mẫu trước,
+  chọn màu đường theo ảnh vân của petitmaker (`/assets/path-*.webp`), không theo `color` trong catalog.
+
+### Gỡ khu cũ bằng cách so 2 bản đồ thì sót ô trùng giá trị
+- Ngày: 19/12/2026
+- Chuyện gì xảy ra: làm icon Trinh sát đoàn thay khu câu cá, script báo "không có chỗ trống" dù khu câu đã san.
+- Nguyên nhân: tìm ô khu câu bằng cách so ô đất với bản trước; hồ dưới thác (t2:0) nằm đúng chỗ hồ nhỏ cũ (cũng t2:0) nên không thấy khác → còn nước.
+- Đã sửa thế nào: `lam-icon-trinh-sat.py` san thêm mọi ô nước trong góc đông bắc; assert ô san phải là cỏ.
+- Lần sau tránh bằng cách: gỡ một khu thì lấy theo vùng + loại ô (nước, núi), không chỉ theo chỗ khác nhau; vẽ ảnh tổng quan trước khi chọn chỗ.
+  Pixel art trên đảo: dùng ô đường 1×1 (29 màu, tải 0, không xoay); trang ghi tải "?" cho vùng có ô đường lạ — không phải lỗi.
+
+### Repair xoá món / cắt nước khi thêm khu câu
+- Ngày: 19/12/2026
+- Chuyện gì xảy ra: Import khu câu (`them-ho-cau-aot.py`) lần 1 báo "14 moved": 10 bụi lau biến mất, 4 cây dời 1 ô; lần 2 trang cắt khúc sông vẽ trên cát.
+- Nguyên nhân: gõ sai id (`plant-…` thay vì `greenery-autumn-reed-thicket`) → trang xoá; cây có trait `exclusionRadius 1` (cách cây khác 1 ô) script không kiểm; nước chỉ vẽ được trên ô cỏ.
+- Đã sửa thế nào: sửa id, thêm kiểm cây cách cây, sông dừng ở ô cỏ cuối hàng.
+- Lần sau tránh bằng cách: lấy id món từ file bản đồ có sẵn hoặc `catalog-*.js`, không gõ tay; kiểm `exclusionRadius` + ô cỏ; sau Import so cả hash đồ lẫn hash ô đất với file.
 
 ### Import báo Repair: món cỡ lẻ bị dời nửa ô
 - Ngày: 18/12/2026

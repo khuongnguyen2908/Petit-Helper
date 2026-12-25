@@ -1,7 +1,45 @@
 {
  "page": "https://petitplanet.wiki/wiki/Redemption_Code",
- "wikiUpdated": "2026-12-11T13:49:36Z",
+ "wikiUpdated": "2026-12-25T01:38:10Z",
  "list": [
+  {
+   "codes": [
+    "QB6TGE3Q4R4V"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Lucasprout",
+     40
+    ]
+   ],
+   "found": "2026-12-25",
+   "expires": "2026-12-31T23:59:59.000Z",
+   "expiryText": "2026-12-31",
+   "notes": null
+  },
+  {
+   "codes": [
+    "PEPXMAS1225"
+   ],
+   "server": "G",
+   "serverText": "Global (Mỹ, Châu Âu, Châu Á, TW/HK/Macao)",
+   "rewards": [
+    [
+     "Lucasprout",
+     20
+    ],
+    [
+     "Green Sparkler",
+     2
+    ]
+   ],
+   "found": "2026-12-24",
+   "expires": "2026-12-31T23:59:59.000Z",
+   "expiryText": "2026-12-31",
+   "notes": null
+  },
   {
    "codes": [
     "PTPLCOZYGIFT"

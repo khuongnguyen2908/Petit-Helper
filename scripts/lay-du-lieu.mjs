@@ -533,10 +533,18 @@ async function main() {
   //     Chỉ hỏi wiki về món không có ảnh / ảnh đã đổi tên (món đổi tên đều rơi vào nhóm này) — vài lượt thay vì vài chục.
   const aliasFile = path.join(OUT, 'doi-ten.json');
   const aliases = readJson(aliasFile, []); // [[tên cũ, tên mới, bảng], …]
+  const live = (k, n) => data[k]?.some((r) => r.page_name === n);
+  // Wiki dời hẳn trang thì bảng chỉ còn tên mới, không còn dòng tên cũ để nhận ra → so với dữ liệu lần chạy trước:
+  // tên lần trước có mà nay mất, và tên đích của bí danh cũ nay lại đổi tiếp (A → B, B → C).
+  const gone = Object.keys(data).flatMap((k) => {
+    const now = new Set(data[k].map((r) => r.page_name));
+    return readJson(path.join(OUT, k + '.json'), []).map((r) => r.page_name).filter((n) => !now.has(n)).map((n) => [n, k]);
+  });
+  const staleTargets = aliases.filter(([, n, k]) => data[k] && !live(k, n)).map(([, n]) => n);
   try {
     const suspect = new Set();
     for (const rows of Object.values(data)) for (const r of rows) if (!r.image || r.image !== `${r.page_name} Icon.png`) suspect.add(r.page_name);
-    const redirects = await fetchRedirects([...suspect]);
+    const redirects = await fetchRedirects([...new Set([...suspect, ...gone.map(([n]) => n), ...staleTargets])]);
     let dropped = 0, kept = 0;
     for (const [k, rows] of Object.entries(data)) {
       const names = new Set(rows.map((r) => r.page_name));
@@ -550,11 +558,25 @@ async function main() {
       });
     }
     console.log(`đổi tên: bỏ ${dropped} dòng tên cũ (đã có dòng tên mới)` + (kept ? `, ${kept} trang chuyển hướng mà tên mới chưa có — giữ` : ''));
+    // Đi theo chuyển hướng (có thể nhiều chặng) tới tên đang có trong bảng
+    const follow = (n, k) => {
+      for (let i = 0; i < 5 && n && !live(k, n); i++) n = redirects[n];
+      return n && live(k, n) ? n : null;
+    };
+    for (const a of aliases) a[1] = follow(a[1], a[2]) ?? a[1];
+    const lost = [];
+    let moved = 0;
+    for (const [n, k] of gone) {
+      if (aliases.some(([o, , t]) => o === n && t === k)) continue; // vừa ghi ở trên
+      const to = follow(n, k);
+      if (to) { aliases.push([n, to, k]); moved++; } else lost.push(n);
+    }
+    if (gone.length) console.log(`đổi tên: ${moved} món wiki dời hẳn sang tên mới` + (lost.length ? `; mất hẳn (không có trang chuyển hướng): ${lost.join(', ')}` : ''));
   } catch (e) {
-    warnings.push(`kiểm món đổi tên: lỗi ${e.message}`);
+    // Lần sau không còn dữ liệu cũ để so → ghi tên ra để thêm lại được
+    warnings.push(`kiểm món đổi tên: lỗi ${e.message}` + (gone.length ? ` — tên cũ chưa nối: ${gone.map(([n]) => n).join(', ')}` : ''));
   }
   // Chỉ giữ bí danh mà tên mới còn trong dữ liệu (tên cũ không còn là món riêng)
-  const live = (k, n) => data[k]?.some((r) => r.page_name === n);
   const aliasOut = aliases.filter(([o, n, k]) => live(k, n) && !live(k, o)).sort((a, b) => a[0].localeCompare(b[0]));
   if (writeJson(aliasFile, aliasOut)) changed.push('doi-ten');
 

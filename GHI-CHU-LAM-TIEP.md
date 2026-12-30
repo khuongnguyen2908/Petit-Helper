@@ -1,4 +1,4 @@
-# Ghi chú làm tiếp (cập nhật 16/12/2026)
+# Ghi chú làm tiếp (cập nhật 30/12/2026)
 
 ## Mở dự án ở máy mới
 - Cài Node.js 22+ và git. `git clone https://github.com/khuongnguyen2908/Petit-Helper.git`, rồi `npm install`, `npm run dev`.
@@ -119,6 +119,7 @@
 - Ảnh thiếu (03/12/2026): 77 món không ảnh. 28 là món wiki đã đổi tên (bảng Bucket còn dòng tên cũ, trang cũ chuyển hướng)
   → script bước 3c bỏ dòng tên cũ khi tên mới đã có, ghi `public/data/doi-ten.json` (giữ dồn qua các lần chạy); web: link tên cũ mở món tên mới
   (`Collection.tsx`, `links.ts`), "Đã có" tên cũ tự đổi sang tên mới (`App.tsx` + `renameCollected`). Nội thất 1055 → 1027.
+  30/12/2026: 3c nhận thêm món wiki xoá hẳn tên cũ (so với dữ liệu lần chạy trước), nối bí danh nhiều chặng; đã bù 38 món sót từ các đợt trước.
   Bước 3d: món chưa có ảnh dùng ảnh đại diện trang (4 nhà). Còn 46 món wiki chưa có ảnh (đa số quần áo Campus / Tomato / mắt / lông mày) — chờ wiki.
   Chỉ hỏi chuyển hướng cho món có ảnh lạ (không phải "<tên> Icon.png") — ~300 tên, 7 lượt; truy vấn liệt kê mọi trang chuyển hướng
   (`generator=allpages`) bị Cloudflare của wiki chặn → không dùng.

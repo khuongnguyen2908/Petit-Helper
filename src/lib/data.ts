@@ -97,9 +97,12 @@ const ALIASES: Record<string, string> = {
  * loại "Veggie" → "Vegetarian Dish", "Mixed" → "Mixed Dish". Gộp về tên cũ để chia cấp (cap-nau-an.ts),
  * từ điển dịch, bộ lọc và quà hàng xóm ("Veggie") vẫn chạy. Chỉ áp cho đúng trường, vì chữ ngắn có thể trùng nơi khác.
  */
+const DISH_TYPES = { 'Vegetarian Dish': 'Veggie', 'Mixed Dish': 'Mixed' };
 const FIELD_ALIASES: Record<string, Record<string, string>> = {
   category: { Simple: 'Everyday Dishes', Signature: 'Signature Dishes', Banquet: 'Banquet Dishes', Secret: 'Secret Dishes' },
-  type: { 'Vegetarian Dish': 'Veggie', 'Mixed Dish': 'Mixed' },
+  type: DISH_TYPES,
+  // Quà hàng xóm: từ 30/12/2026 wiki cũng ghi tên mới (Rebella "Vegetarian Dish")
+  likes: DISH_TYPES, loves: DISH_TYPES, dislikes: DISH_TYPES,
 };
 function normalize(key: string, v: string): string {
   return FIELD_ALIASES[key]?.[v] ?? ALIASES[v] ?? v;

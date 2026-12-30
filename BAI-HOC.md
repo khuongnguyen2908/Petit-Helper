@@ -12,7 +12,7 @@ Quy trình và lúc nào cần ghi: `.claude/skills/quy-trinh-lam-viec/SKILL.md`
 ## Mục lục
 | Nhóm | Đọc khi | Các bài |
 |---|---|---|
-| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay, dữ liệu web không đổi | Cập nhật tự động trên máy báo "đổi" giả; Lượt chạy tự động xanh mà dữ liệu đứng yên; Wiki đổi chữ phân loại làm web chia nhóm sai; Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
+| 1. Lấy dữ liệu từ wiki | Sửa `scripts/lay-du-lieu.mjs`, thêm bảng / trang mới, viết số liệu tay, dữ liệu web không đổi | Cập nhật tự động trên máy báo "đổi" giả; Lượt chạy tự động xanh mà dữ liệu đứng yên; Wiki đổi chữ phân loại làm web chia nhóm sai; Icon nhóm nguyên liệu trỏ vào file không có (nhiều tên cùng chuyển về một file); Công thức lai hoa: tên gõ sai, loài bị tách đôi; Trình duyệt người xem không gọi thẳng API wiki được; Món wiki đã đổi tên hiện 2 lần / mất dấu "Đã có"; Trang wiki của bản thử nghiệm bị coi như bản chính thức; Số liệu viết tay theo bản tóm tắt bị hiểu sai; Bảng wiki thiếu món so với trang; Bảng ra 0 dòng vì trường true/false; Wiki chặn trình duyệt của app |
 | 2. Giao diện web, máy chủ | Sửa danh sách, bộ lọc, bảng chi tiết, điều hướng, ảnh, bảng rộng, chạy thử máy chủ Cloudflare | Banner trượt: ảnh slide sau trống; Thử máy chủ ở máy ra kết quả cũ; Bảng rộng làm cả trang tràn ngang trên điện thoại; Ảnh không hiện: xin cỡ ảnh máy chủ không có; Bộ lọc mất khi bấm Back, nút × để lại lịch sử thừa |
 | 3. Dịch tiếng Việt | Thêm / sửa từ điển `public/dich/`, dịch trang wiki, chia việc dịch cho nhiều AI, chép tên từ ảnh game | Chép công thức / tên từ ảnh game người chơi chia sẻ; Nhiều AI dịch song song ra bản lệch nhau [đã đưa vào kho] |
 | 4. Bản đồ petitmaker | Viết script thêm / sửa đồ trong file bản đồ `ban-do-petitmaker/`, rồi Import vào petitmaker.cc | Ô đường sát chân tường bị dời lên đỉnh tường; logo tự chế khác logo thật; Gỡ khu cũ bằng cách so 2 bản đồ thì sót ô trùng giá trị; Repair xoá món / cắt nước khi thêm khu câu; Import báo Repair: món cỡ lẻ bị dời nửa ô; Tải vùng tự ước tính thấp hơn số của trang |
@@ -51,6 +51,7 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Chuyện gì xảy ra: sau khi lấy dữ liệu mới, trang Nấu ăn gom 118 món vào "Chưa rõ phân loại"; quà "Veggie" của hàng xóm mất bộ lọc; bộ lọc hiện "Vegetarian Dish" tiếng Anh.
 - Nguyên nhân: wiki đổi giá trị "Everyday Dishes" → "Simple", "Signature Dishes" → "Signature"…, loại "Veggie" → "Vegetarian Dish"; code + từ điển so khớp tên cũ.
 - Đã sửa thế nào: `FIELD_ALIASES` trong `src/lib/data.ts` (theo trường) gộp tên mới về tên cũ; `scripts/qua-tang.mjs` gộp loại món trước khi so.
+- 30/12/2026 lặp lại ở chỗ khác: trang hàng xóm (Rebella) cũng đổi "Veggie" → "Vegetarian Dish", ô quà mất link → thêm `likes` / `loves` / `dislikes` vào `FIELD_ALIASES`, `qua-tang.mjs` gộp cả tên nhóm quà.
 - Lần sau tránh bằng cách: sau mỗi lần dữ liệu đổi nhiều, đếm giá trị `category` / `type` từng bảng (Counter) so với bản cũ (`git show HEAD:…`), và mở trang Nấu ăn xem số nhóm.
   Đổi tên món tiếng Anh: so món mất / món mới theo công thức để chuyển tên Việt (`vi-ten.json` mục `game`).
 
@@ -78,13 +79,16 @@ Mẫu một bài (ghi vào đúng nhóm, mới nhất lên đầu nhóm; trùng 
 - Đã sửa thế nào: lấy qua GitHub Actions (`scripts/lay-code.mjs` + `code-game.yml` mỗi giờ), web chỉ đọc `public/data/codes.json`.
 - Lần sau tránh bằng cách: dữ liệu wiki cần "mới liên tục" thì làm workflow chạy dày + chỉ deploy khi đổi; đừng giả UA / lách bộ chặn.
 
-### Món wiki đã đổi tên hiện 2 lần, bản tên cũ không có ảnh
+### Món wiki đã đổi tên hiện 2 lần, bản tên cũ không có ảnh; mất dấu "Đã có"
 - Ngày: 03/12/2026
 - Chuyện gì xảy ra: "Azure Crystalline Window" không có ảnh; thật ra wiki đã đổi tên thành "Snowlit Lake Window" (web có cả hai).
 - Nguyên nhân: bảng Bucket của wiki còn dòng tên cũ; trang tên cũ thành trang chuyển hướng, file ảnh tên cũ bị xoá.
 - Đã sửa thế nào: `lay-du-lieu.mjs` bước 3c (`fetchRedirects`) bỏ dòng tên cũ, ghi `doi-ten.json`; web chuyển link + "Đã có" sang tên mới.
 - Lần sau tránh bằng cách: món mất ảnh → hỏi wiki trang đó có chuyển hướng không trước khi kết luận "wiki chưa có ảnh".
   Truy vấn liệt kê cả wiki (`generator=allpages`) bị Cloudflare chặn — hỏi theo nhóm 50 tên cụ thể.
+- 30/12/2026, sót kiểu đổi tên thứ hai: wiki xoá hẳn dòng tên cũ (chỉ còn tên mới) → bước 3c không thấy, dấu "Đã có" + link cũ của 70 món mất
+  (32 món đợt 30/12, 38 món các đợt trước). Sửa: 3c so thêm với dữ liệu lần chạy trước (`gone`), bí danh A → B mà B đổi tiếp thì nối thẳng A → C.
+  Sau mỗi lần lấy dữ liệu: có tên biến mất thì xem dòng "đổi tên: … món wiki dời hẳn" và số dòng `doi-ten.json` có tăng theo không.
 
 ### Trang wiki của bản thử nghiệm bị coi như bản chính thức
 - Ngày: 03/12/2026
